@@ -589,15 +589,17 @@ competing interests.
 
 **Consent for publication.** Not applicable.
 
-**Data availability.** The datasets generated and analysed during the
-current study, including the evaluation logs, will be made publicly
-available in a GitHub repository upon acceptance of the manuscript.
+**Data availability.** The benchmark, evaluation logs, and analysis
+artifacts generated during this study are publicly available in the
+GitHub repository
+https://github.com/RAHAMNIabdelkaderseifelislem/lasd, which is
+updated as the remaining confirmatory runs complete.
 
 **Materials availability.** Not applicable.
 
 **Code availability.** The source code of LASD and the experimental
-scripts will be made available in the same GitHub repository upon
-acceptance of the manuscript.
+scripts is publicly available in the same GitHub repository:
+https://github.com/RAHAMNIabdelkaderseifelislem/lasd.
 
 **Use of generative AI.** Generative AI tools were used for language
 correction only (grammar, spelling, and wording).

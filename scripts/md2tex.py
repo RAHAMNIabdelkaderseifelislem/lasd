@@ -131,6 +131,10 @@ def inline(s: str, is_caption: bool = False) -> str:
     # undo accidental double-prefix (Table~\ref{tab:} inside already-replaced)
     s = s.replace("Table~\\ref{tab:", "Table~\\ref{tab:")  # no-op guard
 
+    # URLs -> \url{} so they get break points at slashes
+    s = re.sub(r"https?://[^\s,;)]+",
+               lambda m: "\\url{" + m.group(0).rstrip(".") + "}"
+               + ("." if m.group(0).endswith(".") else ""), s)
     # escape specials (outside math: no $ yet introduced except $^{*}$)
     # split on existing math bits we inserted
     parts = re.split(r"(\$[^$]*\$)", s)

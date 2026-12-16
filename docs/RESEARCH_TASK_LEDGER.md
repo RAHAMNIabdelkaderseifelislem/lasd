@@ -336,3 +336,13 @@ concurrent-load contention; Wave B running clean under discipline.
   env/, caches, TeX intermediates gitignored. **GitHub push BLOCKED —
   no gh CLI, no token, no GitHub connector in this session**; exact
   push commands reported to user.
+
+- **Remote push attempted — BLOCKED (credentials):** origin set to
+  https://github.com/RAHAMNIabdelkaderseifelislem/lasd.git; https push
+  fails (`could not read Username`), no gh CLI, no token, no ~/.ssh,
+  Arena GitHub connector unsupported. Waiting on a PAT (repo scope) or
+  a user-side push. **Wave B ETA (measured19:30 UTC):** worker pid13030
+  since16:02,901/2000 llm_only-val episodes (4.33 eps/min avg,2.88
+  calls/ep); val cell → tonight≈23:45 UTC (range23:00–04:00); full LLM
+  phase17,600 episodes,16,699 left ≈64–70 h → **Dec19 ~10:00–16:00
+  UTC** (pace-sensitive; last30 min slower at11.1 s/call).

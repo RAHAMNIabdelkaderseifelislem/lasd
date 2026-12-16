@@ -346,3 +346,10 @@ concurrent-load contention; Wave B running clean under discipline.
   calls/ep); val cell → tonight≈23:45 UTC (range23:00–04:00); full LLM
   phase17,600 episodes,16,699 left ≈64–70 h → **Dec19 ~10:00–16:00
   UTC** (pace-sensitive; last30 min slower at11.1 s/call).
+
+- **PUSHED to GitHub** (user-provided PAT, used once via env-only
+  credential helper, stored in no file): origin/main = 81fddf9, all
+ 11 commits (scaffold, docs, core+tests, benchmark, tooling, results,
+  references, docx/pdf, latex package, ETA note). User advised to
+  revoke the token. Live file `results/sweeps/llm_trace.jsonl` keeps
+  changing with Wave B; committed at each checkpoint.

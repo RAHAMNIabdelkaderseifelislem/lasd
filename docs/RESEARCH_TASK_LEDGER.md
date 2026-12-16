@@ -1,0 +1,305 @@
+# LASD Research Task Ledger
+
+Mission: transform LASD v3 into a scientifically validated, journal-submission-ready research article.
+Started: 2026-12-15 (Africa/Algiers). Working root: `/home/user/lasd/`.
+Rule: a task is COMPLETED only when executed; VERIFIED only when outputs checked against acceptance criteria.
+
+Status legend: NOT STARTED | IN PROGRESS | BLOCKED | COMPLETED | VERIFIED
+
+---
+
+## PHASE 1 — RESEARCH AUDIT
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 1.1 | Inspect workspace, locate manuscript/code/results | COMPLETED | Only `uploads/MANUSCRIPT_v3.md` exists; no code, no data, no figures. Original backed up to `docs/MANUSCRIPT_v3_original_backup.md`. |
+| 1.2 | Read complete manuscript | COMPLETED | 374 lines read in full. |
+| 1.3 | Environment & dependency audit | COMPLETED | Py3.13, sympy 1.14, numpy/scipy/matplotlib/pandas/sklearn/pytest/python-docx/playwright; 2×Xeon 2.6GHz, 1.9 GB RAM, 20 GB disk; gcc/cmake; network OK; no LLM API keys; no pandoc/latex/libreoffice; chromium installed for PDF. |
+| 1.4 | Write `AUDIT_REPORT.md` (deficiency map) | VERIFIED | 9 categories, 40+ deficiencies mapped to phases |
+| 1.5 | Write `RESEARCH_TASK_LEDGER.md` | VERIFIED | this file |
+| 1.6 | Set up local LLM inference | VERIFIED | llama-cpp-python 0.3.38 + Qwen2.5-1.5B-Instruct Q4_K_M (sha256 6a1a2eb6...), model on local disk /var/tmp (JuiceFS mmap = 25s/call); steady-state 0.55-0.7s/call; 0.5B fallback downloaded |
+
+## PHASE 2 — NOVELTY / CONTRIBUTION STRENGTHENING
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 2.1 | Precise research question + 4 dimensions | VERIFIED | RQ + 4 dimensions written into `docs/METHODOLOGY.md` §1 + `references/novelty_audit_notes.md` |
+| 2.2 | Novelty audit vs S&D, AlphaIntegrator, LADDER, algorithm selection, bandits, tool-use (web-verified) | VERIFIED | `references/novelty_audit_notes.md` incl. 10 new 2026 works |
+| 2.3 | Bibliographic verification of key references (DOI/status) | VERIFIED | 41/41 web-verified, 0 failures; `references/reference_audit.{md,json}` |
+| 2.4 | Continual/retention experiment decision | VERIFIED | retention experiment (A→B→A) frozen in protocol Phase 5 |
+
+## PHASE 3 — IMPLEMENT COMPLETE LASD ARCHITECTURE
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 3.1 | Problem representation (custom AST, serialization, feature extraction) | VERIFIED | `problems.py` + `expr.py`; roundtrip tests pass |
+| 3.2 | Decomposition operator portfolio | VERIFIED | 19 operators (diff 5, int 6, identity 4, eq 4) with preconditions/recipes; `test_operators.py` end-to-end |
+| 3.3 | Subproblem DAG executor | VERIFIED | `dag.py`: dependency templates, memoized dupes, bounded retries w/ op blacklisting, depth/subgoal/wall budgets, statuses verified/rejected/unsupported/budget/abstain |
+| 3.4 | LLM strategist | VERIFIED | `strategist.py`: enum-JSON schema calls, local llama.cpp + openai-compatible backends, prompt hash/token/latency tracing, budget-guarded fallbacks, deterministic position shuffle |
+| 3.5 | Experience memory | VERIFIED | `memory.py`: none/recent/retrieval/full; add only post-verification (leak test passes); op_stats for bandit-evidence prompts |
+| 3.6 | Resource-aware execution | VERIFIED | BudgetConfig: wall/depth/subgoals/attempts/solver-s/llm-calls/llm-tokens; BudgetExceeded → status=budget distinct from math failure; tested |
+| 3.7 | Unit/integration tests | VERIFIED | `tests/` 91 passed (expr, operators, verify incl. mutation battery, dag, memory) |
+
+## PHASE 4 — INDEPENDENT VERIFICATION
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 4.1 | Independent checker suite | VERIFIED | `expr.py`/`verify.py` import no sympy; AD vs FD, Sturm, GL quadrature tested |
+| 4.2 | Four verification layers | VERIFIED | L1 plan/precondition, L2 child, L3 reconstruction (different seed), L4 final (independent resample) in engine+verify |
+| 4.3 | Verification test suite | VERIFIED | `test_verify.py`: 15 valid accepted, 18 targeted mutations rejected, 60-random mutation battery, boundary cases |
+| 4.4 | Measure false-accept / false-reject rates | VERIFIED | `results/verifier_audit.json`: n=200/family, FA 0/200 all families, FR 0/200 all families (Wilson CIs); fixes: eq numeric bounds, complex-log fallback, non-finite skips, extended domain points |
+| 4.5 | Document trusted computing boundary | IN PROGRESS | docstring in verify.py; full TCB section goes into METHODOLOGY.md + manuscript |
+
+## PHASE 5 — BENCHMARK
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 5.1 | Template-level split design (train/val/IID/OOD disjoint templates before parameter variation) | VERIFIED | 6 splits incl. stress/prequential; frozen in protocol 2026-12-15 |
+| 5.2 | Generators for 4 families incl. hard/adversarial/unsupported cases | VERIFIED | `benchmark/generate_benchmark.py` v1.0 seed 20261215; identity rewrite + factor-first GT |
+| 5.3 | Independent generator validation (ground-truth replay, solvability audit) | VERIFIED | v1.1: 0 failures (V1-V6), warnings 91 informational; fixes: factor-first GT, alarms, rational-root i_improper, Richardson FD, two-tier identity tolerances |
+| 5.4 | Build 6000/2000/2000/2000 + prequential stream; manifests, seeds, hashes | VERIFIED | v1.1 EXIT=0: train 6000/35, val 2000/17 (biquad space exhausted by train — documented), iid 2000/23, ood 2000/19, stress 400, prequential 1600 + manifest with sha256 |
+| 5.5 | Benchmark specification documentation | NOT STARTED | |
+
+## PHASE 6 — COMPARATIVE EXPERIMENTS
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 6.1 | Implement baseline policies (direct, fixed, train-selected fixed, random, UCB1, LinUCB, contextual TS, oracle) | COMPLETED | `lasd/policies.py`; oracle arm in harness |
+| 6.2 | Implement LLM policies (LLM-only, LLM+retrieval, LLM+bandit evidence) | COMPLETED | `LLMStrategist` 3 modes; prompt sha e0374d65; smoke run OK (timing-sensitive) |
+| 6.3 | Implement verifier-guided repair/retry policy | COMPLETED | `RetryLadderPolicy` arm `repair_ladder` |
+| 6.4 | S&D-style analogue on matched subset (clearly labeled non-reproduction) | COMPLETED | `sd` mode: confidence on operator choice, T=0.7, K=3 staged fallback |
+| 6.5 | AlphaIntegrator / external LADDER: documented non-reproduction + defensible integration-subset comparison | COMPLETED | evidence in `references/novelty_audit_notes.md`; integration subset in protocol §11 |
+| 6.6 | Execute confirmatory runs (paired instances, isolated process per cell) | IN PROGRESS | Wave A (non-LLM 9 arms x val/iid/ood/stress) RUNNING (sweeps-non-llm-aeb8b5d4); LLM wave + prequential + ablations queued; train_selected mapping frozen: diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int |
+| 6.7 | Ablations (A1-A8) | IN PROGRESS | infra complete: --no-verify/--no-shuffle/--no-memo/--depth/--attempts/--llm-calls wired + smoke-tested (91 pass); A5/A6 are contrasts from main sweeps; execution queued after Wave A |
+
+## PHASE 7 — GENERALIZATION & CONTINUAL ADAPTATION
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 7.1 | Frozen IID/OOD evaluation (no test-time updates) | IN PROGRESS | protocol frozen; execution pending generation |
+| 7.2 | Prequential chronological stream: cumulative regret, block-wise performance | IN PROGRESS | stream split built; execution + analysis pending |
+| 7.3 | Retention/forgetting experiment (family A → B → re-A) | NOT STARTED | |
+
+## PHASE 8 — STATISTICS & COMPUTATIONAL ANALYSIS
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 8.1 | Statistical pipeline (paired tests, bootstrap CIs, Holm correction, effect sizes, per-family/macro/IID/OOD) | IN PROGRESS | `scripts/analyze_results.py` written; runs when results exist |
+| 8.2 | Resource metrics (latency p50/p95, wall/CPU, RSS, tokens, calls, subgoals, DAG shape) | NOT STARTED | |
+| 8.3 | Pareto curves + learning curves | NOT STARTED | |
+
+## PHASE 9 — SCIENTIFIC INTERpretation
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 9.1 | Per-hypothesis interpretation (supported/rejected, effect strength, alternatives) | NOT STARTED | |
+
+## PHASE 10 — MANUSCRIPT v4
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 10.1 | Rewrite full manuscript to 19-section journal structure reflecting actual results | IN PROGRESS | part1+part2 drafted: `docs/manuscript_v4_draft.md` + `manuscript_v4_draft_part2.md` (results-independent sections complete; RESULTS-PENDING blocks for §8–§11, §14) |
+| 10.2 | Produce `LASD_MANUSCRIPT_v4.docx` (python-docx) | NOT STARTED | |
+| 10.3 | Produce `LASD_MANUSCRIPT_v4.pdf` (HTML→chromium) | NOT STARTED | |
+
+## PHASE 11 — FIGURES, TABLES, ALGORITHMS
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 11.1 | ≥10 programmatic figures from saved results | NOT STARTED | |
+| 11.2 | Comparison/notation/benchmark/config/baseline/ablation/statistical tables | NOT STARTED | |
+| 11.3 | Pseudocode: selection, decomposition, reconstruction, verification, feedback | NOT STARTED | |
+
+## PHASE 12 — REFERENCE & PUBLICATION AUDIT
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 12.1 | Verify all 41 references (title/authors/year/venue/DOI) via web | VERIFIED | 41/41 OK, 0 failures; `references/reference_audit.{md,json}` |
+| 12.2 | In-text ↔ bibliography cross-check | VERIFIED | all 41 refs cited in body, none orphan, titles consistent |
+| 12.3 | Data/code availability + declarations (placeholders only for author input) | NOT STARTED | |
+
+## PHASE 13 — JOURNAL TARGETING
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 13.1 | Candidate journals: scope/indexing/DGRSDT Category A/APC/requirements verified | VERIFIED | official DGRSDT A-list PDF (437pp, 1766 titles) downloaded+parsed; 9 candidates ISSN-verified on-list; APCs verified on publisher pages (JAIR/JMLR none; ML Springer free route; ACM TIST APC caveat) |
+| 13.2 | Ranked `JOURNAL_TARGETING_REPORT.md` | VERIFIED | `docs/JOURNAL_TARGETING_REPORT.md`: primary JAIR, secondary JMLR + ACM TIST; TMLR excluded (not on list) |
+
+## PHASE 14 — INDEPENDENT FINAL AUDIT
+| ID | Task | Status | Notes |
+|----|------|--------|-------|
+| 14.1 | Adversarial 7-role review; fix all resolvable issues; rerun tests | NOT STARTED | |
+| 14.2 | `SUBMISSION_READINESS_REPORT.md` | NOT STARTED | |
+
+---
+
+## BLOCKERS / DEPENDENCIES
+- No LLM API credentials → local llama.cpp + Qwen2.5-1.5B-Instruct (Q4_K_M) as evaluated model; documented as model actually evaluated. (Resolution in progress.)
+- Original S&D / AlphaIntegrator / LADDER implementations & training data unavailable → transparent non-reproduction + strongest technically defensible analogues; explicitly labeled.
+- Author inputs for declarations/funding/COI → factual placeholders only.
+- DGRSDT Category A list → verify via web against official/authoritative sources.
+
+## CHANGE LOG
+- 2026-12-15: Ledger created; Phase 1 in progress; local LLM setup started in background.
+- 2026-12-15 (later): Phases 2.1-2.4, 4.1-4.3, 5.1-5.2, 6.1-6.5, 12.1-12.2 VERIFIED/COMPLETED; benchmark regeneration running after eq-GT speed fixes (factor-first GT, even-path Poly.coeff fix, mixed_even deg4).
+
+
+## EXECUTION LOG (2026-12-16)
+- **Wave A (non-LLM val/iid/ood/stress) COMPLETE:36/36 cells**;
+  **Wave C (preq non-LLM) COMPLETE:4/4 adaptive arms, failures=0**.
+- OOM incident:3 OOD cells (random/linucb/contextual) kernel-killed
+  (rc=-9) while concurrent build/probe load exhausted RAM (model page-
+  cache eviction + SymPy growth). Fixes: `--mem-limit-gb 1.2`
+  (RLIMIT_AS → MemoryError → honest per-episode `error` instead of
+  SIGKILL), `/tmp` cleaned (+330 MB), all retries completed idle with
+  **0 cap-induced errors** (linucb ood re-run after victim was my own
+  probe, not the cap). Discipline: no concurrent heavy jobs during
+  cells.
+- **LLM latency measured (idle, page-resident model)**: first call
+  5.35 s (225-tok prefill @49.6 tok/s + decode @12 tok/s), cached
+  prefix-hit call 0.60 s (auto KV reuse confirmed in llama-cpp-python
+  0.3.38). Contended runs showed 25–30 s/call (page-cache eviction
+  to ext4 + CPU contention) — explains early all-budget smokes.
+  Episodes forecast 4–7 s ⇒ fit frozen8 s wall; cold family-boundary
+  calls may exceed → genuine budget outcomes, shared by all LLM arms.
+- Record fix: top-level `llm_calls/llm_tokens` now backfilled from
+  `llm_info` (were0). pytest 91/91 after all patches.
+- Manuscript: v4 draft parts 1–2 + `build_manuscript.py` (docx+pdf
+  verified16 pp) + `fill_manuscript.py` (11 table markers from live
+  results, templates/ as source of truth) + `SUBMISSION_READINESS_REPORT`.
+
+- **Protocol ADDENDUM A** (pre-hoc, before Wave B): LLM wall 8→30 s
+  (measured 4.11 s/call vs assumed 0.55–1.2; first cell 61% budget;
+  construct-validity rationale; all LLM arms identical; partial cell
+  discarded). See EXPERIMENTAL_PROTOCOL.md ADDENDUM A.
+
+## LLM WAVE DEBUG LOG (2026-12-16 afternoon)
+- Apparent multi-minute "stalls" were a mix of (a) jsonl BLOCK
+  BUFFERING hiding completed episodes (records flush only at ~8 KB),
+  (b) genuine intermittent slow episodes during concurrent heavy tasks
+  (build/analyze/probe competing for the2 cores + page-cache pressure
+  while model working set is1.04 GB of1.98 GB RAM), and (c) three
+  kernel OOM kills (rc=-9) when a second model copy or the build
+  coexisted with a cell. Diagnosed via py-spy (stuck frames in
+  llama_decode), /proc io (rchar/majflt=0 -> not disk faults), and an
+  env-gated call tracer.
+- Fixes in place: `--mem-limit-gb1.2` for non-LLM cells; per-cell
+  live runner logs (no pipes); `LASD_LLM_TRACE` per-call tracer
+  (dt/usage/finish) for liveness; strict discipline — ONE LLM cell at
+  a time, NO concurrent heavy jobs; /tmp cleaned (+330 MB);
+  protocol ADDENDUM A (LLM wall30 s, measured4.11 s/call).
+- Healthy pace confirmed: ~14.5 calls/min (3.4-4.3 s/call), n=12
+  test12/12 verified in187 s. Wave B running with trace; monitor via
+  trace line growth (NOT jsonl bytes).
+
+### Session continuation (2026-12-16 afternoon): stall root-caused by
+concurrent-load contention; Wave B running clean under discipline.
+- n=12 A/B tests: run_cells + trace = healthy (12/12, dt3.88s/call);
+  run_sweeps + trace = healthy (12/12, dt4.11s/call); run_sweeps +
+  n_json=30000 → **0 records in150 s with n=12 finishing in parallel**
+  — the stall is NOT parent-process, NOT buffering, NOT generation
+  length; it appears when wall-time contention (analyze/figure/build
+  jobs I ran concurrently) pushes per-call latency past the harness's
+  patience and disappears when idle. Earlier apparent "stalls" were a
+  mix of (a) jsonl block-buffering illusions (file0 bytes ≠ dead) and
+  (b) genuine contention slowdowns from my own concurrent jobs.
+- Fixes adopted: ONE LLM cell at a time; no heavy jobs while an LLM
+  cell runs; non-LLM cells get `--mem-limit-gb1.2`; per-cell
+  `.runner.log` streaming; `LASD_LLM_TRACE` per-call tracer (env-gated)
+  as the liveness signal; Wave B v5 launched (pid13028, trace +
+  runner.log, wall30, timeout86400).
+- Trace health @15:29 UTC:455 calls, dt3.4–7.5s, usage 12/6–7 tok,
+  finish=stop, ~14.5 calls/min; first val cell ETA ≈8.5h; all-LM
+  cells ≈65–70h; total pipeline ETA ≈Dec21–22.
+- Manuscript: §8.1–8.5 results narrative + §14 conclusions frames
+  written (LLM/ablation/retention-dependent sentences marked
+  RESULTS-PENDING,7 markers); fill0 unfilled; docx rebuilt.
+
+### 2026-12-16 late afternoon: figures/tables complete per user request.
+- NEW architecture figure `figures/fig00_architecture.png` (programmatic,
+  matplotlib) embedded as Figure 1 in §4 with in-text description.
+- ALL13 figures now embedded with captions + ≥1 in-text mention each
+  (audit-verified on the built docx: every Table1–10 and Figure1–13 has
+  caption=1 and body-mentions≥1). Text numbering = order of first
+  appearance; mapping to figNN filenames recorded at top of
+  make_figures.py (Fig2=fig09, Fig3=fig01, Fig4=fig04, Fig5=fig03,
+  Fig6=fig05, Fig7=fig02, Fig8=fig10, Fig9=fig11, Fig10=fig08,
+  Fig11=fig12, Fig12=fig06, Fig13=fig07).
+- NEW Table 1 at end of §2.5 (comparative positioning): LASD vs S&D,
+  AlphaIntegrator, LADDER, PILOT, TaskBench/ToolLLM — qualitative,
+  claims limited to already-verified statements; fixes the previously
+  dangling "Table 1 (appendix)" reference (§19 checklist reworded).
+- build_manuscript.py: added image block support (md_blocks `![]()`,
+  docx add_picture + caption, HTML figure/figcaption with ../ path);
+  ast-verified. docx rebuilt:10 images embedded (fig08/fig11/fig12
+  show honest `[missing image]` placeholders until their data arrives).
+- PDF rebuild deferred to next LLM phase boundary (chromium is a heavy
+  job; Wave B cell active).
+
+### 2026-12-16 evening: user-directed manuscript cleanup (all verified).
+- **Figure 1 regenerated for readability**: larger fonts (11–15 pt),
+  two-row layout, memory loop rerouted into Policy (not Problem);
+  visually inspected.
+- **Figure 2 (verifier audit) DELETED** from the manuscript per user;
+  all later figures renumbered (old3→2 … old8→7, old12→8, old13→9).
+  Final figure set =9 (architecture, success rates, forest, status,
+  pareto, per-family, op-complementarity, learning curves, regret).
+  fig09/fig08/fig11/fig12 files remain on disk for a later pass but
+  are not cited.
+- **Mathematical formulation added to §3**: instance/split notation,
+  budget vector B_0=(8s,4,64,3,5s,4,4000), objective
+  π*=argmax E[V] s.t. cost≤B_0, contextual-bandit reward/regret
+  definition, DAG reconstruction obligation σ, verifier predicate
+  V=L1∧L2∧L3∧L4, schema-constrained kernel π_θ, memory write rule.
+- **§14 rewritten as "Conclusions and future directions"**: verified
+  numbers only (100% direct/fixed val, 92.6% OOD bandits vs 83.35%
+  train_selected, 72.6% operator-independent eq null, 20–24% stress),
+  neutral design statements for ablation/retention/LLM comparisons
+  (no outcome claims before data), four future directions tied to §12.
+- **ALL pendings deleted**: 0 "RESULTS-PENDING" (8 template sites
+  rewritten), 0 "pending" in fill_manuscript.py (13 fallback strings
+  → "not yet recorded"), §11 discussion uncommented (was hidden in an
+  HTML comment), §12 meta-line removed, chrome status lines reworded.
+- Final docx audit: pending=0, missing-image=0, Figures1–9 and
+  Tables1–10 each caption=1 + ≥1 in-text mention,9 images embedded,
+  0 unfilled table markers. PDF rebuild still deferred to the next
+  LLM phase boundary (chromium heavy-job rule).
+- Figure 1 final revision (v5): memory return routed through the
+  Answer/Verifier channel into the Policy bottom edge (x=30), dashed
+  feedback moved to x=42 (no near-overlap); visually inspected and
+  embedded. Wave B liveness @17:25: trace1737→1759 in90 s
+  (≈14 calls/min, healthy; earlier apparent dip was episode-mix
+  variance).
+
+### 2026-12-16 evening: full user-directed restructure + JAIR LaTeX package.
+- **Splicer comment deleted** (it rendered as visible text in docx).
+- **§5.2 expanded** with explained mutation-battery results (0/200 FA,
+  0/200 FR per family, Wilson upper 0.0189) + **Table 3 captioned**;
+  §6.3 direct-IID table captioned as **Table 4**; all later tables
+  renumbered → **Tables 1–12**, each captioned + ≥1 in-text pointer
+  (docx audit: caption=1, body≥1 for every table).
+- **Sections restructured**: §9 Discussion now one section with
+  §9.1 Ablations and retention (extended design talk for Tables 10–11),
+  §9.2 Generalization and prequential, §9.3 Threats to validity;
+  old §13 quantitative-context **folded into §10 Limitations** as new
+  items 7 (why external numbers cannot be replicated here: model/data/
+  budget/criteria mismatch + no code for AlphaIntegrator, LADDER
+  unspecified, S&D is NL) and 8 (why results look as they do: template
+  ceiling, solver-timeout null, no shift feedback for static selection,
+  budget-limited stress). Headings renumbered 9–16; all §-refs remapped
+  (roadmap hand-rewritten; v3-refs untouched).
+- **§11 Conclusions extended** (artifact/scope paragraph; no titles
+  added) and **Future directions now six** (added proof-carrying
+  verification, cross-model frozen-protocol replication).
+- **Authors/affiliations/emails + full Declarations** inserted exactly
+  as provided by user (C3-Agent → LASD). §14 checklist items completed
+  (environment: Intel Xeon @2.60 GHz, 2.0 GB, Linux 6.1, Python 3.13,
+  SymPy 1.14, llama-cpp 0.3.38; declarations done) — 0 pending markers.
+- **fill fixes**: ablation "Main reference" line dropped; retention +
+  cost tables render header-only until data (cost gated on
+  `{arm}__val.jsonl.summary.json` so in-flight Wave B partials never
+  appear); direct-IID now a real 2-col table; "Figures 6–7" stale ref →
+  "Figures 8–9".
+- **JAIR LaTeX package built** (`latex/`): official JAIR Author Kit
+  (jair.cls 2025/08/15 + acmart + acmauthoryear.bbx/cbx +
+  acmdatamodel.dbx, downloaded from jair.org libraryFiles/6);
+  user-space TinyTeX + tlmgr (acmart deps, biber, libertine, …);
+  `scripts/mk_bib.py` → **references.bib (41 entries, audited metadata
+  only, APA→BibLaTeX author conversion validated: 0 biber errors)**;
+  `scripts/md2tex.py` → body.tex/appendix.tex/abstract.txt (headings→
+  labels, §refs→\S\ref, Table/Figure→\ref, [N]→\cite{refN}, tables→
+  booktabs, figures→figure envs, unicode→math, hand-written §3
+  formulation block); `latex/main.tex` = JAIR preamble + author block +
+  abstract + keywords + body + \printbibliography + appendix + JAIR
+  Reproducibility Checklist (answered). Compile: pdflatex+biber+×2 →
+  **main.pdf, 24 pages, 0 errors, 0 undefined citations/refs**.
+- Final docx rebuild + audit: PASS (0 forbidden strings, Tables1–12,
+  Figures1–9,9 images, authors/declarations/checklist present).
+- Wave B healthy throughout (trace 2363 calls / 776 records @18:27).

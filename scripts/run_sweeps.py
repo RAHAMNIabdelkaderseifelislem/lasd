@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Orchestrated arm x split sweeps with resume support.
+
+Runs one run_policy.py subprocess per (arm, split) cell, sequentially.
+A cell is skipped when its .summary.json already exists (resume).
+
+Usage:
+  python3 scripts/run_sweeps.py --phase nonllm --train-selected-op OP
+  python3 scripts/run_sweeps.py --phase llm    --train-selected-op OP
+  python3 scripts/run_sweeps.py --phase ablation --train-selected-op OP
+  python3 scripts/run_sweeps.py --phase preq   --train-selected-op OP
+
+Seeds: protocol arm index -> 1000 + idx (arms in protocol order).
+Sizes: protocol section 8 (pre-hoc resource clarifications).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RUN = os.path.join(_ROOT, "scripts", "run_policy.py")
+OUTDIR = os.path.join(_ROOT, "results", "sweeps")
+
+# (arm_name, idx, extra_args, memory, is_llm)  -- protocol section 3 order
+ARMS = [
+    ("direct",           0,  [],                          "none",    False),
+    ("fixed_linearity",  1,  [],                          "none",    False),
+    ("train_selected",   2,  [],                          "none",    False),
+    ("random",           3,  [],                          "none",    False),
+    ("ucb1",             4,  [],                          "none",    False),
+    ("linucb",           5,  [],                          "none",    False),
+    ("contextual_ts",    6,  [],                          "none",    False),
+    ("llm_only",         7,  [],                          "none",    True),
+    ("llm_retrieval",    8,  [],                          "retrieval", True),
+    ("llm_bandit",       9,  [],                          "retrieval", True),
+    ("bandit_only",      10, [],                          "full",    False),
+    ("repair_ladder",    11, [],                          "none",    False),
+    ("sd_analogue",      12, [],                          "none",    True),
+]
+
+SPLITS_FULL = ["val", "iid", "ood", "stress"]
+
+
+def cell_path(arm: str, split: str, tag: str = "") -> str:
+    name = f"{arm}__{split}{tag}.jsonl"
+    return os.path.join(OUTDIR, name)
+
+
+def run_cell(arm, split, seed, extra, memory, n, warmup, tag="",
+             train_selected_op=None, timeout=14400):
+    out = cell_path(arm, split, tag)
+    summary = out + ".summary.json"
+    if os.path.exists(summary):
+        print(f"SKIP (done): {os.path.basename(out)}", flush=True)
+        return 0
+    cmd = [sys.executable, RUN, "--policy", arm, "--split", split,
+           "--n", str(n), "--seed", str(seed), "--memory", memory,
+           "--out", out]
+    if warmup:
+        cmd += ["--warmup-train", str(warmup)]
+    if train_selected_op:
+        cmd += ["--train-selected-op", train_selected_op]
+    is_llm_arm = any(x in arm for x in ("llm", "sd_analogue"))
+    if not is_llm_arm:
+        cmd += ["--mem-limit-gb", "1.2"]
+    else:
+        # PRE-HOC AMENDMENT (ledger 2026-12-16): measured LLM call
+        # latency 4.11 s median (idle, page-resident) vs protocol's
+        # assumed 0.55-1.2 s/call; wall 8 s strangled multi-call
+        # episodes (61% budget on first cell). LLM arms run wall 30 s
+        # (fits 4 calls x 4.5 s + solve + verify); non-LLM arms keep
+        # 8 s (never binds; max observed well below). Identical for
+        # all LLM arms; reported in manuscript.
+        cmd += ["--wall", "30"]
+    cmd += extra
+    t0 = time.time()
+    print(f"RUN: {' '.join(cmd[-12:])} (n={n})", flush=True)
+    # stream child output to a live per-cell log (no pipes: pipe buffer
+    # / block-buffered stdout interactions stalled earlier runner cells)
+    log_path = out + ".runner.log"
+    with open(log_path, "w") as lf:
+        r = subprocess.run(cmd, cwd=_ROOT, timeout=timeout,
+                           stdout=lf, stderr=subprocess.STDOUT)
+    tail = ""
+    if r.returncode != 0 or not os.path.exists(summary):
+        try:
+            tail = open(log_path).read()[-400:]
+        except OSError:
+            pass
+        print(f"FAIL rc={r.returncode}: {tail}", flush=True)
+        return 1  # never negative (kept failures meaningful)
+    print(f"  done in {time.time()-t0:.0f}s", flush=True)
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--phase", required=True,
+                    choices=["nonllm", "llm", "ablation", "preq"])
+    ap.add_argument("--train-selected-op", default=None)
+    ap.add_argument("--split-filter", default=None,
+                    help="run only this split (debug)")
+    ap.add_argument("--only-non-llm", action="store_true",
+                    help="skip LLM arms (for parallel runner)")
+    ap.add_argument("--only-llm", action="store_true",
+                    help="run only LLM arms")
+    args = ap.parse_args()
+    os.makedirs(OUTDIR, exist_ok=True)
+
+    failures = 0
+    if args.phase == "nonllm":
+        for arm, idx, extra, mem, is_llm in ARMS:
+            if is_llm:
+                continue
+            for split in SPLITS_FULL:
+                if args.split_filter and split != args.split_filter:
+                    continue
+                n = {"val": 2000, "iid": 2000, "ood": 2000,
+                     "stress": 400}[split]
+                failures += run_cell(arm, split, 1000 + idx, extra, mem,
+                                     n, 0, train_selected_op=args.train_selected_op)
+    elif args.phase == "llm":
+        for arm, idx, extra, mem, is_llm in ARMS:
+            if not is_llm:
+                continue
+            for split in SPLITS_FULL:
+                if args.split_filter and split != args.split_filter:
+                    continue
+                n = {"val": 2000, "iid": 1000, "ood": 1000,
+                     "stress": 400}[split]
+                failures += run_cell(arm, split, 1000 + idx, extra, mem,
+                                     n, 0, train_selected_op=args.train_selected_op,
+                                     timeout=86400)
+    elif args.phase == "preq":
+        # adaptive non-LLM arms: full stream + warmup; LLM arms: 800 + 400
+        adaptive = [a for a in ARMS
+                    if a[0] in ("ucb1", "linucb", "contextual_ts",
+                                "bandit_only", "llm_only", "llm_retrieval",
+                                "llm_bandit", "sd_analogue")]
+        for arm, idx, extra, mem, is_llm in adaptive:
+            if args.only_non_llm and is_llm:
+                continue
+            if args.only_llm and not is_llm:
+                continue
+            n, warmup = (800, 400) if is_llm else (1600, 1000)
+            failures += run_cell(arm, "prequential", 1000 + idx, extra, mem,
+                                 n, warmup,
+                                 train_selected_op=args.train_selected_op,
+                                 timeout=21600 if is_llm else 7200)
+    elif args.phase == "ablation":
+        # A1 no-verifier, A2 no-repair, A3 no-memory, A4 no-shuffle,
+        # A7 no-memo, A8 tight budgets -- on val n=500 (positional subset)
+        # A5/A6 are contrasts from the main sweeps (no separate run).
+        base_llm = ["--memory", "retrieval"]
+        abls = [
+            ("A1_no_verify", "llm_bandit",
+             base_llm + ["--no-verify"]),
+            ("A2_no_repair", "llm_bandit",
+             base_llm + ["--attempts", "1"]),
+            ("A3_no_memory", "llm_bandit",
+             ["--memory", "none"]),
+            ("A4_no_shuffle", "llm_bandit",
+             base_llm + ["--no-shuffle"]),
+            ("A7_no_memo", "llm_bandit",
+             base_llm + ["--no-memo"]),
+            ("A8_tight_budget", "llm_bandit",
+             base_llm + ["--wall", "2", "--depth", "2", "--llm-calls", "1"]),
+        ]
+        for tag, arm, extra in abls:
+            idx = dict((a[0], a[1]) for a in ARMS)[arm]
+            mem = "retrieval" if "--memory" not in extra else None
+            # memory already in extra when specified
+            failures += run_cell(arm, "val", 1000 + idx, extra,
+                                 mem or "retrieval", 500, 0, tag="__" + tag,
+                                 train_selected_op=args.train_selected_op,
+                                 timeout=86400)
+        # A3 differs from main llm_bandit run only by memory -> also
+        # compare against main cell; A5/A6 contrasts use main sweep cells.
+
+    print(f"PHASE {args.phase} finished, failures={failures}", flush=True)
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,9 @@
+{
+ "counts": {
+  "test:verified": 2000
+ },
+ "elapsed_s": 97.4,
+ "out": "/home/user/lasd/results/sweeps/direct__val.jsonl",
+ "policy": "direct",
+ "split": "val"
+}

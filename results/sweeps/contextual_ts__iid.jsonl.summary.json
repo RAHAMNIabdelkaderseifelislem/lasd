@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 22,
+  "test:unsupported": 133,
+  "test:verified": 1845
+ },
+ "elapsed_s": 1081.0,
+ "out": "/home/user/lasd/results/sweeps/contextual_ts__iid.jsonl",
+ "policy": "contextual_ts",
+ "split": "iid"
+}

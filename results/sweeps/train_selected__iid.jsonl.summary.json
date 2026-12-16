@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 88,
+  "test:unsupported": 133,
+  "test:verified": 1779
+ },
+ "elapsed_s": 853.5,
+ "out": "/home/user/lasd/results/sweeps/train_selected__iid.jsonl",
+ "policy": "train_selected",
+ "split": "iid"
+}

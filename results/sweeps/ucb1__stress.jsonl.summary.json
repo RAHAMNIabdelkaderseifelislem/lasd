@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 5,
+  "test:unsupported": 304,
+  "test:verified": 91
+ },
+ "elapsed_s": 286.8,
+ "out": "/home/user/lasd/results/sweeps/ucb1__stress.jsonl",
+ "policy": "ucb1",
+ "split": "stress"
+}

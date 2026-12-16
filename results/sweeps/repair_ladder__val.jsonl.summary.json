@@ -1,0 +1,9 @@
+{
+ "counts": {
+  "test:verified": 2000
+ },
+ "elapsed_s": 99.2,
+ "out": "/home/user/lasd/results/sweeps/repair_ladder__val.jsonl",
+ "policy": "repair_ladder",
+ "split": "val"
+}

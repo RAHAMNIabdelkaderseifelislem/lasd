@@ -1,0 +1,16 @@
+RUN: --split val --n 2000 --seed 1010 --memory full --out /home/user/lasd/results/sweeps/bandit_only__val.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 402s
+RUN: --split iid --n 2000 --seed 1010 --memory full --out /home/user/lasd/results/sweeps/bandit_only__iid.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 1370s
+RUN: --split ood --n 2000 --seed 1010 --memory full --out /home/user/lasd/results/sweeps/bandit_only__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 1331s
+RUN: --split stress --n 400 --seed 1010 --memory full --out /home/user/lasd/results/sweeps/bandit_only__stress.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=400)
+  done in 260s
+RUN: --split val --n 2000 --seed 1011 --memory none --out /home/user/lasd/results/sweeps/repair_ladder__val.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 100s
+RUN: --split iid --n 2000 --seed 1011 --memory none --out /home/user/lasd/results/sweeps/repair_ladder__iid.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 902s
+RUN: --split ood --n 2000 --seed 1011 --memory none --out /home/user/lasd/results/sweeps/repair_ladder__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 1169s
+RUN: --split stress --n 400 --seed 1011 --memory none --out /home/user/lasd/results/sweeps/repair_ladder__stress.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=400)
+  done in 75s

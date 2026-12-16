@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 101,
+  "test:rejected": 6,
+  "test:unsupported": 24,
+  "test:verified": 1869
+ },
+ "elapsed_s": 1106.3,
+ "out": "/home/user/lasd/results/sweeps/fixed_linearity__ood.jsonl",
+ "policy": "fixed_linearity",
+ "split": "ood"
+}

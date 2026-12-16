@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 113,
+  "test:rejected": 6,
+  "test:unsupported": 23,
+  "test:verified": 1858
+ },
+ "elapsed_s": 1157.0,
+ "out": "/home/user/lasd/results/sweeps/direct__ood.jsonl",
+ "policy": "direct",
+ "split": "ood"
+}

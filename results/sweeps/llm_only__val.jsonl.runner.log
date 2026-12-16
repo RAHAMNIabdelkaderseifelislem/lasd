@@ -1,0 +1,9 @@
+  [test] 100/2000 1421s {'test:verified': 100}
+  [test] 200/2000 2789s {'test:verified': 200}
+  [test] 300/2000 4177s {'test:verified': 300}
+  [test] 400/2000 5773s {'test:verified': 400}
+  [test] 500/2000 8967s {'test:verified': 500}
+  [test] 600/2000 10510s {'test:verified': 600}
+  [test] 700/2000 11420s {'test:verified': 699, 'test:budget': 1}
+  [test] 800/2000 12526s {'test:verified': 795, 'test:budget': 5}
+  [test] 900/2000 15252s {'test:verified': 861, 'test:budget': 39}

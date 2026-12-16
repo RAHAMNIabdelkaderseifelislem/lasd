@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 34,
+  "test:unsupported": 133,
+  "test:verified": 1833
+ },
+ "elapsed_s": 1369.2,
+ "out": "/home/user/lasd/results/sweeps/bandit_only__iid.jsonl",
+ "policy": "bandit_only",
+ "split": "iid"
+}

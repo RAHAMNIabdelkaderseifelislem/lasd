@@ -1,0 +1,8 @@
+train: 6000 instances, 35 templates
+val: 2000 instances, 17 templates
+iid: 2000 instances, 23 templates
+ood: 2000 instances, 19 templates
+stress: 400 instances
+prequential: 1600 instances
+manifest written
+EXIT=0

@@ -1,0 +1,1 @@
+RUN: --n 2000 --seed 1007 --memory none --out /home/user/lasd/results/sweeps/llm_only__val.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int --wall 30 (n=2000)

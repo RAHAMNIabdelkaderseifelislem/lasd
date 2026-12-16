@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 132,
+  "test:rejected": 5,
+  "test:unsupported": 22,
+  "test:verified": 1841
+ },
+ "elapsed_s": 1330.5,
+ "out": "/home/user/lasd/results/sweeps/bandit_only__ood.jsonl",
+ "policy": "bandit_only",
+ "split": "ood"
+}

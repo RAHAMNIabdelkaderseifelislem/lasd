@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 3,
+  "test:unsupported": 304,
+  "test:verified": 93
+ },
+ "elapsed_s": 164.3,
+ "out": "/home/user/lasd/results/sweeps/contextual_ts__stress.jsonl",
+ "policy": "contextual_ts",
+ "split": "stress"
+}

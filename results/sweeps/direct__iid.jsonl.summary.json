@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 4,
+  "test:unsupported": 133,
+  "test:verified": 1863
+ },
+ "elapsed_s": 900.7,
+ "out": "/home/user/lasd/results/sweeps/direct__iid.jsonl",
+ "policy": "direct",
+ "split": "iid"
+}

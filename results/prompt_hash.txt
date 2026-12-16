@@ -1,0 +1,6 @@
+SYSTEM_PROMPT sha256=e0374d655e9e263b822bff207128f31e386e83d141ed8682dc2246ee58da55c5 len=838
+model=Qwen2.5-1.5B-Instruct-GGUF q4_k_m
+model_sha256=6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e  (computed 2026-12-15 via sha256sum /var/tmp/m.gguf)
+temperature=0 seed=1234 max_tokens=16 n_ctx=2048 n_batch=256 threads=2
+llama-cpp-python=0.3.38
+sd_threshold=0.7 (matches S&D paper default T=0.7)

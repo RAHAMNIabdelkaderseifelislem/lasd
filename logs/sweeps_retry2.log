@@ -1,0 +1,2 @@
+RUN: --n 2000 --seed 1005 --memory none --out /home/user/lasd/results/sweeps/linucb__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int --mem-limit-gb 1.2 (n=2000)
+  done in 1215s

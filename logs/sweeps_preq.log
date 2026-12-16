@@ -1,0 +1,9 @@
+RUN: --n 1600 --seed 1004 --memory none --out /home/user/lasd/results/sweeps/ucb1__prequential.jsonl --warmup-train 1000 --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=1600)
+  done in 808s
+RUN: --n 1600 --seed 1005 --memory none --out /home/user/lasd/results/sweeps/linucb__prequential.jsonl --warmup-train 1000 --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=1600)
+  done in 561s
+RUN: --n 1600 --seed 1006 --memory none --out /home/user/lasd/results/sweeps/contextual_ts__prequential.jsonl --warmup-train 1000 --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=1600)
+  done in 664s
+RUN: --n 1600 --seed 1010 --memory full --out /home/user/lasd/results/sweeps/bandit_only__prequential.jsonl --warmup-train 1000 --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=1600)
+  done in 823s
+PHASE preq finished, failures=0

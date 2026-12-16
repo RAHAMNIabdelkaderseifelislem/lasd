@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 116,
+  "test:rejected": 6,
+  "test:unsupported": 23,
+  "test:verified": 1855
+ },
+ "elapsed_s": 1168.1,
+ "out": "/home/user/lasd/results/sweeps/repair_ladder__ood.jsonl",
+ "policy": "repair_ladder",
+ "split": "ood"
+}

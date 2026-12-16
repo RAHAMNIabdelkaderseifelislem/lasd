@@ -1,0 +1,179 @@
+auditing 1000 instances...
+  50/1000 (2s)
+  100/1000 (4s)
+  150/1000 (5s)
+  200/1000 (7s)
+  250/1000 (8s)
+  300/1000 (13s)
+  350/1000 (17s)
+  400/1000 (21s)
+  450/1000 (26s)
+  500/1000 (30s)
+  550/1000 (71s)
+  600/1000 (161s)
+  650/1000 (232s)
+  700/1000 (285s)
+  750/1000 (25711s)
+  800/1000 (25732s)
+  850/1000 (25753s)
+  900/1000 (25770s)
+  950/1000 (25784s)
+  1000/1000 (25799s)
+{
+ "n_instances": 1000,
+ "wall_cap": 3.0,
+ "families": {
+  "diff": {
+   "n": 250,
+   "direct_rate": 1.0,
+   "per_op": {
+    "chain_rule_diff": {
+     "n": 47,
+     "verified": 47,
+     "rate": 1.0,
+     "median_wall": 0.0052
+    },
+    "direct_diff": {
+     "n": 250,
+     "verified": 250,
+     "rate": 1.0,
+     "median_wall": 0.0093
+    },
+    "expr_tree_diff": {
+     "n": 250,
+     "verified": 250,
+     "rate": 1.0,
+     "median_wall": 0.0099
+    },
+    "linearity_diff": {
+     "n": 91,
+     "verified": 91,
+     "rate": 1.0,
+     "median_wall": 0.0089
+    },
+    "product_rule_diff": {
+     "n": 106,
+     "verified": 106,
+     "rate": 1.0,
+     "median_wall": 0.0085
+    }
+   },
+   "direct_fails_n": 0,
+   "rescued_by": {},
+   "direct_ok_but_no_decomp_ok": 0
+  },
+  "eq": {
+   "n": 250,
+   "direct_rate": 1.0,
+   "per_op": {
+    "direct_eq": {
+     "n": 250,
+     "verified": 250,
+     "rate": 1.0,
+     "median_wall": 0.0335
+    },
+    "factor_eq": {
+     "n": 218,
+     "verified": 218,
+     "rate": 1.0,
+     "median_wall": 0.0356
+    },
+    "quadratic_isolate_eq": {
+     "n": 31,
+     "verified": 31,
+     "rate": 1.0,
+     "median_wall": 0.0298
+    },
+    "substitution_eq": {
+     "n": 1,
+     "verified": 1,
+     "rate": 1.0,
+     "median_wall": 0.03
+    }
+   },
+   "direct_fails_n": 0,
+   "rescued_by": {},
+   "direct_ok_but_no_decomp_ok": 0
+  },
+  "identity": {
+   "n": 250,
+   "direct_rate": 1.0,
+   "per_op": {
+    "coeff_compare_identity": {
+     "n": 174,
+     "verified": 174,
+     "rate": 1.0,
+     "median_wall": 0.0078
+    },
+    "direct_identity": {
+     "n": 250,
+     "verified": 250,
+     "rate": 1.0,
+     "median_wall": 0.0125
+    },
+    "factor_compare_identity": {
+     "n": 174,
+     "verified": 88,
+     "rate": 0.5057,
+     "median_wall": 2.9288
+    },
+    "point_check_identity": {
+     "n": 250,
+     "verified": 250,
+     "rate": 1.0,
+     "median_wall": 0.0094
+    }
+   },
+   "direct_fails_n": 0,
+   "rescued_by": {},
+   "direct_ok_but_no_decomp_ok": 0
+  },
+  "int": {
+   "n": 250,
+   "direct_rate": 1.0,
+   "per_op": {
+    "direct_int": {
+     "n": 250,
+     "verified": 250,
+     "rate": 1.0,
+     "median_wall": 0.0807
+    },
+    "linearity_int": {
+     "n": 130,
+     "verified": 130,
+     "rate": 1.0,
+     "median_wall": 0.0751
+    },
+    "partial_fractions_int": {
+     "n": 54,
+     "verified": 54,
+     "rate": 1.0,
+     "median_wall": 0.1502
+    },
+    "parts_int": {
+     "n": 3,
+     "verified": 3,
+     "rate": 1.0,
+     "median_wall": 0.0537
+    },
+    "recursive_int": {
+     "n": 130,
+     "verified": 130,
+     "rate": 1.0,
+     "median_wall": 0.0708
+    },
+    "substitution_int": {
+     "n": 25,
+     "verified": 25,
+     "rate": 1.0,
+     "median_wall": 0.1384
+    }
+   },
+   "direct_fails_n": 0,
+   "rescued_by": {},
+   "direct_ok_but_no_decomp_ok": 0
+  }
+ }
+}
+wrote results/op_audit.jsonl and results/op_audit_summary.json
+EXIT=0

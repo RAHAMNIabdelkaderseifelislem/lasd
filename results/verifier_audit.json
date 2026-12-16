@@ -1,0 +1,78 @@
+{
+ "families": {
+  "diff": {
+   "corrupt_accepted_examples": [],
+   "false_accept_ci95": [
+    0.0,
+    0.018845
+   ],
+   "false_accept_rate": 0.0,
+   "false_accepts": 0,
+   "false_reject_ci95": [
+    0.0,
+    0.018845
+   ],
+   "false_reject_rate": 0.0,
+   "false_rejects": 0,
+   "n_corrupt": 200,
+   "n_valid": 200,
+   "valid_rejected_examples": []
+  },
+  "eq": {
+   "corrupt_accepted_examples": [],
+   "false_accept_ci95": [
+    0.0,
+    0.018845
+   ],
+   "false_accept_rate": 0.0,
+   "false_accepts": 0,
+   "false_reject_ci95": [
+    0.0,
+    0.018845
+   ],
+   "false_reject_rate": 0.0,
+   "false_rejects": 0,
+   "n_corrupt": 200,
+   "n_valid": 200,
+   "valid_rejected_examples": []
+  },
+  "identity": {
+   "corrupt_accepted_examples": [],
+   "false_accept_ci95": [
+    0.0,
+    0.018845
+   ],
+   "false_accept_rate": 0.0,
+   "false_accepts": 0,
+   "false_reject_ci95": [
+    0.0,
+    0.018845
+   ],
+   "false_reject_rate": 0.0,
+   "false_rejects": 0,
+   "n_corrupt": 200,
+   "n_valid": 200,
+   "valid_rejected_examples": []
+  },
+  "int": {
+   "corrupt_accepted_examples": [],
+   "false_accept_ci95": [
+    0.0,
+    0.018845
+   ],
+   "false_accept_rate": 0.0,
+   "false_accepts": 0,
+   "false_reject_ci95": [
+    0.0,
+    0.018845
+   ],
+   "false_reject_rate": 0.0,
+   "false_rejects": 0,
+   "n_corrupt": 200,
+   "n_valid": 200,
+   "valid_rejected_examples": []
+  }
+ },
+ "n_per_family": 200,
+ "seed": 20261215
+}

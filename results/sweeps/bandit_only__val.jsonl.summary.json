@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 29,
+  "test:verified": 1971
+ },
+ "elapsed_s": 400.7,
+ "out": "/home/user/lasd/results/sweeps/bandit_only__val.jsonl",
+ "policy": "bandit_only",
+ "split": "val"
+}

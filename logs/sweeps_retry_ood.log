@@ -1,0 +1,11 @@
+RUN: --n 2000 --seed 1003 --memory none --out /home/user/lasd/results/sweeps/random__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int --mem-limit-gb 1.2 (n=2000)
+  done in 4697s
+RUN: --n 2000 --seed 1005 --memory none --out /home/user/lasd/results/sweeps/linucb__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int --mem-limit-gb 1.2 (n=2000)
+FAIL rc=-9: 00/2000 2s {'test:verified': 95, 'test:budget': 2, 'test:rejected': 3}
+  [test] 200/2000 4s {'test:verified': 194, 'test:budget': 2, 'test:rejected': 4}
+  [test] 300/2000 7s {'test:verified': 294, 'test:budget': 2, 'test:rejected': 4}
+  [test] 400/2000 9s {'test:verified': 392, 'test:budget': 3, 'test:rejected': 5}
+  [test] 500/2000 11s {'test:verified': 491, 'test:budget': 3, 'test:rejected': 6}
+
+RUN: --n 2000 --seed 1006 --memory none --out /home/user/lasd/results/sweeps/contextual_ts__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int --mem-limit-gb 1.2 (n=2000)
+  done in 1187s

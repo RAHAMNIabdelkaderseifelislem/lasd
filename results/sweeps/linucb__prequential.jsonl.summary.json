@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "test:budget": 42,
+  "test:rejected": 1,
+  "test:unsupported": 7,
+  "test:verified": 1550,
+  "train:budget": 2,
+  "train:verified": 998
+ },
+ "elapsed_s": 560.1,
+ "out": "/home/user/lasd/results/sweeps/linucb__prequential.jsonl",
+ "policy": "linucb",
+ "split": "prequential"
+}

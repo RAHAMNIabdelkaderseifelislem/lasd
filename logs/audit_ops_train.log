@@ -1,0 +1,167 @@
+auditing 600 instances...
+  50/600 (2s)
+  100/600 (3s)
+  150/600 (5s)
+  200/600 (9s)
+  250/600 (16s)
+  300/600 (23s)
+  350/600 (49s)
+  400/600 (107s)
+  450/600 (150s)
+  500/600 (191s)
+  550/600 (230s)
+  600/600 (274s)
+{
+ "n_instances": 600,
+ "wall_cap": 3.0,
+ "families": {
+  "diff": {
+   "n": 150,
+   "direct_rate": 1.0,
+   "per_op": {
+    "chain_rule_diff": {
+     "n": 59,
+     "verified": 59,
+     "rate": 1.0,
+     "median_wall": 0.0061
+    },
+    "direct_diff": {
+     "n": 150,
+     "verified": 150,
+     "rate": 1.0,
+     "median_wall": 0.0126
+    },
+    "expr_tree_diff": {
+     "n": 150,
+     "verified": 150,
+     "rate": 1.0,
+     "median_wall": 0.0089
+    },
+    "linearity_diff": {
+     "n": 27,
+     "verified": 27,
+     "rate": 1.0,
+     "median_wall": 0.0111
+    },
+    "product_rule_diff": {
+     "n": 43,
+     "verified": 43,
+     "rate": 1.0,
+     "median_wall": 0.0102
+    }
+   },
+   "direct_fails_n": 0,
+   "rescued_by": {},
+   "direct_ok_but_no_decomp_ok": 0
+  },
+  "eq": {
+   "n": 150,
+   "direct_rate": 0.9867,
+   "per_op": {
+    "direct_eq": {
+     "n": 150,
+     "verified": 148,
+     "rate": 0.9867,
+     "median_wall": 0.0321
+    },
+    "factor_eq": {
+     "n": 112,
+     "verified": 112,
+     "rate": 1.0,
+     "median_wall": 0.0266
+    },
+    "quadratic_isolate_eq": {
+     "n": 33,
+     "verified": 33,
+     "rate": 1.0,
+     "median_wall": 0.0309
+    },
+    "substitution_eq": {
+     "n": 7,
+     "verified": 7,
+     "rate": 1.0,
+     "median_wall": 0.0497
+    }
+   },
+   "direct_fails_n": 2,
+   "rescued_by": {
+    "substitution_eq": 2
+   },
+   "direct_ok_but_no_decomp_ok": 0
+  },
+  "identity": {
+   "n": 150,
+   "direct_rate": 1.0,
+   "per_op": {
+    "coeff_compare_identity": {
+     "n": 108,
+     "verified": 108,
+     "rate": 1.0,
+     "median_wall": 0.0071
+    },
+    "direct_identity": {
+     "n": 150,
+     "verified": 150,
+     "rate": 1.0,
+     "median_wall": 0.0136
+    },
+    "factor_compare_identity": {
+     "n": 101,
+     "verified": 70,
+     "rate": 0.6931,
+     "median_wall": 0.1752
+    },
+    "point_check_identity": {
+     "n": 150,
+     "verified": 150,
+     "rate": 1.0,
+     "median_wall": 0.0103
+    }
+   },
+   "direct_fails_n": 0,
+   "rescued_by": {},
+   "direct_ok_but_no_decomp_ok": 0
+  },
+  "int": {
+   "n": 150,
+   "direct_rate": 1.0,
+   "per_op": {
+    "direct_int": {
+     "n": 150,
+     "verified": 150,
+     "rate": 1.0,
+     "median_wall": 0.1136
+    },
+    "linearity_int": {
+     "n": 81,
+     "verified": 81,
+     "rate": 1.0,
+     "median_wall": 0.1283
+    },
+    "partial_fractions_int": {
+     "n": 29,
+     "verified": 29,
+     "rate": 1.0,
+     "median_wall": 0.1913
+    },
+    "recursive_int": {
+     "n": 100,
+     "verified": 100,
+     "rate": 1.0,
+     "median_wall": 0.1862
+    },
+    "substitution_int": {
+     "n": 39,
+     "verified": 39,
+     "rate": 1.0,
+     "median_wall": 0.1639
+    }
+   },
+   "direct_fails_n": 0,
+   "rescued_by": {},
+   "direct_ok_but_no_decomp_ok": 0
+  }
+ }
+}
+wrote results/op_audit_train.jsonl and results/op_audit_summary.json
+EXIT=0

@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 1,
+  "test:unsupported": 304,
+  "test:verified": 95
+ },
+ "elapsed_s": 173.2,
+ "out": "/home/user/lasd/results/sweeps/linucb__stress.jsonl",
+ "policy": "linucb",
+ "split": "stress"
+}

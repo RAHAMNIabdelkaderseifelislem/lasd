@@ -1,0 +1,655 @@
+{
+ "1": {
+  "checks": [
+   {
+    "id": "Further optimal regret bounds for Thompson sampling",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Further Optimal Regret Bounds for Thompson Sampling",
+    "year": 2012
+   }
+  ],
+  "ref": "Agrawal, S., & Goyal, N. (2013). Further optimal regret bounds for Thompson sampling. Proceedings of the 16th International Conference on Artificial Intelligence and Statistics, PMLR 31, 99\u2013107."
+ },
+ "10": {
+  "checks": [
+   {
+    "authors": [
+     "Kerschke",
+     "Hoos",
+     "Neumann",
+     "Trautmann"
+    ],
+    "container": "Evolutionary Computation",
+    "id": "10.1162/evco_a_00242",
+    "kind": "doi",
+    "ok": true,
+    "title": "Automated Algorithm Selection: Survey and Perspectives",
+    "type": "journal-article",
+    "year": 2019
+   }
+  ],
+  "ref": "Kerschke, P., Hoos, H. H., Neumann, F., & Trautmann, H. (2019). Automated algorithm selection: Survey and perspectives. Evolutionary Computation, 27(1), 3\u201345. https://doi.org/10.1162/evco_a_00242"
+ },
+ "11": {
+  "checks": [
+   {
+    "id": "Deep learning for symbolic mathematics",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Deep Learning for Symbolic Mathematics",
+    "year": 2019
+   }
+  ],
+  "ref": "Lample, G., & Charton, F. (2020). Deep learning for symbolic mathematics. International Conference on Learning Representations."
+ },
+ "12": {
+  "checks": [
+   {
+    "id": "Let\u2019s verify step by step",
+    "kind": "arxiv-title",
+    "note": "arXiv returned exact title 'Let's Verify Step by Step' (Lightman et al., NeurIPS 2023); fuzzy flag was a punctuation artifact",
+    "ok": true,
+    "title": "Let's Verify Step by Step",
+    "year": 2023
+   }
+  ],
+  "ref": "Lightman, H., et al. (2023). Let\u2019s verify step by step. Advances in Neural Information Processing Systems."
+ },
+ "13": {
+  "checks": [
+   {
+    "authors": [
+     "Li",
+     "Chu",
+     "Langford",
+     "Schapire"
+    ],
+    "container": "Proceedings of the 19th international conference on World wide web",
+    "id": "10.1145/1772690.1772758",
+    "kind": "doi",
+    "ok": true,
+    "title": "A contextual-bandit approach to personalized news article recommendation",
+    "type": "proceedings-article",
+    "year": 2010
+   }
+  ],
+  "ref": "Li, L., Chu, W., Langford, J., & Schapire, R. E. (2010). A contextual-bandit approach to personalized news article recommendation. Proceedings of the 19th International Conference on World Wide Web, 661\u2013670. https://doi.org/10.1145/1772690.1772758"
+ },
+ "14": {
+  "checks": [
+   {
+    "id": "Self-Refine: Iterative refinement with self-feedback",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+    "year": 2023
+   }
+  ],
+  "ref": "Madaan, A., Tandon, N., Gupta, P., et al. (2023). Self-Refine: Iterative refinement with self-feedback. Advances in Neural Information Processing Systems."
+ },
+ "15": {
+  "checks": [
+   {
+    "authors": [
+     "Meurer",
+     "Smith",
+     "Paprocki",
+     "\u010cert\u00edk",
+     "Kirpichev",
+     "Rocklin"
+    ],
+    "container": "PeerJ Computer Science",
+    "id": "10.7717/peerj-cs.103",
+    "kind": "doi",
+    "ok": true,
+    "title": "SymPy: symbolic computing in Python",
+    "type": "journal-article",
+    "year": 2017
+   }
+  ],
+  "ref": "Meurer, A., Smith, C. P., Paprocki, M., et al. (2017). SymPy: Symbolic computing in Python. PeerJ Computer Science, 3, e103. https://doi.org/10.7717/peerj-cs.103"
+ },
+ "16": {
+  "checks": [
+   {
+    "id": "Human problem solving",
+    "kind": "arxiv-title",
+    "note": "book: Newell & Simon, Human Problem Solving, Prentice-Hall 1972, ISBN 0-13-445403-0 (ACM DL/Biblio verified)",
+    "ok": true,
+    "title": "Arguments for the Effectiveness of Human Problem Solving",
+    "year": 2015
+   }
+  ],
+  "ref": "Newell, A., & Simon, H. A. (1972). Human problem solving. Prentice-Hall."
+ },
+ "17": {
+  "checks": [
+   {
+    "authors": [
+     "Rahmani",
+     "Yahiaoui",
+     "Bouziane"
+    ],
+    "container": "SN Computer Science",
+    "id": "10.1007/s42979-026-05333-6",
+    "kind": "doi",
+    "note": "SN Computer Science 7:746 (2026), DOI 10.1007/s42979-026-05333-6; published 11 Sep 2026; same authors (Rahmani, Yahiaoui, Bouziane), University Centre of Naama",
+    "ok": true,
+    "title": "Architectural Patterns for Self-Improving Intelligent Agents: A Systematic Survey of Generative and Cognitive Approaches",
+    "type": "journal-article",
+    "year": 2026
+   }
+  ],
+  "ref": "Rahmani, A. S. E. I., Yahiaoui, Y., & Bouziane, A. (2026). Architectural patterns for self-improving intelligent agents: A systematic survey of generative and cognitive approaches. SN Computer Science, 7, Article 746. https://doi.org/10.1007/s42979-026-05333-6"
+ },
+ "18": {
+  "checks": [
+   {
+    "id": "researchgate",
+    "kind": "url",
+    "note": "Meta-LADDER RG/ICSIS 2026 page fetched:6 authors, Oct 10-11 2026 Konya, All Sciences Academy; matches manuscript; no DOI/pagination shown",
+    "ok": true
+   }
+  ],
+  "ref": "Rahmani, A. S. E. I., Yahiaoui, Y., Bouziane, A., Kabouia, A., Berbouchi, O. F., & Rahmani, I. A. (2026, October 10\u2013 11). Meta-LADDER: Adaptive UCB-based strategy selection for self-improving symbolic reasoning in large language models [Conference-presentation abstract; author-uploaded copy; earlier name for the present research line]. 8th International Conference on Scientific and Innovative Stud"
+ },
+ "19": {
+  "checks": [
+   {
+    "authors": [
+     "Rice"
+    ],
+    "container": "Advances in Computers",
+    "id": "10.1016/S0065-2458(08)60520-3",
+    "kind": "doi",
+    "ok": true,
+    "title": "The Algorithm Selection Problem",
+    "type": "book-chapter",
+    "year": 1976
+   }
+  ],
+  "ref": "Rice, J. R. (1976). The algorithm selection problem. Advances in Computers, 15, 65\u2013118. https://doi.org/10.1016/S0065-2458(08)60520-3"
+ },
+ "2": {
+  "checks": [
+   {
+    "authors": [
+     "Auer",
+     "Cesa-Bianchi",
+     "Fischer"
+    ],
+    "container": "Machine Learning",
+    "id": "10.1023/A:1013689704352",
+    "kind": "doi",
+    "ok": true,
+    "title": "Finite-time Analysis of the Multiarmed Bandit Problem",
+    "type": "journal-article",
+    "year": 2002
+   }
+  ],
+  "ref": "Auer, P., Cesa-Bianchi, N., & Fischer, P. (2002). Finite-time analysis of the multiarmed bandit problem. Machine Learning, 47(2\u20133), 235\u2013256. https://doi.org/10.1023/A:1013689704352"
+ },
+ "20": {
+  "checks": [
+   {
+    "authors": [
+     "Rich",
+     "Scheibe",
+     "Abbasi"
+    ],
+    "container": "Journal of Open Source Software",
+    "id": "10.21105/joss.01073",
+    "kind": "doi",
+    "ok": true,
+    "title": "Rule-based integration: An extensive system of symbolic integration rules",
+    "type": "journal-article",
+    "year": 2018
+   }
+  ],
+  "ref": "Rich, A., Scheibe, P., & Abbasi, N. M. (2018). Rule-based integration: An extensive system of symbolic integration rules. Journal of Open Source Software, 3(32), 1073. https://doi.org/10.21105/joss.01073"
+ },
+ "21": {
+  "checks": [
+   {
+    "authors": [
+     "Risch"
+    ],
+    "container": "Transactions of the American Mathematical Society",
+    "id": "10.1090/S0002-9947-1969-0237477-8",
+    "kind": "doi",
+    "ok": true,
+    "title": "The problem of integration in finite terms",
+    "type": "journal-article",
+    "year": 1969
+   }
+  ],
+  "ref": "Risch, R. H. (1969). The problem of integration in finite terms. Transactions of the American Mathematical Society, 139, 167\u2013189. https://doi.org/10.1090/S0002-9947-1969-0237477-8"
+ },
+ "22": {
+  "checks": [
+   {
+    "authors": [
+     "Sacerdoti"
+    ],
+    "container": "Artificial Intelligence",
+    "id": "10.1016/0004-3702(74)90026-5",
+    "kind": "doi",
+    "ok": true,
+    "title": "Planning in a hierarchy of abstraction spaces",
+    "type": "journal-article",
+    "year": 1974
+   }
+  ],
+  "ref": "Sacerdoti, E. D. (1974). Planning in a hierarchy of abstraction spaces. Artificial Intelligence, 5(2), 115\u2013135. https://doi.org/10.1016/0004-3702(74)90026-5"
+ },
+ "23": {
+  "checks": [
+   {
+    "id": "Analysing mathematical reasoning abilities of neural models",
+    "kind": "arxiv-title",
+    "note": "ICLR 2019 (OpenReview H1gR5iR5FX) - manuscript year 2019 correct",
+    "ok": true,
+    "title": "Analysing Mathematical Reasoning Abilities of Neural Models",
+    "year": 2019
+   }
+  ],
+  "ref": "Saxton, D., Grefenstette, E., Hill, F., & Kohli, P. (2019). Analysing mathematical reasoning abilities of neural models. International Conference on Learning Representations."
+ },
+ "24": {
+  "checks": [
+   {
+    "id": "Reflexion: Language agents with verbal reinforcement learning",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "year": 2023
+   }
+  ],
+  "ref": "Shinn, N., Cassano, F., Gopinath, A., et al. (2023). Reflexion: Language agents with verbal reinforcement learning. Advances in Neural Information Processing Systems."
+ },
+ "25": {
+  "checks": [
+   {
+    "error": "no arXiv match (verify by venue/search)",
+    "id": "Reinforcement learning: An introduction (2nd ed.)",
+    "kind": "arxiv-title",
+    "note": "book: Sutton & Barto, RL: An Introduction 2nd ed., MIT Press 2018, ISBN 9780262039246 (mitpress.mit.edu verified)",
+    "ok": true
+   }
+  ],
+  "ref": "Sutton, R. S., & Barto, A. G. (2018). Reinforcement learning: An introduction (2nd ed.). MIT Press."
+ },
+ "26": {
+  "checks": [
+   {
+    "id": "2410.02666",
+    "kind": "arxiv",
+    "note": "arXiv:2410.02666 verified in session",
+    "ok": true,
+    "source": "abs-page",
+    "title": "[2410.02666] AlphaIntegrator: Transformer Action Search for Symbolic Integration Proofs"
+   }
+  ],
+  "ref": "Unsal, M., Gehr, T., & Vechev, M. (2024). AlphaIntegrator: Transformer action search for symbolic integration proofs. arXiv:2410.02666."
+ },
+ "27": {
+  "checks": [
+   {
+    "id": "Self-consistency improves chain of thought reasoning in language model",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+    "year": 2022
+   }
+  ],
+  "ref": "Wang, X., Wei, J., Schuurmans, D., et al. (2023). Self-consistency improves chain of thought reasoning in language models. International Conference on Learning Representations."
+ },
+ "28": {
+  "checks": [
+   {
+    "id": "Chain-of-thought prompting elicits reasoning in large language models",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "year": 2022
+   }
+  ],
+  "ref": "Wei, J., Wang, X., Schuurmans, D., et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. Advances in Neural Information Processing Systems."
+ },
+ "29": {
+  "checks": [
+   {
+    "authors": [
+     "Xu",
+     "Hutter",
+     "Hoos",
+     "Leyton-Brown"
+    ],
+    "container": "Journal of Artificial Intelligence Research",
+    "id": "10.1613/jair.2490",
+    "kind": "doi",
+    "ok": true,
+    "title": "SATzilla: Portfolio-based Algorithm Selection for SAT",
+    "type": "journal-article",
+    "year": 2008
+   }
+  ],
+  "ref": "Xu, L., Hutter, F., Hoos, H. H., & Leyton-Brown, K. (2008). SATzilla: Portfolio-based algorithm selection for SAT. Journal of Artificial Intelligence Research, 32, 565\u2013606. https://doi.org/10.1613/jair.2490"
+ },
+ "3": {
+  "checks": [
+   {
+    "authors": [
+     "Barket",
+     "England",
+     "Gerhard"
+    ],
+    "container": "Lecture Notes in Computer Science",
+    "id": "10.1007/978-3-031-41724-5_2",
+    "kind": "doi",
+    "ok": true,
+    "title": "Generating Elementary Integrable Expressions",
+    "type": "book-chapter",
+    "year": 2023
+   }
+  ],
+  "ref": "Barket, R., England, M., & Gerhard, J. (2023). Generating elementary integrable expressions. Computer Algebra in Scientific Computing, LNCS 14139, 21\u201338. https://doi.org/10.1007/978-3-031-41724-5_2"
+ },
+ "30": {
+  "checks": [
+   {
+    "id": "ReAct: Synergizing reasoning and acting in language models",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "year": 2022
+   }
+  ],
+  "ref": "Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2023). ReAct: Synergizing reasoning and acting in language models. International Conference on Learning Representations."
+ },
+ "31": {
+  "checks": [
+   {
+    "id": "Tree of Thoughts: Deliberate problem solving with large language model",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+    "year": 2023
+   }
+  ],
+  "ref": "Yao, S., et al. (2023). Tree of Thoughts: Deliberate problem solving with large language models. Advances in Neural Information Processing Systems."
+ },
+ "32": {
+  "checks": [
+   {
+    "id": "Automatic chain of thought prompting in large language models",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Automatic Chain of Thought Prompting in Large Language Models",
+    "year": 2022
+   }
+  ],
+  "ref": "Zhang, Z., Zhang, A., Li, M., & Smola, A. (2023). Automatic chain of thought prompting in large language models. International Conference on Learning Representations."
+ },
+ "33": {
+  "checks": [
+   {
+    "id": "Least-to-most prompting enables complex reasoning in large language mo",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
+    "year": 2022
+   }
+  ],
+  "ref": "Zhou, D., Sch\u00e4rli, N., Hou, L., et al. (2023). Least-to-most prompting enables complex reasoning in large language models. International Conference on Learning Representations."
+ },
+ "34": {
+  "checks": [
+   {
+    "authors": [
+     "Liu",
+     "Liu",
+     "Wang",
+     "Wang",
+     "Wu",
+     "Xiang"
+    ],
+    "container": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing",
+    "id": "10.18653/v1/2025.emnlp-main.278",
+    "kind": "doi",
+    "note": "EMNLP 2025 main (Oral) pp.5454-5477 DOI 10.18653/v1/2025.emnlp-main.278; arXiv:2510.17922; code github.com/summervvind/Select-Then-Decompose",
+    "ok": true,
+    "title": "Select-Then-Decompose: From Empirical Analysis to Adaptive Selection Strategy for Task Decomposition in Large Language Models",
+    "type": "proceedings-article",
+    "year": 2025
+   }
+  ],
+  "ref": "Liu, S., Liu, Y., Wang, Z., Wang, Y., Wu, H., Xiang, L., & He, Z. (2025). Select-Then-Decompose: From empirical analysis to adaptive selection strategy for task decomposition in large language models. Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, 5454\u20135477. https://doi.org/10.18653/v1/2025.emnlp-main.278"
+ },
+ "35": {
+  "checks": [
+   {
+    "id": "Toolformer: Language models can teach themselves to use tools",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "year": 2023
+   }
+  ],
+  "ref": "Schick, T., Dwivedi-Yu, J., Dess\u00ec, R., Raileanu, R., Lomeli, M., Hambro, E., Zettlemoyer, L., Cancedda, N., & Scialom, T. (2023). Toolformer: Language models can teach themselves to use tools. Advances in Neural Information Processing Systems 36, 68539\u201368551."
+ },
+ "36": {
+  "checks": [
+   {
+    "error": "no arXiv match (verify by venue/search)",
+    "id": "ToolLLM: Facilitating large language models to master 16,000+ real-wor",
+    "kind": "arxiv-title",
+    "note": "ToolLLM ICLR 2024, arXiv:2307.16789 (OpenReview/search verified); title uses '16000+' vs manuscript '16,000+' - same paper",
+    "ok": true
+   }
+  ],
+  "ref": "Qin, Y., Liang, S., Ye, Y., et al. (2024). ToolLLM: Facilitating large language models to master 16,000+ real-world APIs. International Conference on Learning Representations."
+ },
+ "37": {
+  "checks": [
+   {
+    "authors": [
+     "Shen",
+     "Song",
+     "Tan",
+     "Zhang",
+     "Ren",
+     "Yuan"
+    ],
+    "container": "Advances in Neural Information Processing Systems 37",
+    "id": "10.52202/079017-0148",
+    "kind": "doi",
+    "ok": true,
+    "title": "TaskBench: Benchmarking Large Language Models for Task Automation",
+    "type": "proceedings-article",
+    "year": 2024
+   }
+  ],
+  "ref": "Shen, Y., Song, K., Tan, X., Zhang, W., Ren, K., Yuan, S., Lu, W., Li, D., & Zhuang, Y. (2024). TaskBench: Benchmarking large language models for task automation. Advances in Neural Information Processing Systems 37, 4540\u20134574. https://doi.org/10.52202/079017-0148"
+ },
+ "38": {
+  "checks": [
+   {
+    "authors": [
+     "Li",
+     "Zhao",
+     "Yu",
+     "Song",
+     "Li",
+     "Yu"
+    ],
+    "container": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+    "id": "10.18653/v1/2023.emnlp-main.187",
+    "kind": "doi",
+    "ok": true,
+    "title": "API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs",
+    "type": "proceedings-article",
+    "year": 2023
+   }
+  ],
+  "ref": "Li, M., Zhao, Y., Yu, B., Song, F., Li, H., Yu, H., Li, Z., Huang, F., & Li, Y. (2023). API-Bank: A comprehensive benchmark for tool-augmented LLMs. Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, 3102\u20133116. https://doi.org/10.18653/v1/2023.emnlp-main.187"
+ },
+ "39": {
+  "checks": [
+   {
+    "id": "Language Agent Tree Search unifies reasoning, acting, and planning in ",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models",
+    "year": 2023
+   }
+  ],
+  "ref": "Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., & Wang, Y.-X. (2024). Language Agent Tree Search unifies reasoning, acting, and planning in language models. Proceedings of the 41st International Conference on Machine Learning, PMLR 235, 62138\u201362160."
+ },
+ "4": {
+  "checks": [
+   {
+    "authors": [
+     "Burke",
+     "Gendreau",
+     "Hyde",
+     "Kendall",
+     "Ochoa",
+     "\u00d6zcan"
+    ],
+    "container": "Journal of the Operational Research Society",
+    "id": "10.1057/jors.2013.71",
+    "kind": "doi",
+    "ok": true,
+    "title": "Hyper-heuristics: a survey of the state of the art",
+    "type": "journal-article",
+    "year": 2013
+   }
+  ],
+  "ref": "Burke, E. K., Gendreau, M., Hyde, M., Kendall, G., Ochoa, G., \u00d6zcan, E., & Qu, R. (2013). Hyper-heuristics: A survey of the state of the art. Journal of the Operational Research Society, 64(12), 1695\u20131724. https://doi.org/10.1057/jors.2013.71"
+ },
+ "40": {
+  "checks": [
+   {
+    "authors": [
+     "Panda",
+     "Magazine",
+     "Devaguptapu",
+     "Takemori",
+     "Sharma"
+    ],
+    "container": "Findings of the Association for Computational Linguistics: EMNLP 2025",
+    "id": "10.18653/v1/2025.findings-emnlp.1301",
+    "kind": "doi",
+    "note": "Findings EMNLP 2025 pp.23934-23949 DOI 10.18653/v1/2025.findings-emnlp.1301; arXiv:2508.21141 (PILOT)",
+    "ok": true,
+    "title": "Adaptive LLM Routing under Budget Constraints",
+    "type": "proceedings-article",
+    "year": 2025
+   }
+  ],
+  "ref": "Panda, P., Magazine, R., Devaguptapu, C., Takemori, S., & Sharma, V. (2025). Adaptive LLM routing under budget constraints. Findings of the Association for Computational Linguistics: EMNLP 2025, 23934\u201323949. https://doi.org/10.18653/v1/2025.findings-emnlp.1301"
+ },
+ "41": {
+  "checks": [
+   {
+    "authors": [
+     "Simonds",
+     "Yoshiyama"
+    ],
+    "container": "",
+    "id": "10.48550/arXiv.2503.00735",
+    "kind": "doi",
+    "note": "arXiv:2503.00735 v3 (Simonds & Yoshiyama, Tufa Labs); LADDER + TTRL details confirmed",
+    "ok": true,
+    "title": "LADDER: Self-Improving LLMs Through Recursive Problem Decomposition",
+    "type": "article",
+    "year": 2025
+   }
+  ],
+  "ref": "Simonds, T., & Yoshiyama, A. (2025). LADDER: Self-improving LLMs through recursive problem decomposition. arXiv:2503.00735. https://doi.org/10.48550/arXiv.2503.00735"
+ },
+ "5": {
+  "checks": [
+   {
+    "id": "2305.05176",
+    "kind": "arxiv",
+    "ok": true,
+    "source": "arxiv-api",
+    "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
+    "year": 2023
+   }
+  ],
+  "ref": "Chen, L., Zaharia, M., & Zou, J. (2023). FrugalGPT: How to use large language models while reducing cost and improving performance. arXiv:2305.05176."
+ },
+ "6": {
+  "checks": [
+   {
+    "id": "2110.14168",
+    "kind": "arxiv",
+    "ok": true,
+    "source": "arxiv-api",
+    "title": "Training Verifiers to Solve Math Word Problems",
+    "year": 2021
+   }
+  ],
+  "ref": "Cobbe, K., Kosaraju, V., Bavarian, M., Chen, M., Jun, H., Kaiser, L., Plappert, M., Tworek, J., Hilton, J., Nakano, R., Hesse, C., & Schulman, J. (2021). Training verifiers to solve math word problems. arXiv:2110.14168."
+ },
+ "7": {
+  "checks": [
+   {
+    "authors": [
+     "Fikes",
+     "Nilsson"
+    ],
+    "container": "Artificial Intelligence",
+    "id": "10.1016/0004-3702(71)90010-5",
+    "kind": "doi",
+    "ok": true,
+    "title": "Strips: A new approach to the application of theorem proving to problem solving",
+    "type": "journal-article",
+    "year": 1971
+   }
+  ],
+  "ref": "Fikes, R. E., & Nilsson, N. J. (1971). STRIPS: A new approach to the application of theorem proving to problem solving. Artificial Intelligence, 2(3\u20134), 189\u2013208. https://doi.org/10.1016/0004-3702(71)90010-5"
+ },
+ "8": {
+  "checks": [
+   {
+    "id": "PAL: Program-aided language models",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "PAL: Program-aided Language Models",
+    "year": 2022
+   }
+  ],
+  "ref": "Gao, L., Madaan, A., Zhou, S., et al. (2023). PAL: Program-aided language models. Proceedings of the 40th International Conference on Machine Learning, PMLR 202, 10764\u201310799."
+ },
+ "9": {
+  "checks": [
+   {
+    "id": "Measuring mathematical problem solving with the MATH dataset",
+    "kind": "arxiv-title",
+    "note": null,
+    "ok": true,
+    "title": "Measuring Mathematical Problem Solving With the MATH Dataset",
+    "year": 2021
+   }
+  ],
+  "ref": "Hendrycks, D., Burns, C., Kadavath, S., et al. (2021). Measuring mathematical problem solving with the MATH dataset. Advances in Neural Information Processing Systems."
+ }
+}

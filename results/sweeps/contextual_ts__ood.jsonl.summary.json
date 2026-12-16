@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 118,
+  "test:rejected": 6,
+  "test:unsupported": 23,
+  "test:verified": 1853
+ },
+ "elapsed_s": 1185.6,
+ "out": "/home/user/lasd/results/sweeps/contextual_ts__ood.jsonl",
+ "policy": "contextual_ts",
+ "split": "ood"
+}

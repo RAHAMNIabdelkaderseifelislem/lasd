@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 15,
+  "test:verified": 1985
+ },
+ "elapsed_s": 286.5,
+ "out": "/home/user/lasd/results/sweeps/contextual_ts__val.jsonl",
+ "policy": "contextual_ts",
+ "split": "val"
+}

@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "test:budget": 59,
+  "test:rejected": 1,
+  "test:unsupported": 7,
+  "test:verified": 1533,
+  "train:budget": 20,
+  "train:verified": 980
+ },
+ "elapsed_s": 807.6,
+ "out": "/home/user/lasd/results/sweeps/ucb1__prequential.jsonl",
+ "policy": "ucb1",
+ "split": "prequential"
+}

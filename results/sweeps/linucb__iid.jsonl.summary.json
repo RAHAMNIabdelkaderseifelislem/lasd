@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 8,
+  "test:unsupported": 133,
+  "test:verified": 1859
+ },
+ "elapsed_s": 950.8,
+ "out": "/home/user/lasd/results/sweeps/linucb__iid.jsonl",
+ "policy": "linucb",
+ "split": "iid"
+}

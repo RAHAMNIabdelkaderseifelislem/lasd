@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:unsupported": 304,
+  "test:verified": 96
+ },
+ "elapsed_s": 71.5,
+ "out": "/home/user/lasd/results/sweeps/direct__stress.jsonl",
+ "policy": "direct",
+ "split": "stress"
+}

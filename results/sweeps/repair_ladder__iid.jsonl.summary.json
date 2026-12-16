@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 4,
+  "test:unsupported": 133,
+  "test:verified": 1863
+ },
+ "elapsed_s": 901.2,
+ "out": "/home/user/lasd/results/sweeps/repair_ladder__iid.jsonl",
+ "policy": "repair_ladder",
+ "split": "iid"
+}

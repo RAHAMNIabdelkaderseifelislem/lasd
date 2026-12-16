@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "test:budget": 43,
+  "test:rejected": 1,
+  "test:unsupported": 7,
+  "test:verified": 1549,
+  "train:budget": 7,
+  "train:verified": 993
+ },
+ "elapsed_s": 662.5,
+ "out": "/home/user/lasd/results/sweeps/contextual_ts__prequential.jsonl",
+ "policy": "contextual_ts",
+ "split": "prequential"
+}

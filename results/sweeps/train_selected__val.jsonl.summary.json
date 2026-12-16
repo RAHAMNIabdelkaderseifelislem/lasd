@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 250,
+  "test:verified": 1750
+ },
+ "elapsed_s": 97.5,
+ "out": "/home/user/lasd/results/sweeps/train_selected__val.jsonl",
+ "policy": "train_selected",
+ "split": "val"
+}

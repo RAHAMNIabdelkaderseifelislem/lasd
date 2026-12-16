@@ -1,0 +1,81 @@
+RUN: --split val --n 2000 --seed 1000 --memory none --out /home/user/lasd/results/sweeps/direct__val.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 98s
+RUN: --split iid --n 2000 --seed 1000 --memory none --out /home/user/lasd/results/sweeps/direct__iid.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 902s
+RUN: --split ood --n 2000 --seed 1000 --memory none --out /home/user/lasd/results/sweeps/direct__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 1158s
+RUN: --split stress --n 400 --seed 1000 --memory none --out /home/user/lasd/results/sweeps/direct__stress.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=400)
+  done in 72s
+RUN: --split val --n 2000 --seed 1001 --memory none --out /home/user/lasd/results/sweeps/fixed_linearity__val.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 104s
+RUN: --split iid --n 2000 --seed 1001 --memory none --out /home/user/lasd/results/sweeps/fixed_linearity__iid.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 876s
+RUN: --split ood --n 2000 --seed 1001 --memory none --out /home/user/lasd/results/sweeps/fixed_linearity__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 1107s
+RUN: --split stress --n 400 --seed 1001 --memory none --out /home/user/lasd/results/sweeps/fixed_linearity__stress.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=400)
+  done in 79s
+RUN: --split val --n 2000 --seed 1002 --memory none --out /home/user/lasd/results/sweeps/train_selected__val.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 98s
+RUN: --split iid --n 2000 --seed 1002 --memory none --out /home/user/lasd/results/sweeps/train_selected__iid.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 854s
+RUN: --split ood --n 2000 --seed 1002 --memory none --out /home/user/lasd/results/sweeps/train_selected__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 1090s
+RUN: --split stress --n 400 --seed 1002 --memory none --out /home/user/lasd/results/sweeps/train_selected__stress.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=400)
+  done in 78s
+RUN: --split val --n 2000 --seed 1003 --memory none --out /home/user/lasd/results/sweeps/random__val.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 400s
+RUN: --split iid --n 2000 --seed 1003 --memory none --out /home/user/lasd/results/sweeps/random__iid.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 1099s
+RUN: --split ood --n 2000 --seed 1003 --memory none --out /home/user/lasd/results/sweeps/random__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+FAIL rc=-9: 000 2s {'test:verified': 85, 'test:budget': 13, 'test:rejected': 2}
+  [test] 200/2000 4s {'test:verified': 175, 'test:budget': 22, 'test:rejected': 3}
+  [test] 300/2000 5s {'test:verified': 262, 'test:budget': 35, 'test:rejected': 3}
+  [test] 400/2000 7s {'test:verified': 352, 'test:budget': 44, 'test:rejected': 4}
+  [test] 500/2000 9s {'test:verified': 440, 'test:budget': 55, 'test:rejected': 5}
+
+RUN: --split stress --n 400 --seed 1003 --memory none --out /home/user/lasd/results/sweeps/random__stress.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=400)
+  done in 139s
+RUN: --split val --n 2000 --seed 1004 --memory none --out /home/user/lasd/results/sweeps/ucb1__val.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 450s
+RUN: --split iid --n 2000 --seed 1004 --memory none --out /home/user/lasd/results/sweeps/ucb1__iid.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 1356s
+RUN: --split ood --n 2000 --seed 1004 --memory none --out /home/user/lasd/results/sweeps/ucb1__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 1256s
+RUN: --split stress --n 400 --seed 1004 --memory none --out /home/user/lasd/results/sweeps/ucb1__stress.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=400)
+  done in 287s
+RUN: --split val --n 2000 --seed 1005 --memory none --out /home/user/lasd/results/sweeps/linucb__val.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 153s
+RUN: --split iid --n 2000 --seed 1005 --memory none --out /home/user/lasd/results/sweeps/linucb__iid.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 952s
+RUN: --split ood --n 2000 --seed 1005 --memory none --out /home/user/lasd/results/sweeps/linucb__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+FAIL rc=-9: 00/2000 2s {'test:verified': 95, 'test:budget': 2, 'test:rejected': 3}
+  [test] 200/2000 4s {'test:verified': 194, 'test:budget': 2, 'test:rejected': 4}
+  [test] 300/2000 6s {'test:verified': 294, 'test:budget': 2, 'test:rejected': 4}
+  [test] 400/2000 8s {'test:verified': 392, 'test:budget': 3, 'test:rejected': 5}
+  [test] 500/2000 10s {'test:verified': 491, 'test:budget': 3, 'test:rejected': 6}
+
+RUN: --split stress --n 400 --seed 1005 --memory none --out /home/user/lasd/results/sweeps/linucb__stress.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=400)
+  done in 175s
+RUN: --split val --n 2000 --seed 1006 --memory none --out /home/user/lasd/results/sweeps/contextual_ts__val.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 287s
+RUN: --split iid --n 2000 --seed 1006 --memory none --out /home/user/lasd/results/sweeps/contextual_ts__iid.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+  done in 1082s
+RUN: --split ood --n 2000 --seed 1006 --memory none --out /home/user/lasd/results/sweeps/contextual_ts__ood.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=2000)
+FAIL rc=-9: 0/2000 3s {'test:verified': 94, 'test:budget': 3, 'test:rejected': 3}
+  [test] 200/2000 5s {'test:verified': 191, 'test:budget': 5, 'test:rejected': 4}
+  [test] 300/2000 7s {'test:verified': 291, 'test:budget': 5, 'test:rejected': 4}
+  [test] 400/2000 10s {'test:verified': 387, 'test:budget': 8, 'test:rejected': 5}
+  [test] 500/2000 12s {'test:verified': 486, 'test:budget': 8, 'test:rejected': 6}
+
+RUN: --split stress --n 400 --seed 1006 --memory none --out /home/user/lasd/results/sweeps/contextual_ts__stress.jsonl --train-selected-op diff:chain_rule_diff,eq:factor_eq,identity:coeff_compare_identity,int:direct_int (n=400)
+  done in 166s
+SKIP (done): bandit_only__val.jsonl
+SKIP (done): bandit_only__iid.jsonl
+SKIP (done): bandit_only__ood.jsonl
+SKIP (done): bandit_only__stress.jsonl
+SKIP (done): repair_ladder__val.jsonl
+SKIP (done): repair_ladder__iid.jsonl
+SKIP (done): repair_ladder__ood.jsonl
+SKIP (done): repair_ladder__stress.jsonl
+PHASE nonllm finished, failures=-27
+EXIT=1

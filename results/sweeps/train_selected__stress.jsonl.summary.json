@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 73,
+  "test:unsupported": 304,
+  "test:verified": 23
+ },
+ "elapsed_s": 77.0,
+ "out": "/home/user/lasd/results/sweeps/train_selected__stress.jsonl",
+ "policy": "train_selected",
+ "split": "stress"
+}

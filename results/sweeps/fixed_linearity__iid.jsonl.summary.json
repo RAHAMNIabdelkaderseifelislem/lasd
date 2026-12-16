@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 4,
+  "test:unsupported": 133,
+  "test:verified": 1863
+ },
+ "elapsed_s": 874.8,
+ "out": "/home/user/lasd/results/sweeps/fixed_linearity__iid.jsonl",
+ "policy": "fixed_linearity",
+ "split": "iid"
+}

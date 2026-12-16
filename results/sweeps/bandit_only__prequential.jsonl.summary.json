@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "test:budget": 60,
+  "test:rejected": 1,
+  "test:unsupported": 7,
+  "test:verified": 1532,
+  "train:budget": 285,
+  "train:verified": 715
+ },
+ "elapsed_s": 822.2,
+ "out": "/home/user/lasd/results/sweeps/bandit_only__prequential.jsonl",
+ "policy": "bandit_only",
+ "split": "prequential"
+}

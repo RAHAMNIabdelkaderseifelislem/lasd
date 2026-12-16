@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 168,
+  "test:rejected": 5,
+  "test:unsupported": 23,
+  "test:verified": 1804
+ },
+ "elapsed_s": 1255.6,
+ "out": "/home/user/lasd/results/sweeps/ucb1__ood.jsonl",
+ "policy": "ucb1",
+ "split": "ood"
+}

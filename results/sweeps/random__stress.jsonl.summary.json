@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 16,
+  "test:unsupported": 304,
+  "test:verified": 80
+ },
+ "elapsed_s": 137.2,
+ "out": "/home/user/lasd/results/sweeps/random__stress.jsonl",
+ "policy": "random",
+ "split": "stress"
+}

@@ -1,0 +1,9 @@
+{
+ "counts": {
+  "test:verified": 2000
+ },
+ "elapsed_s": 103.6,
+ "out": "/home/user/lasd/results/sweeps/fixed_linearity__val.jsonl",
+ "policy": "fixed_linearity",
+ "split": "val"
+}

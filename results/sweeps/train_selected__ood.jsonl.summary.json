@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 310,
+  "test:unsupported": 23,
+  "test:verified": 1667
+ },
+ "elapsed_s": 1088.5,
+ "out": "/home/user/lasd/results/sweeps/train_selected__ood.jsonl",
+ "policy": "train_selected",
+ "split": "ood"
+}

@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 6,
+  "test:verified": 1994
+ },
+ "elapsed_s": 152.9,
+ "out": "/home/user/lasd/results/sweeps/linucb__val.jsonl",
+ "policy": "linucb",
+ "split": "val"
+}

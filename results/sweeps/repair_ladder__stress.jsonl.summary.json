@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:unsupported": 304,
+  "test:verified": 96
+ },
+ "elapsed_s": 73.9,
+ "out": "/home/user/lasd/results/sweeps/repair_ladder__stress.jsonl",
+ "policy": "repair_ladder",
+ "split": "stress"
+}

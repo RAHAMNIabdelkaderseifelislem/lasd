@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 29,
+  "test:verified": 1971
+ },
+ "elapsed_s": 449.0,
+ "out": "/home/user/lasd/results/sweeps/ucb1__val.jsonl",
+ "policy": "ucb1",
+ "split": "val"
+}

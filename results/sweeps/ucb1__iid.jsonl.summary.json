@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 28,
+  "test:unsupported": 133,
+  "test:verified": 1839
+ },
+ "elapsed_s": 1355.3,
+ "out": "/home/user/lasd/results/sweeps/ucb1__iid.jsonl",
+ "policy": "ucb1",
+ "split": "iid"
+}

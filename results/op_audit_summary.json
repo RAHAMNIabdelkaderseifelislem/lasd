@@ -1,0 +1,156 @@
+{
+ "families": {
+  "diff": {
+   "direct_fails_n": 0,
+   "direct_ok_but_no_decomp_ok": 0,
+   "direct_rate": 1.0,
+   "n": 250,
+   "per_op": {
+    "chain_rule_diff": {
+     "median_wall": 0.0052,
+     "n": 47,
+     "rate": 1.0,
+     "verified": 47
+    },
+    "direct_diff": {
+     "median_wall": 0.0093,
+     "n": 250,
+     "rate": 1.0,
+     "verified": 250
+    },
+    "expr_tree_diff": {
+     "median_wall": 0.0099,
+     "n": 250,
+     "rate": 1.0,
+     "verified": 250
+    },
+    "linearity_diff": {
+     "median_wall": 0.0089,
+     "n": 91,
+     "rate": 1.0,
+     "verified": 91
+    },
+    "product_rule_diff": {
+     "median_wall": 0.0085,
+     "n": 106,
+     "rate": 1.0,
+     "verified": 106
+    }
+   },
+   "rescued_by": {}
+  },
+  "eq": {
+   "direct_fails_n": 0,
+   "direct_ok_but_no_decomp_ok": 0,
+   "direct_rate": 1.0,
+   "n": 250,
+   "per_op": {
+    "direct_eq": {
+     "median_wall": 0.0335,
+     "n": 250,
+     "rate": 1.0,
+     "verified": 250
+    },
+    "factor_eq": {
+     "median_wall": 0.0356,
+     "n": 218,
+     "rate": 1.0,
+     "verified": 218
+    },
+    "quadratic_isolate_eq": {
+     "median_wall": 0.0298,
+     "n": 31,
+     "rate": 1.0,
+     "verified": 31
+    },
+    "substitution_eq": {
+     "median_wall": 0.03,
+     "n": 1,
+     "rate": 1.0,
+     "verified": 1
+    }
+   },
+   "rescued_by": {}
+  },
+  "identity": {
+   "direct_fails_n": 0,
+   "direct_ok_but_no_decomp_ok": 0,
+   "direct_rate": 1.0,
+   "n": 250,
+   "per_op": {
+    "coeff_compare_identity": {
+     "median_wall": 0.0078,
+     "n": 174,
+     "rate": 1.0,
+     "verified": 174
+    },
+    "direct_identity": {
+     "median_wall": 0.0125,
+     "n": 250,
+     "rate": 1.0,
+     "verified": 250
+    },
+    "factor_compare_identity": {
+     "median_wall": 2.9288,
+     "n": 174,
+     "rate": 0.5057,
+     "verified": 88
+    },
+    "point_check_identity": {
+     "median_wall": 0.0094,
+     "n": 250,
+     "rate": 1.0,
+     "verified": 250
+    }
+   },
+   "rescued_by": {}
+  },
+  "int": {
+   "direct_fails_n": 0,
+   "direct_ok_but_no_decomp_ok": 0,
+   "direct_rate": 1.0,
+   "n": 250,
+   "per_op": {
+    "direct_int": {
+     "median_wall": 0.0807,
+     "n": 250,
+     "rate": 1.0,
+     "verified": 250
+    },
+    "linearity_int": {
+     "median_wall": 0.0751,
+     "n": 130,
+     "rate": 1.0,
+     "verified": 130
+    },
+    "partial_fractions_int": {
+     "median_wall": 0.1502,
+     "n": 54,
+     "rate": 1.0,
+     "verified": 54
+    },
+    "parts_int": {
+     "median_wall": 0.0537,
+     "n": 3,
+     "rate": 1.0,
+     "verified": 3
+    },
+    "recursive_int": {
+     "median_wall": 0.0708,
+     "n": 130,
+     "rate": 1.0,
+     "verified": 130
+    },
+    "substitution_int": {
+     "median_wall": 0.1384,
+     "n": 25,
+     "rate": 1.0,
+     "verified": 25
+    }
+   },
+   "rescued_by": {}
+  }
+ },
+ "n_instances": 1000,
+ "wall_cap": 3.0
+}

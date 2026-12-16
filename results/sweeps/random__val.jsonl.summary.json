@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 82,
+  "test:verified": 1918
+ },
+ "elapsed_s": 398.9,
+ "out": "/home/user/lasd/results/sweeps/random__val.jsonl",
+ "policy": "random",
+ "split": "val"
+}

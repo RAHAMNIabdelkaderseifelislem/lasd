@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 120,
+  "test:rejected": 6,
+  "test:unsupported": 23,
+  "test:verified": 1851
+ },
+ "elapsed_s": 1213.1,
+ "out": "/home/user/lasd/results/sweeps/linucb__ood.jsonl",
+ "policy": "linucb",
+ "split": "ood"
+}

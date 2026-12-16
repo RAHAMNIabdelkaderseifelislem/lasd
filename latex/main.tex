@@ -1,0 +1,245 @@
+%% LASD — JAIR submission (jair.cls, JAIR Author Kit 2025/08/15)
+%% Compiled with pdfLaTeX + Biber:
+%%   pdflatex main && biber main && pdflatex main && pdflatex main
+\documentclass[manuscript, screen, review]{jair}
+
+\setcopyright{cc}
+\acmDOI{10.1613/jair.1.xxxxx}
+
+\JAIRAE{To be assigned}
+\JAIRTrack{}
+\acmVolume{83}
+\acmArticle{1}
+\acmMonth{12}
+\acmYear{2026}
+
+%% The JAIR kit's acmauthoryear.bbx passes ACM metadata options (halid,
+%% swhid, swlabels, vcs, license) that older biblatex builds do not
+%% declare; register them as no-op keys so the style loads. They only
+%% affect ACM Digital-Library metadata deposit, not the rendered output.
+\makeatletter
+\@for\blxx:=halid,swhid,swlabels,vcs,license\do{%
+  \ifdefined\define@key\expandafter\define@key{blx@opt@pre}{\blxx}{}\fi}
+\makeatother
+
+\RequirePackage[
+  datamodel=acmdatamodel,
+  style=acmauthoryear,
+  backend=biber,
+  giveninits=true,
+  uniquename=init
+]{biblatex}
+
+\renewcommand*{\bibopenbracket}{(}
+\renewcommand*{\bibclosebracket}{)}
+
+\addbibresource{references.bib}
+
+\setlength{\emergencystretch}{3em}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+
+%% ------------------------------------------------------------------ title
+\title[LLM-Guided Adaptive Symbolic Decomposition]{LASD: LLM-Guided
+Adaptive Symbolic Problem Decomposition with Verifier-Backed Tool Use}
+
+%% ----------------------------------------------------------------- authors
+\author{AbdElKader Seif El Islem Rahmani}
+\authornote{Corresponding Author.}
+\email{rahmani.abdelkaderseifelislem@cuniv-naama.dz}
+\affiliation{%
+  \institution{Laboratory of Mathematics, Statistics and Computer Science for Scientific Research, University of Naama}
+  \city{Naama}
+  \country{Algeria}}
+\affiliation{%
+  \institution{EEDIS Laboratory, Djillali Liabes University}
+  \city{Sidi Bel Abbès}
+  \country{Algeria}}
+\affiliation{%
+  \institution{Computer Science Department, University of Naama Salhi Ahmed}
+  \city{Naama}
+  \country{Algeria}}
+
+\author{Yasser Yahiaoui}
+\email{yahiaoui@cuniv-naama.dz}
+\affiliation{%
+  \institution{EEDIS Laboratory, Djillali Liabes University}
+  \city{Sidi Bel Abbès}
+  \country{Algeria}}
+\affiliation{%
+  \institution{Computer Science Department, University of Naama Salhi Ahmed}
+  \city{Naama}
+  \country{Algeria}}
+
+\author{Abdelghani Bouziane}
+\email{bouziane@cuniv-naama.dz}
+\affiliation{%
+  \institution{EEDIS Laboratory, Djillali Liabes University}
+  \city{Sidi Bel Abbès}
+  \country{Algeria}}
+
+\author{Djelloul Bouchiha}
+\email{bouchiha@cuniv-naama.dz}
+\affiliation{%
+  \institution{EEDIS Laboratory, Djillali Liabes University}
+  \city{Sidi Bel Abbès}
+  \country{Algeria}}
+\affiliation{%
+  \institution{Computer Science Department, University of Naama Salhi Ahmed}
+  \city{Naama}
+  \country{Algeria}}
+
+\author{Ikram Amina Rahmani}
+\email{rahmani.ikramamina@cuniv-naama.dz}
+\affiliation{%
+  \institution{Laboratory of Mathematics, Statistics and Computer Science for Scientific Research, University of Naama}
+  \city{Naama}
+  \country{Algeria}}
+\affiliation{%
+  \institution{EEDIS Laboratory, Djillali Liabes University}
+  \city{Sidi Bel Abbès}
+  \country{Algeria}}
+\affiliation{%
+  \institution{Computer Science Department, University of Naama Salhi Ahmed}
+  \city{Naama}
+  \country{Algeria}}
+
+\renewcommand{\shortauthors}{Rahmani, Yahiaoui, Bouziane, Bouchiha \& Rahmani}
+
+%% ---------------------------------------------------------------- abstract
+\begin{document}
+
+\begin{abstract}
+Reasoning agents often face a strategic choice before any solver runs:
+decompose the problem, or solve it monolithically. We present LASD, an
+agent in which a local LLM strategist reads a typed symbolic state,
+compares a portfolio of decomposition operators, and commits to one
+through a schema-constrained function call; the selected operator builds
+a subproblem DAG with explicit reconstruction obligations, solvers execute
+the leaves, and an independent four-layer verifier checks child answers
+and the recomposed result before any outcome is stored to experience
+memory. We instantiate the full system --- real LLM strategist,
+19-operator portfolio over four symbolic families, persistent memory,
+hard resource budgets, and a verifier that shares no code with SymPy ---
+and evaluate it on a new 12,000-instance template-split benchmark
+(6,000/2,000/2,000/2,000 train/validation/IID/OOD plus a 400-instance
+stress split and a 1,600-instance chronological prequential stream)
+whose ground truth was independently re-validated (0 failures across six
+checks). Thirteen deployable arms --- including a
+Select-Then-Decompose-style analogue, bandit controls, verifier-guided
+repair, and three LLM strategist variants --- are compared under frozen
+budgets with paired statistics (McNemar, 10,000-sample bootstrap CIs,
+Wilcoxon, Holm correction, effect sizes), together with eight ablations
+and a retention experiment. The verifier's false-accept and false-reject
+rates are measured directly ($n \geq 200$ corruptions and $n \geq 200$
+valid answers per family). On the validation split, the strongest
+deployable arm is \texttt{direct} at 100.0\% verified success; 16 paired
+comparisons reach Holm-adjusted significance at $\alpha = 0.05$.
+Negative and mixed results are reported without reframing. Code,
+benchmark, prompts (hashed), seeds, and raw results are released for
+reproduction.
+\end{abstract}
+
+\begin{keywords}
+adaptive decomposition; symbolic reasoning; LLM tool use;
+contextual bandits; independent verification
+\end{keywords}
+
+\maketitle
+
+\input{body.tex}
+
+\printbibliography
+
+\appendix
+\input{appendix.tex}
+
+%% ------------------------------------------- JAIR reproducibility checklist
+\section{Reproducibility Checklist for JAIR}
+
+Select the answers that apply to your research --- one per item.
+
+\subsection*{All articles:}
+\begin{enumerate}
+    \item All claims investigated in this work are clearly stated.
+    [yes]
+    \item Clear explanations are given how the work reported substantiates the claims.
+    [yes]
+    \item Limitations or technical assumptions are stated clearly and explicitly.
+    [yes]
+    \item Conceptual outlines and/or pseudo-code descriptions of the AI methods introduced in this work are provided, and important implementation details are discussed.
+    [yes]
+    \item Motivation is provided for all design choices, including algorithms, implementation choices, parameters, data sets and experimental protocols beyond metrics.
+    [yes]
+\end{enumerate}
+
+\subsection*{Articles containing theoretical contributions:}
+Does this paper make theoretical contributions?
+[no]
+
+\subsection*{Articles reporting on computational experiments:}
+Does this paper include computational experiments? [yes]
+
+\begin{enumerate}
+    \item All source code required for conducting experiments is included in an online appendix or will be made publicly available upon publication of the paper. The online appendix follows best practices for source code readability and documentation as well as for long-term accessibility.
+    [yes --- released upon acceptance, see Declarations]
+    \item The source code comes with a license that allows free usage for reproducibility purposes.
+    [yes]
+    \item The source code comes with a license that allows free usage for research purposes in general.
+    [yes]
+    \item Raw, unaggregated data from all experiments is included in an online appendix or will be made publicly available upon publication of the paper. The online appendix follows best practices for long-term accessibility.
+    [yes --- per-episode records with provenance, released upon acceptance]
+    \item The unaggregated data comes with a license that allows free usage for reproducibility purposes.
+    [yes]
+    \item The unaggregated data comes with a license that allows free usage for research purposes in general.
+    [yes]
+    \item If an algorithm depends on randomness, then the method used for generating random numbers and for setting seeds is described in a way sufficient to allow replication of results.
+    [yes --- master seed 20261215, policy seeds 1000--1012, bootstrap seed 987654, LLM decoding seed 1234]
+    \item The execution environment for experiments, the computing infrastructure (hardware and software) used for running them, is described, including GPU/CPU makes and models; amount of memory (cache and RAM); make and version of operating system; names and versions of relevant software libraries and frameworks.
+    [yes --- Intel Xeon @ 2.60 GHz, 2.0 GB RAM, Linux 6.1, Python 3.13, SymPy 1.14, llama-cpp-python 0.3.38; \S\ref{sec:7.3}]
+    \item The evaluation metrics used in experiments are clearly explained and their choice is explicitly motivated.
+    [yes --- verified success under frozen budgets; \S\ref{sec:7.2}]
+    \item The number of algorithm runs used to compute each result is reported.
+    [yes]
+    \item Reported results have not been ``cherry-picked'' by silently ignoring unsuccessful or unsatisfactory experiments.
+    [yes --- failures, budget events, and negative/null results are reported as-is]
+    \item Analysis of results goes beyond single-dimensional summaries of performance (e.g., average, median) to include measures of variation, confidence, or other distributional information.
+    [yes --- Wilson CIs, bootstrap CIs, paired tests, effect sizes]
+    \item All (hyper-) parameter settings for the algorithms/methods used in experiments have been reported, along with the rationale or method for determining them.
+    [yes --- frozen protocol, \S\ref{sec:7.1}]
+    \item The number and range of (hyper-) parameter settings explored prior to conducting final experiments have been indicated, along with the effort spent on (hyper-) parameter optimisation.
+    [yes --- frozen before confirmatory runs; no test-set tuning]
+    \item Appropriately chosen statistical hypothesis tests are used to establish statistical significance in the presence of noise effects.
+    [yes --- exact McNemar with Holm correction; \S\ref{sec:7.2}]
+\end{enumerate}
+
+\subsection*{Articles using data sets:}
+Does this work rely on one or more data sets (possibly obtained from a
+benchmark generator or similar software artifact)?
+[yes]
+
+\begin{enumerate}
+    \item All newly introduced data sets are included in an online appendix or will be made publicly available upon publication of the paper. The online appendix follows best practices for long-term accessibility with a license that allows free usage for research purposes.
+    [yes --- benchmark generator + six JSONL splits + manifest with hashes]
+    \item The newly introduced data set comes with a license that allows free usage for reproducibility purposes.
+    [yes]
+    \item The newly introduced data set comes with a license that allows free usage for research purposes in general.
+    [yes]
+    \item All data sets drawn from the literature or other public sources (potentially including authors' own previously published work) are accompanied by appropriate citations.
+    [yes/NA --- the benchmark is self-generated; related systems are cited]
+    \item All data sets drawn from the existing literature (including authors' own previously published work) are publicly available.
+    [NA]
+    \item All new data sets and data sets that are not publicly available are described in detail, including relevant statistics, the data collection process and annotation process if relevant.
+    [yes --- generator, strata, and validation checks; \S\ref{sec:6}]
+    \item All methods used for preprocessing, augmenting, batching or splitting data sets (e.g., in the context of hold-out or cross-validation) are described in detail.
+    [yes --- template-disjoint splits; \S\ref{sec:6.1}]
+\end{enumerate}
+
+\subsection*{Explanations on any of the answers above (optional):}
+All artifacts (code, benchmark, prompts with SHA-256, seeds, raw
+per-episode logs, analysis scripts) ship with the submission and will be
+released in a public GitHub repository upon acceptance (Declarations,
+\S\ref{sec:13}).
+
+\end{document}

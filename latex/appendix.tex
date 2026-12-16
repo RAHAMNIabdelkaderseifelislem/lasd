@@ -1,0 +1,220 @@
+\section{Appendix}\label{sec:16}
+\subsection{Algorithms}\label{sec:A}
+\begin{enumerate}
+\item Parse the node state: family, goal, right-hand side, variable, depth, and the 22-dimensional feature vector $\phi$(x).
+\item Compute the applicable set A(s) by evaluating every operator precondition of the family (masking). If A(s) is empty, the node is reported \texttt{unsupported} and the episode takes the abstain path.
+\item Choose an action from A(s) according to the arm: the LLM arms decode one JSON object from the frozen prompt (Appendix B); the bandit arms score A(s) with UCB1, LinUCB, or contextual Thompson sampling; fixed arms use their frozen operator; \texttt{repair\_\allowbreak{}ladder} follows the deterministic family ladder.
+\item Validate the returned operator against A(s) and the argument schema. An invalid call falls back to the arm's default action and never crashes the episode.
+\item Record prompt hash, token counts, and decision latency in the per-episode trace.
+\end{enumerate}
+\begin{enumerate}
+\item Apply the selected operator's recipe: goal $\rightarrow$ ordered subgoals with typed slots.
+\item Run the L1 plan check: operator matches the family, precondition holds, recipe is well formed (children declared, every child goal parseable, template references in range, no dangling slots).
+\item Build the DAG G = (V, E): leaves are instances to solve; every internal node carries a reconstruction obligation C --- a typed substitution $\sigma$ mapping verified children to the parent answer, so $\wedge$ verified(children) $\wedge$ $\sigma$ $\Rightarrow$ goal(parent).
+\item Enforce structural budgets: depth $\leq$ 4 and $\leq$ 64 subgoals per episode.
+\end{enumerate}
+\begin{enumerate}
+\item Execute leaves in dependency order in the solver layer (SymPy recipes). The verifier never calls this layer.
+\item Each leaf gets at most three attempts. The \texttt{repair\_\allowbreak{}ladder} arm replaces a failed attempt with the family's deterministic operator ladder; other arms retry only within the remaining budget.
+\item Episode budgets: wall 8 s (30 s for the LLM arms; 2 s in ablation A8), leaf time 5 s, at most four solver calls, at most 4,000 prompt tokens.
+\item Emit status $\in$ {verified, rejected, unsupported, budget, abstain, error} (\S\ref{sec:2.5}); \texttt{budget} and \texttt{error} count as failures for success metrics and \texttt{unsupported} is scored separately.
+\end{enumerate}
+\begin{enumerate}
+\item L1 domain/syntax --- parse the candidate answer in the trusted grammar; reject non-finite values (-$\infty$, +$\infty$, NaN).
+\item L2 family-specific structural check (\S\ref{sec:5.1}): \emph{diff} --- analytic auto-differentiation of the candidate primitive against the integrand at $\geq$ 12 stratified points; \emph{int} --- the same with two-depth adaptive quadrature as fallback at potential pole crossings; \emph{identity} --- exact \texttt{Poly} coefficient comparison of the residual; \emph{eq} --- Sturm root count with per-root multiplicities from derivatives plus exact residual evaluation.
+\item L3 exact-arithmetic consistency --- every numeric claim is re-derived in exact rational arithmetic before acceptance.
+\item L4 ground-truth agreement --- evaluation mode only, for disagreement accounting; never part of the deployment decision.
+\item All layers run in \texttt{lasd.expr} / \texttt{lasd.verify}, which import no SymPy. Any failure rejects the answer and records the failing layer and reason.
+\end{enumerate}
+\begin{enumerate}
+\item Only after the verifier returns: append the record ($\phi$(x), selected operator, DAG shape, verifier outcome, wall time, failure category) to the experience memory.
+\item Update per-operator statistics (n, verified rate, mean cost) that feed bandit priors and the verified-statistics section of LLM prompts.
+\item Prequential rule: the record for instance t is written after t is scored and may influence only t + 1 onward. No gold label, test label, or current-case verifier outcome is available when selecting that case's operator.
+\item Retrieval arms attach the three most similar verified records (structure | operator | outcome | cost) to the next prompt.
+\end{enumerate}
+\subsection{Prompt schema and frozen decoding}\label{sec:B}
+\begin{enumerate}
+\item \texttt{TASK FAMILY} and \texttt{GOAL} (plus \texttt{RIGHT-HAND SIDE} for identity and equation families).
+\item \texttt{VARIABLE} and \texttt{DEPTH} of the current node.
+\item \texttt{STRUCTURE} --- the feature vector rendered as key=value pairs (is\_sum, n\_terms, is\_product, n\_factors, degree, node\_count, has\_trig, has\_ln, $\ldots$; the 22 keys of $\phi$(x)).
+\item \texttt{APPLICABLE TOOLS (name: precondition)} --- exactly the operators in A(s), each with its precondition text (Table B1).
+\item \texttt{ALREADY TRIED AND FAILED HERE} --- present only after a failed attempt in the current node.
+\item \texttt{REMAINING WALL BUDGET} in seconds.
+\item \texttt{VERIFIED STATISTICS FOR THIS FAMILY} --- per-operator verified rate, n, and mean cost (llm\_bandit mode only).
+\item \texttt{STATISTICAL SUGGESTION (contextual bandit)} --- one-line suggestion from the LinUCB policy (llm\_bandit mode only).
+\item \texttt{EVIDENCE FROM PAST VERIFIED EPISODES} --- up to three retrieved records as structure | ops | outcome | cost (llm\_retrieval mode only).
+\end{enumerate}
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Operator portfolio with preconditions (the APPLICABLE TOOLS section of the prompt).}
+\label{tab:B1}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.358\linewidth}>{\raggedright\arraybackslash}p{0.124\linewidth}>{\raggedright\arraybackslash}p{0.472\linewidth}}
+\toprule
+operator & family & precondition \\
+\midrule
+chain\_rule\_diff & diff & expression is a non-trivial composition F(g(x)) \\
+direct\_diff & diff & always applicable \\
+expr\_tree\_diff & diff & expression is composite (sum, product, quotient, or composition) \\
+linearity\_diff & diff & expression is a sum of >=2 terms \\
+product\_rule\_diff & diff & expression is a product of >=2 non-constant factors \\
+direct\_int & int & always applicable \\
+linearity\_int & int & integrand is a sum of >=2 terms \\
+partial\_fractions\_int & int & integrand is a proper rational function whose denominator splits into >=2 partial fractions \\
+parts\_int & int & integrand is polynomial * (sin /\allowbreak{} cos /\allowbreak{} exp) or contains ln(x) factor \\
+recursive\_int & int & integrand is a sum, or an improper rational function (deg num >= deg den) \\
+substitution\_int & int & integrand contains a factor h(u(x)) * u'(x) (u-substitution pattern) \\
+coeff\_compare\_identity & identity & residual (goal - rhs) is polynomial of degree <= 60 \\
+direct\_identity & identity & always applicable \\
+factor\_compare\_identity & identity & both sides polynomial of degree in (2,12) \\
+point\_check\_identity & identity & residual is rational or polynomial with degree bound <= 30 \\
+direct\_eq & eq & always applicable \\
+factor\_eq & eq & residual factors over Q into >=2 distinct non-constant factors \\
+quadratic\_isolate\_eq & eq & residual polynomial has degree exactly 2 \\
+substitution\_eq & eq & all odd-power coefficients vanish and degree >= 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tables}\label{sec:C}
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Per-family verified success \% (validation split).}
+\label{tab:C1}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.320\linewidth}>{\raggedright\arraybackslash}p{0.107\linewidth}>{\raggedright\arraybackslash}p{0.107\linewidth}>{\raggedright\arraybackslash}p{0.171\linewidth}>{\raggedright\arraybackslash}p{0.107\linewidth}>{\raggedright\arraybackslash}p{0.107\linewidth}}
+\toprule
+arm & diff & eq & identity & int & all \\
+\midrule
+direct & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+fixed\_linearity & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+train\_selected & 83.0 & 100.0 & 67.0 & 100.0 & 87.5 \\
+random & 91.6 & 100.0 & 93.2 & 98.8 & 95.9 \\
+ucb1 & 98.6 & 100.0 & 96.8 & 98.8 & 98.6 \\
+linucb & 99.6 & 100.0 & 99.4 & 99.8 & 99.7 \\
+contextual\_ts & 99.2 & 100.0 & 97.8 & 100.0 & 99.2 \\
+bandit\_only & 98.6 & 100.0 & 96.8 & 98.8 & 98.6 \\
+repair\_ladder & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+oracle\_retro & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Per-family verified success \% (IID split).}
+\label{tab:C2}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.336\linewidth}>{\raggedright\arraybackslash}p{0.112\linewidth}>{\raggedright\arraybackslash}p{0.090\linewidth}>{\raggedright\arraybackslash}p{0.179\linewidth}>{\raggedright\arraybackslash}p{0.112\linewidth}>{\raggedright\arraybackslash}p{0.090\linewidth}}
+\toprule
+arm & diff & eq & identity & int & all \\
+\midrule
+direct & 100.0 & 72.6 & 100.0 & 100.0 & 93.2 \\
+fixed\_linearity & 100.0 & 72.6 & 100.0 & 100.0 & 93.2 \\
+train\_selected & 100.0 & 72.6 & 83.2 & 100.0 & 88.9 \\
+random & 91.6 & 72.6 & 94.2 & 98.2 & 89.1 \\
+ucb1 & 99.4 & 72.6 & 96.6 & 99.2 & 92.0 \\
+linucb & 99.8 & 72.6 & 99.6 & 99.8 & 93.0 \\
+contextual\_ts & 98.6 & 72.6 & 98.2 & 99.6 & 92.2 \\
+bandit\_only & 97.8 & 72.6 & 96.8 & 99.4 & 91.6 \\
+repair\_ladder & 100.0 & 72.6 & 100.0 & 100.0 & 93.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Per-family verified success \% (OOD split).}
+\label{tab:C3}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.344\linewidth}>{\raggedright\arraybackslash}p{0.092\linewidth}>{\raggedright\arraybackslash}p{0.092\linewidth}>{\raggedright\arraybackslash}p{0.184\linewidth}>{\raggedright\arraybackslash}p{0.115\linewidth}>{\raggedright\arraybackslash}p{0.092\linewidth}}
+\toprule
+arm & diff & eq & identity & int & all \\
+\midrule
+direct & 98.8 & 72.8 & 100.0 & 100.0 & 92.9 \\
+fixed\_linearity & 98.8 & 75.2 & 99.8 & 100.0 & 93.5 \\
+train\_selected & 83.2 & 75.2 & 75.0 & 100.0 & 83.4 \\
+random & 88.0 & 52.6 & 87.0 & 99.2 & 81.7 \\
+ucb1 & 92.6 & 72.2 & 96.8 & 99.2 & 90.2 \\
+linucb & 98.2 & 73.2 & 99.8 & 99.0 & 92.5 \\
+contextual\_ts & 97.2 & 75.0 & 99.0 & 99.4 & 92.7 \\
+bandit\_only & 96.0 & 75.2 & 97.8 & 99.2 & 92.0 \\
+repair\_ladder & 98.8 & 72.2 & 100.0 & 100.0 & 92.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Per-family verified success \% (stress split).}
+\label{tab:C4}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.353\linewidth}>{\raggedright\arraybackslash}p{0.094\linewidth}>{\raggedright\arraybackslash}p{0.094\linewidth}>{\raggedright\arraybackslash}p{0.188\linewidth}>{\raggedright\arraybackslash}p{0.094\linewidth}>{\raggedright\arraybackslash}p{0.094\linewidth}}
+\toprule
+arm & diff & eq & identity & int & all \\
+\midrule
+direct & --- & 15.6 & 100.0 & 0.0 & 24.0 \\
+fixed\_linearity & --- & 15.6 & 100.0 & 0.0 & 24.0 \\
+train\_selected & --- & 15.6 & 0.0 & 0.0 & 5.8 \\
+random & --- & 15.6 & 78.1 & 0.0 & 20.0 \\
+ucb1 & --- & 15.6 & 93.2 & 0.0 & 22.8 \\
+linucb & --- & 15.6 & 98.6 & 0.0 & 23.8 \\
+contextual\_ts & --- & 15.6 & 95.9 & 0.0 & 23.2 \\
+bandit\_only & --- & 15.6 & 93.2 & 0.0 & 22.8 \\
+repair\_ladder & --- & 15.6 & 100.0 & 0.0 & 24.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Ablation matrix (protocol \S\ref{sec:3}, n = 500 on validation).}
+\label{tab:C5}
+\begin{tabular}{lcc}
+\toprule
+id & what changes & primary contrast \\
+\midrule
+A1 & verifier disabled (accept first solver output) & A1 vs full system \\
+A2 & repair removed (max node attempts = 1) & A2 vs full system \\
+A3 & experience memory disabled & A3 vs full system \\
+A4 & no position shuffle in LLM prompts & A4 vs LLM arms with shuffle \\
+A5 & LLM without evidence & llm\_only vs llm\_bandit \\
+A6 & bandit without context features & ucb1 vs linucb \\
+A7 & memoization disabled & A7 vs full system \\
+A8 & tight budgets (wall 2 s, depth 2, one LLM call) & A8 vs standard budgets \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Benchmark strata}\label{sec:D}
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Composition of the template-split benchmark (v1.1, seed 20261215; validator: 0 failures).}
+\label{tab:D1}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.179\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.130\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.146\linewidth}>{\raggedright\arraybackslash}p{0.179\linewidth}}
+\toprule
+split & n & diff & int & identity & eq & distinct templates & unsupported \\
+\midrule
+train & 6000 & 1500 & 1500 & 1500 & 1500 & 35 & 0 \\
+val & 2000 & 500 & 500 & 500 & 500 & 17 & 0 \\
+iid & 2000 & 500 & 500 & 500 & 500 & 23 & 0 \\
+ood & 2000 & 500 & 500 & 500 & 500 & 19 & 0 \\
+stress & 400 & 0 & 180 & 73 & 147 & 400 & 267 \\
+prequential & 1600 & 360 & 480 & 360 & 400 & 49 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{Unsupported (200).} Families integration and equation only. Integration uses integrands with no elementary antiderivative --- exp(-x$^2$), sin x/x, cos x/x, 1/log x, exp x/x, $\sqrt{x^{4}+1}$, 1/(log$^2$x + 1). Equation uses irreducible quintics (x$^5$ - x - 1 and two variants with no rational roots). All carry \texttt{supported=false} and no stored ground truth; arms must abstain or fail, and these instances are scored separately from the supported splits.
+\item \textbf{Adversarial (200).} Three kinds: \emph{near-miss identities} --- a true polynomial p claimed equal to p ± x$^k$ (ground truth: false); \emph{twin-root equations} --- roots r and r + 1 with r between 200 and 900; \emph{mixed-unsupported integrals} --- an unsupported component plus a polynomial term (\texttt{supported=false}).
+\item Family composition of the split: integration 180, equation 147, identity 73, differentiation 0 (no stress instances).
+\end{enumerate}

@@ -303,3 +303,36 @@ concurrent-load contention; Wave B running clean under discipline.
 - Final docx rebuild + audit: PASS (0 forbidden strings, Tables1–12,
   Figures1–9,9 images, authors/declarations/checklist present).
 - Wave B healthy throughout (trace 2363 calls / 776 records @18:27).
+
+### 2026-12-16 night: finished appendix, margin fixes, local git repo.
+- **Appendix (§16) completed** — was a 4-bullet outline, now full
+  content: **A** five algorithm walkthroughs (A.1 selection → A.5
+  memory update, consistent with §4/§5.1); **B** verbatim 838-char
+  system prompt (sha e0374d65…da55c5 recomputed and verified),
+  9-field user-prompt schema, **Table B1** all 19 operator
+  preconditions (generated from lasd.operators), output schema +
+  frozen decoding; **C** per-family success tables **C1–C4**
+  (val/iid/ood/stress, generated from analysis_summary; LLM-arm rows
+  appear at next regen after Wave B) + **Table C5** ablation matrix
+  A1–A8; **D** benchmark composition **Table D1**, template scheme +
+  17 val template ids, strata-tag frequencies, stress construction
+  (200 unsupported: non-elementary integrands + irreducible quintics;
+  200 adversarial: near-miss/twin/mixed; seed 20261215:stress;
+  int180/eq147/id73/diff0), independent validation (0 failures).
+- **Converter/fill fixes**: caption regex accepts letter ids (B1/C1/D1);
+  wide tables → token-aware p-columns + raggedright + tabcolsep 3pt +
+  slash allowbreak (Table 1 no longer overflows); \\allowbreak in
+  texttt paths; unicode map extended (⇒ ∧ ∨ ∞ σ superscripts ⁰–⁹ ᵏ √);
+  memory tuple moved to display math; numeric bracket scrub in table
+  cells (no more false \cite{ref200,ref900}); part2 build-note removed;
+  new fillers: systemprompt/optable/strata/perfam×4 (markers
+  <!--TABLE:id-->; 17 markers → 0 unfilled).
+- **Compile: pdflatex+biber+×2 → main.pdf 29 pages, 0 errors,
+  0 undefined citations, 0 overfull boxes** (was 12 → 0).
+- **docx rebuilt + audit PASS** (forbidden=0; Tables1–12; Figures1–9;
+  appendix probes all present; 9 images).
+- **Local git repo**:9 logical commits (scaffold/docs/core+tests/
+  benchmark/tooling/results/references/manuscript/latex); models/*.gguf,
+  env/, caches, TeX intermediates gitignored. **GitHub push BLOCKED —
+  no gh CLI, no token, no GitHub connector in this session**; exact
+  push commands reported to user.

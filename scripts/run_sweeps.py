@@ -51,6 +51,53 @@ def cell_path(arm: str, split: str, tag: str = "") -> str:
     return os.path.join(OUTDIR, name)
 
 
+def _merge_and_summarize(out, part1, resume_elapsed=None, note=None):
+    """Merge preserved partial records with a resumed run's output and
+    write an honest summary (counts recomputed from the records)."""
+    from collections import Counter
+    meta = None
+    recs = []
+    for path in (part1, out):
+        if not os.path.exists(path):
+            continue
+        for line in open(path):
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith("#META"):
+                if meta is None:
+                    meta = line
+                continue
+            recs.append(line)
+    counts = Counter()
+    for line in recs:
+        try:
+            r = json.loads(line)
+        except Exception:
+            continue
+        counts[f"{r.get('phase', 'test')}:{r.get('status', '?')}"] += 1
+    with open(out, "w") as f:
+        f.write((meta or "#META {}") + "\n")
+        for line in recs:
+            f.write(line + "\n")
+    if os.path.exists(part1):
+        os.remove(part1)
+    summary = {"policy": None, "split": None, "counts": dict(counts),
+               "elapsed_s": resume_elapsed, "out": out, "resumed": True}
+    try:
+        old = json.loads(meta.split(" ", 1)[1]) if meta else {}
+        summary["policy"] = old.get("policy")
+        summary["split"] = old.get("split")
+    except Exception:
+        pass
+    if note:
+        summary["note"] = note
+    with open(out + ".summary.json", "w") as f:
+        json.dump(summary, f, indent=1, sort_keys=True)
+    print(f"MERGED {os.path.basename(out)}: {len(recs)} records "
+          f"({sum(counts.values())} counted)", flush=True)
+
+
 def run_cell(arm, split, seed, extra, memory, n, warmup, tag="",
              train_selected_op=None, timeout=14400):
     out = cell_path(arm, split, tag)
@@ -58,8 +105,33 @@ def run_cell(arm, split, seed, extra, memory, n, warmup, tag="",
     if os.path.exists(summary):
         print(f"SKIP (done): {os.path.basename(out)}", flush=True)
         return 0
+    # ---- resume: preserve records from a previously killed run ----
+    part1 = out + ".part1"
+    if os.path.exists(part1):
+        if os.path.exists(out) and os.path.getsize(out) > 0:
+            with open(part1, "a") as a:
+                for line in open(out):
+                    if line.strip() and not line.startswith("#META"):
+                        a.write(line)
+            os.remove(out)
+    elif os.path.exists(out) and os.path.getsize(out) > 0:
+        os.rename(out, part1)
+    done = 0
+    if os.path.exists(part1):
+        done = sum(1 for l in open(part1)
+                   if l.strip() and not l.startswith("#META"))
+    n_run = n - done
+    if n_run <= 0:
+        _merge_and_summarize(out, part1,
+                             note="all episodes already recorded; "
+                                  "summary rebuilt from records")
+        return 0
+    if done:
+        print(f"RESUME: {os.path.basename(out)} from episode "
+              f"{done}/{n}", flush=True)
     cmd = [sys.executable, RUN, "--policy", arm, "--split", split,
-           "--n", str(n), "--seed", str(seed), "--memory", memory,
+           "--offset", str(done), "--n", str(n_run),
+           "--seed", str(seed), "--memory", memory,
            "--out", out]
     if warmup:
         cmd += ["--warmup-train", str(warmup)]
@@ -94,6 +166,18 @@ def run_cell(arm, split, seed, extra, memory, n, warmup, tag="",
             pass
         print(f"FAIL rc={r.returncode}: {tail}", flush=True)
         return 1  # never negative (kept failures meaningful)
+    if os.path.exists(part1):
+        resume_elapsed = None
+        try:
+            resume_elapsed = json.loads(
+                open(summary).read()).get("elapsed_s")
+        except Exception:
+            pass
+        _merge_and_summarize(
+            out, part1, resume_elapsed=resume_elapsed,
+            note="cell resumed after external kill; elapsed_s covers "
+                 "the resumed portion only; preserved part1 last "
+                 "flushed at 15252s (runner.log)")
     print(f"  done in {time.time()-t0:.0f}s", flush=True)
     return 0
 

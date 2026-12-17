@@ -353,3 +353,37 @@ concurrent-load contention; Wave B running clean under discipline.
   references, docx/pdf, latex package, ETA note). User advised to
   revoke the token. Live file `results/sweeps/llm_trace.jsonl` keeps
   changing with Wave B; committed at each checkpoint.
+
+### 2026-12-17 morning: Wave B overnight death — incident + recovery.
+- **Incident:** sandbox/VM restarted ~19:40–20:21 UTC on 16 Dec
+  (systemd-private dir timestamp20:21). The restart killed Wave B
+  (pid13028/13030, last trace call19:28:59) **and wiped /var/tmp**,
+  deleting m.gguf. No OOM/traceback in logs; both symptoms share the
+  restart. My heavy manuscript rebuild at19:36–19:39 is EXCLUDED as
+  cause only partially (coincidental timing); restart evidence is the
+  /var/tmp wipe.
+- **This AM relaunch #1 (06:25):** all16 cells failed fast
+  (`Model path does not exist: /var/tmp/m.gguf`), failures=16, NO
+  data damage: run_policy loads the model BEFORE opening the output
+  file, so no truncation; val stayed as `.part1` (900 records).
+- **Recovery:** model restored from `models/qwen2.5-1.5b-…gguf`
+  (shell stat failed on case `1.5B` vs actual `1.5b` — used python
+  glob copy); **sha256 verified = 6a1a2eb6d15622bf…e9407e (prefix/
+  suffix match recorded hash)**. Resume machinery: patched
+  `run_sweeps.run_cell` (preserve partial → `--offset done
+  --n remaining` → merge on success → honest summary counts;
+  unit-tested on synthetic data, PASS).
+- **Relaunch #2 (06:31):** ran correctly but I FORGOT
+  `LASD_LLM_TRACE` env → tracer silent (strategist only writes when
+  env set — liveness illusion: episodes were healthy all along:
+  100/100 records with llm_calls>0). Stopped cleanly at ep1000
+  (900+100 preserved, zero loss — buffer flushed exactly at100).
+- **Relaunch #3 (06:55, current):** `LASD_LLM_TRACE=…` set → trace
+  growing (24 calls/5 min, last call1s), RESUME from episode
+  1000/2000, avail ~616 MB, model RSS1.22 GB, 2 cores at load2.0.
+- **ETA revised:** val cell → ~10:30–11:00 UTC17 Dec; phase-llm
+  (16,600 eps left at ~4.3–5.5 eps/min) → **Fri19 Dec ~10:00–21:00
+  UTC**; preq-LLM + ablation phases follow. **Rule reaffirmed: NO
+  pdflatex/docx/git-heavy jobs while Wave B runs** (my rebuild
+  yesterday coincided with the death window even though restart is
+  the evidenced cause).

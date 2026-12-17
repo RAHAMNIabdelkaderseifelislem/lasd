@@ -387,3 +387,18 @@ concurrent-load contention; Wave B running clean under discipline.
   pdflatex/docx/git-heavy jobs while Wave B runs** (my rebuild
   yesterday coincided with the death window even though restart is
   the evidenced cause).
+
+### 2026-12-17: JAIR docx (Word twin of the LaTeX package).
+- New deliverable **`LASD_MANUSCRIPT_v4_JAIR.docx`** built by
+  `scripts/tex2docx_jair.py`: flatten main+body+appendix → resolve
+  cross-refs → pandoc 3.9 (latex→docx) with citeproc + custom
+  ACM-author-date CSL (citations render `(Liu et al., 2025)` exactly
+  like acmauthoryear) → python-docx post-pass (JAIR title page from
+  main.tex metadata + affiliations/emails + keywords, heading
+  numbering 1–14/A/B matching LaTeX, References moved before Appendix,
+  caption numbering Table 1–12/B1/C1–C5/D1 + Figure 1–9, serif
+  Libertine fonts, `et al. ,` fix).
+- **AUDIT PASS**: title×1, authors×5, abstract, keywords, headings
+  1–14→References→A Appendix(A.1–A.4)→B Checklist,49 author-year
+  citations,41 bibliography entries,9 images, all forbidden=0.
+- Existing `LASD_MANUSCRIPT_v4.docx` (md pipeline) kept unchanged.

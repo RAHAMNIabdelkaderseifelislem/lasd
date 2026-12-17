@@ -28,3 +28,8 @@ latex/biber.log
 # OS noise
 .DS_Store
 Thumbs.db
+
+# JAIR docx build intermediates
+latex/_jair_flat.tex
+latex/_jair_raw.docx
+latex/_jair.csl

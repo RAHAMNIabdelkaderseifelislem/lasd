@@ -402,3 +402,20 @@ concurrent-load contention; Wave B running clean under discipline.
   1–14→References→A Appendix(A.1–A.4)→B Checklist,49 author-year
   citations,41 bibliography entries,9 images, all forbidden=0.
 - Existing `LASD_MANUSCRIPT_v4.docx` (md pipeline) kept unchanged.
+
+### 2026-12-18: Preliminary llm_only val results added to manuscript (user-requested interim integration).
+- Source: `results/prelim_llm_val_preview.json` (n=1500/2000; diff/int/identity
+  complete, eq block running; snapshot 2026-12-18).
+- Added §8.5 preliminary paragraph + **Table C6** (preliminary, explicitly
+  superseded by Tables 5–7): diff 500/500=100.0% [99.2,100.0], identity
+  500/500=100.0% [99.2,100.0], int 461/500=92.2% [89.5,94.2] (-7.8 pp vs
+  100.0% of six non-LLM arms — reported plainly), completed subset
+  1461/1500=97.4% [96.5,98.1]; cost mean wall 10.2 s / 2.17 calls /
+  804 tokens per episode; selective decomposition (identity direct
+  492/500 vs diff decomposed 64/500).
+- Chain: fill (17→0) → md2tex (sanity OK) → pdflatex→biber→pdflatex×2
+  (**30 pp, 0 err / 0 undef / 0 overfull**) → tex2docx_jair (AUDIT PASS)
+  → build --docx (forbidden ALL 0, Tables 1–12, Figures 1–9) →
+  verifier re-audit FA=FR=0 ×4 families.
+- Wave B untouched (trace live throughout the compile); explicit user
+  authorization for mid-wave compile.

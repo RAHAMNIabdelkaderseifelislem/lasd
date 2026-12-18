@@ -1,0 +1,24 @@
+{
+ "note": "PRELIMINARY llm_only val (partial: diff+int+identity only, eq pending) \u2014 NOT for final tables",
+ "records": 1500,
+ "verified_by_family": {
+  "diff": {
+   "k": 500,
+   "n": 500,
+   "rate": 1.0
+  },
+  "int": {
+   "k": 461,
+   "n": 500,
+   "rate": 0.922
+  },
+  "identity": {
+   "k": 500,
+   "n": 500,
+   "rate": 1.0
+  }
+ },
+ "wall_mean_s": 10.201147866666666,
+ "llm_calls_mean": 2.1653333333333333,
+ "tokens_mean": 803.9906666666667
+}

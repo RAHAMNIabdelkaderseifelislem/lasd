@@ -1,0 +1,15 @@
+  [test] 100/500 32631s {'test:verified': 91, 'test:budget': 9}
+  [test] 200/500 34814s {'test:verified': 152, 'test:budget': 48}
+  [test] 300/500 37914s {'test:verified': 174, 'test:budget': 126}
+  [test] 400/500 40927s {'test:verified': 194, 'test:budget': 206}
+  [test] 500/500 43936s {'test:verified': 209, 'test:budget': 291}
+{
+ "policy": "llm_only",
+ "split": "val",
+ "counts": {
+  "test:verified": 209,
+  "test:budget": 291
+ },
+ "elapsed_s": 43935.6,
+ "out": "/home/user/lasd/results/sweeps/llm_only__val.jsonl"
+}

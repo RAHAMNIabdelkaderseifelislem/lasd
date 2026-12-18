@@ -419,3 +419,16 @@ concurrent-load contention; Wave B running clean under discipline.
   verifier re-audit FA=FR=0 ×4 families.
 - Wave B untouched (trace live throughout the compile); explicit user
   authorization for mid-wave compile.
+
+### 2026-12-18: llm_only val cell COMPLETE — final val numbers into §8.5 + Table C6.
+- n=2000/2000 unique,0 failures: diff 500/500=100.0% [99.2,100.0],
+  identity 500/500=100.0% [99.2,100.0], int 461/500=92.2% [89.5,94.2]
+  (-7.8 pp), eq 209/500=41.8% [37.6,46.2] (-58.2 pp;291 budget-status,
+  0 wrong answers — LLM latency eats the30 s wall), overall
+  1670/2000=83.5% [81.8,85.1] (lowest of all arms; non-LLM val range
+  87.5–100.0). Cost: mean wall14.0 s (median12.5, p9533.8),2.34 calls,
+ 855 tokens. Direct depth-0: diff64, int324, identity492, eq103.
+- Manuscript updated (§8.5 + Table C6 rewritten with final val numbers,
+  mechanisms stated plainly); fill→md2tex→pdflatex×3 (**0/0/0**)→
+  tex2docx_jair (PASS)→build --docx (forbidden ALL0)→push.
+- iid cell started18:39 (run_policy7955, --split iid --n1000).

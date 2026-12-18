@@ -248,20 +248,24 @@ budgets of §7.1. The main-effect comparison among `llm_only`,
 read from those tables on identical instances with the paired protocol
 of §7.2.
 
-**Preliminary LLM-arm snapshot (18 December 2026; confirmatory runs in
-progress).** At the time of writing, `llm_only` on the validation split
-has completed 1,500 of 2,000 instances (diff, int, and identity blocks
-complete; the eq block is still running). Verified success on the
-completed subset is 500/500 for diff (100.0%, Wilson 95% CI
-[99.2, 100.0]), 500/500 for identity (100.0%, [99.2, 100.0]), and
-461/500 for int (92.2%, [89.5, 94.2]) — 1,461/1,500 overall (97.4%,
-[96.5, 98.1]). Per-episode cost over the same records: mean wall 10.2 s
-(median 6.0, p95 18.2), 2.17 LLM calls, and 804 tokens. Table C6
-previews these values against the completed non-LLM arms. The int
-result is a genuine weakness of the current LLM arm: every completed
-non-LLM arm reaches 100.0% on int, while `llm_only` reaches 92.2%
-(-7.8 percentage points). We report it here without adjustment; the
-final Tables 5–7 supersede this snapshot once all cells complete.
+**Validation-split result (18 December 2026; IID/OOD/stress cells in
+progress).** The `llm_only` validation cell is complete (n = 2,000; all
+four families; zero duplicate or failed records). Verified success:
+diff 500/500 = 100.0% (Wilson 95% CI [99.2, 100.0]); identity 500/500
+= 100.0% ([99.2, 100.0]); int 461/500 = 92.2% ([89.5, 94.2]); eq
+209/500 = 41.8% ([37.6, 46.2]) — overall 1,670/2,000 = 83.5%
+([81.8, 85.1]). Every completed non-LLM arm reaches 100.0% on eq and
+87.5–100.0% overall on this split, so on validation the LLM arm trails
+all reference arms. Two mechanisms are visible in the records: (i) on
+int, 39 episodes select an incorrect direct step (-7.8 percentage
+points); (ii) on eq, 291/500 episodes exhaust the 30 s wall budget —
+per-call LLM latency (mean 2.34 calls and 855 tokens per episode;
+mean episode wall 14.0 s) leaves too little of the budget for the
+solver, so the failure status is `budget` rather than an incorrect
+answer. On eq, 103/500 episodes were still attempted directly at
+depth 0. We report these results without adjustment; Table C6 previews
+them against the completed non-LLM arms, and the final Tables 5–7
+supersede this snapshot once all splits complete.
 
 **Table 5 — Success rates (Wilson 95% CI), all splits.**
 <!--TABLE:main_rates-->
@@ -717,23 +721,24 @@ Status definitions live in §2.5; per-arm headline rates in Table 5;
 paired comparisons in Table 6; cost in Table 7; full ablation results
 in Table 10.
 
-**Table C6 — PRELIMINARY `llm_only` validation results, partial run
-(n = 1,500/2,000; diff/int/identity complete, eq block running;
-snapshot 2026-12-18). Final Tables 5–7 supersede this preview.**
+**Table C6 — PRELIMINARY `llm_only` validation results (validation
+cell COMPLETE, n = 2,000; IID/OOD/stress cells in progress; snapshot
+2026-12-18 18:40 UTC). Final Tables 5–7 supersede this preview.**
 
 | family | llm_only verified (Wilson 95% CI) | best non-LLM arm on val | difference |
 |---|---|---|---|
 | diff | 500/500 = 100.0% [99.2, 100.0] | 100.0% (4 arms) | 0.0 pp |
 | int | 461/500 = 92.2% [89.5, 94.2] | 100.0% (6 arms) | -7.8 pp |
 | identity | 500/500 = 100.0% [99.2, 100.0] | 100.0% (4 arms) | 0.0 pp |
-| eq | block running (0 of 500) | — | — |
-| completed subset | 1,461/1,500 = 97.4% [96.5, 98.1] | — | — |
+| eq | 209/500 = 41.8% [37.6, 46.2] | 100.0% (all arms) | -58.2 pp |
+| overall | 1,670/2,000 = 83.5% [81.8, 85.1] | 100.0% (direct, repair_ladder, fixed_linearity) | -16.5 pp |
 
-Cost over the same records: mean wall 10.2 s per episode (median 6.0,
-p95 18.2), 2.17 LLM calls, and 804 tokens per episode. On identity the
-model answered directly in 492/500 episodes, whereas on diff it
-decomposed in only 64/500 — the selective-decomposition behavior the
-system is designed to exhibit.
+Status composition on eq: 209 verified, 291 budget (wall exhausted;
+0 incorrect answers). Cost over the cell: mean wall 14.0 s per episode
+(median 12.5, p95 33.8), 2.34 LLM calls, and 855 tokens per episode.
+Depth-0 direct answers: diff 64/500, int 324/500, identity 492/500,
+eq 103/500 — the selective-decomposition behavior the system is
+designed to exhibit, alongside the budget mechanism above.
 
 ### D. Benchmark strata
 

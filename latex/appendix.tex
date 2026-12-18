@@ -192,6 +192,24 @@ A8 & tight budgets (wall 2 s, depth 2, one LLM call) & A8 vs standard budgets \\
 \end{tabular}
 \end{table}
 
+\begin{table}[t]
+\centering
+\small
+\caption{PRELIMINARY \texttt{llm\_\allowbreak{}only} validation results, partial run (n = 1,500/2,000; diff/int/identity complete, eq block running; snapshot 2026-12-18). Final Tables 5–7 supersede this preview.}
+\label{tab:C6}
+\begin{tabular}{lccc}
+\toprule
+family & llm\_only verified (Wilson 95\% CI) & best non-LLM arm on val & difference \\
+\midrule
+diff & 500/500 = 100.0\% [99.2, 100.0] & 100.0\% (4 arms) & 0.0 pp \\
+int & 461/500 = 92.2\% [89.5, 94.2] & 100.0\% (6 arms) & -7.8 pp \\
+identity & 500/500 = 100.0\% [99.2, 100.0] & 100.0\% (4 arms) & 0.0 pp \\
+eq & block running (0 of 500) & --- & --- \\
+completed subset & 1,461/1,500 = 97.4\% [96.5, 98.1] & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Benchmark strata}\label{sec:D}
 \begin{table}[t]
 \centering

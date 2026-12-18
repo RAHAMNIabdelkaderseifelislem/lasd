@@ -258,6 +258,21 @@ budgets of §7.1. The main-effect comparison among `llm_only`,
 read from those tables on identical instances with the paired protocol
 of §7.2.
 
+**Preliminary LLM-arm snapshot (18 December 2026; confirmatory runs in
+progress).** At the time of writing, `llm_only` on the validation split
+has completed 1,500 of 2,000 instances (diff, int, and identity blocks
+complete; the eq block is still running). Verified success on the
+completed subset is 500/500 for diff (100.0%, Wilson 95% CI
+[99.2, 100.0]), 500/500 for identity (100.0%, [99.2, 100.0]), and
+461/500 for int (92.2%, [89.5, 94.2]) — 1,461/1,500 overall (97.4%,
+[96.5, 98.1]). Per-episode cost over the same records: mean wall 10.2 s
+(median 6.0, p95 18.2), 2.17 LLM calls, and 804 tokens. Table C6
+previews these values against the completed non-LLM arms. The int
+result is a genuine weakness of the current LLM arm: every completed
+non-LLM arm reaches 100.0% on int, while `llm_only` reaches 92.2%
+(-7.8 percentage points). We report it here without adjustment; the
+final Tables 5–7 supersede this snapshot once all cells complete.
+
 **Table 5 — Success rates (Wilson 95% CI), all splits.**
 | arm | val | IID | OOD | stress |
 |---|---|---|---|---|
@@ -322,7 +337,6 @@ Cells are verified-success % [Wilson 95% CI]; n = 2000 (2000/1000 for LLM arms o
 | ucb1 | 2000 | 1971 | 0 | 29 | 0 | 0 | 0 |
 | linucb | 2000 | 1994 | 0 | 6 | 0 | 0 | 0 |
 | contextual_ts | 2000 | 1985 | 0 | 15 | 0 | 0 | 0 |
-| llm_only | 900 | 861 | 0 | 39 | 0 | 0 | 0 |
 | bandit_only | 2000 | 1971 | 0 | 29 | 0 | 0 | 0 |
 | repair_ladder | 2000 | 2000 | 0 | 0 | 0 | 0 | 0 |
 
@@ -854,6 +868,24 @@ confirmatory wave; the hash is recorded in the trace.
 Status definitions live in §2.5; per-arm headline rates in Table 5;
 paired comparisons in Table 6; cost in Table 7; full ablation results
 in Table 10.
+
+**Table C6 — PRELIMINARY `llm_only` validation results, partial run
+(n = 1,500/2,000; diff/int/identity complete, eq block running;
+snapshot 2026-12-18). Final Tables 5–7 supersede this preview.**
+
+| family | llm_only verified (Wilson 95% CI) | best non-LLM arm on val | difference |
+|---|---|---|---|
+| diff | 500/500 = 100.0% [99.2, 100.0] | 100.0% (4 arms) | 0.0 pp |
+| int | 461/500 = 92.2% [89.5, 94.2] | 100.0% (6 arms) | -7.8 pp |
+| identity | 500/500 = 100.0% [99.2, 100.0] | 100.0% (4 arms) | 0.0 pp |
+| eq | block running (0 of 500) | — | — |
+| completed subset | 1,461/1,500 = 97.4% [96.5, 98.1] | — | — |
+
+Cost over the same records: mean wall 10.2 s per episode (median 6.0,
+p95 18.2), 2.17 LLM calls, and 804 tokens per episode. On identity the
+model answered directly in 492/500 episodes, whereas on diff it
+decomposed in only 64/500 — the selective-decomposition behavior the
+system is designed to exhibit.
 
 ### D. Benchmark strata
 

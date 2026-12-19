@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 504,
+  "test:verified": 496
+ },
+ "elapsed_s": 23033.0,
+ "out": "/home/user/lasd/results/sweeps/llm_only__iid.jsonl",
+ "policy": "llm_only",
+ "split": "iid"
+}

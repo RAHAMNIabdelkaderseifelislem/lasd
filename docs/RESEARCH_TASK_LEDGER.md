@@ -434,3 +434,17 @@ concurrent-load contention; Wave B running clean under discipline.
 - §8.5 paragraph + Table C6 rewritten from preliminary (1500) to final
   (2000) with honest eq/int weakness reporting; fill→md2tex→compile
   (30 pp, 0/0/0)→JAIR docx AUDIT PASS→md docx forbidden ALL 0.
+
+### 2026-12-19: dual-environment val conflict resolved (user decision).
+- The other session pushed `4658e42` containing a DIFFERENT llm_only val
+  dataset (verified 1670/2000=83.5%, eq 209/500=41.8%, budget 330) —
+  a separate run whose wall-clock budget stops differed from this
+  workspace's (verified 1697/2000=84.8%, eq 236/500=47.2%, budget 303;
+  sha256 7ebcf532…). Root cause: the 30 s wall budget is timing-sensitive
+  under contention; identical seeds do not fix wall-clock outcomes.
+- User selected THIS workspace's dataset as authoritative. Rebase kept
+  `4658e42` in history (provenance of both preserved) with the corrected
+  manuscript/ledger on top; pushed. Their variant remains retrievable at
+  commit `4658e42`.
+- Lesson for the final report: cite wall-clock budget sensitivity as a
+  validity threat (§9.3) and treat idle-condition reruns as authoritative.

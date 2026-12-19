@@ -1,15 +1,15 @@
-  [test] 100/500 32631s {'test:verified': 91, 'test:budget': 9}
-  [test] 200/500 34814s {'test:verified': 152, 'test:budget': 48}
-  [test] 300/500 37914s {'test:verified': 174, 'test:budget': 126}
-  [test] 400/500 40927s {'test:verified': 194, 'test:budget': 206}
-  [test] 500/500 43936s {'test:verified': 209, 'test:budget': 291}
+  [test] 100/500 86268s {'test:verified': 91, 'test:budget': 9}
+  [test] 200/500 88025s {'test:verified': 173, 'test:budget': 27}
+  [test] 300/500 90942s {'test:verified': 199, 'test:budget': 101}
+  [test] 400/500 93846s {'test:verified': 220, 'test:budget': 180}
+  [test] 500/500 96805s {'test:verified': 236, 'test:budget': 264}
 {
  "policy": "llm_only",
  "split": "val",
  "counts": {
-  "test:verified": 209,
-  "test:budget": 291
+  "test:verified": 236,
+  "test:budget": 264
  },
- "elapsed_s": 43935.6,
+ "elapsed_s": 96804.6,
  "out": "/home/user/lasd/results/sweeps/llm_only__val.jsonl"
 }

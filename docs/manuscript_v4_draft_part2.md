@@ -258,24 +258,25 @@ budgets of §7.1. The main-effect comparison among `llm_only`,
 read from those tables on identical instances with the paired protocol
 of §7.2.
 
-**Validation-split result (18 December 2026; IID/OOD/stress cells in
-progress).** The `llm_only` validation cell is complete (n = 2,000; all
-four families; zero duplicate or failed records). Verified success:
-diff 500/500 = 100.0% (Wilson 95% CI [99.2, 100.0]); identity 500/500
-= 100.0% ([99.2, 100.0]); int 461/500 = 92.2% ([89.5, 94.2]); eq
-209/500 = 41.8% ([37.6, 46.2]) — overall 1,670/2,000 = 83.5%
-([81.8, 85.1]). Every completed non-LLM arm reaches 100.0% on eq and
-87.5–100.0% overall on this split, so on validation the LLM arm trails
-all reference arms. Two mechanisms are visible in the records: (i) on
-int, 39 episodes select an incorrect direct step (-7.8 percentage
-points); (ii) on eq, 291/500 episodes exhaust the 30 s wall budget —
-per-call LLM latency (mean 2.34 calls and 855 tokens per episode;
-mean episode wall 14.0 s) leaves too little of the budget for the
-solver, so the failure status is `budget` rather than an incorrect
-answer. On eq, 103/500 episodes were still attempted directly at
-depth 0. We report these results without adjustment; Table C6 previews
-them against the completed non-LLM arms, and the final Tables 5–7
-supersede this snapshot once all splits complete.
+**Validation-split cell for `llm_only` (complete, n = 2,000; recorded
+19 December 2026).** The first LLM cell has finished on all four
+families: diff 500/500 = 100.0% (Wilson 95% CI [99.2, 100.0]),
+identity 500/500 = 100.0% [99.2, 100.0], int 461/500 = 92.2%
+[89.5, 94.2], and eq 236/500 = 47.2% [42.9, 51.6] — 1,697/2,000 =
+84.8% [83.2, 86.4] overall. Every non-verified outcome was a budget
+stop (303/2,000: eq 264, int 39); the verifier rejected nothing.
+Per-episode cost: mean wall 13.6 s (median 12.4, p95 33.0), 2.35 LLM
+calls, 858 tokens. Two weaknesses are reported here without
+adjustment. First, int trails every completed non-LLM arm (92.2% vs
+100.0%, -7.8 percentage points). Second, eq collapses to 47.2% while
+all ten non-LLM arms reach 100.0% on val-eq: LLM call latency consumes
+the solve budget on the hardest family under the 30 s wall (all 303
+budget stops concentrate in eq and int). Selective decomposition is
+visible in the same records: the model answers directly in 492/500
+identity episodes but decomposes in only 64/500 diff episodes and
+103/500 eq episodes. Table C6 records the cell against the completed
+non-LLM arms; the final Tables 5–7 integrate it with the remaining
+splits once all cells complete.
 
 **Table 5 — Success rates (Wilson 95% CI), all splits.**
 | arm | val | IID | OOD | stress |
@@ -330,7 +331,7 @@ Cells are verified-success % [Wilson 95% CI]; n = 2000 (2000/1000 for LLM arms o
 **Table 7 — Cost of LLM arms (val).**
 | arm | median wall s | p95 wall s | mean LLM calls | mean tokens |
 |---|---|---|---|---|
-| llm_only | 10.043 | 17.481 | 2.34 | 289 |
+| llm_only | 10.318 | 17.706 | 2.35 | 286 |
 
 **Table 8 — Status composition (val).**
 | arm | n | verified | rejected | budget | unsupported | abstain | error |
@@ -342,7 +343,7 @@ Cells are verified-success % [Wilson 95% CI]; n = 2000 (2000/1000 for LLM arms o
 | ucb1 | 2000 | 1971 | 0 | 29 | 0 | 0 | 0 |
 | linucb | 2000 | 1994 | 0 | 6 | 0 | 0 | 0 |
 | contextual_ts | 2000 | 1985 | 0 | 15 | 0 | 0 | 0 |
-| llm_only | 2000 | 1670 | 0 | 330 | 0 | 0 | 0 |
+| llm_only | 2000 | 1697 | 0 | 303 | 0 | 0 | 0 |
 | bandit_only | 2000 | 1971 | 0 | 29 | 0 | 0 | 0 |
 | repair_ladder | 2000 | 2000 | 0 | 0 | 0 | 0 | 0 |
 
@@ -875,24 +876,24 @@ Status definitions live in §2.5; per-arm headline rates in Table 5;
 paired comparisons in Table 6; cost in Table 7; full ablation results
 in Table 10.
 
-**Table C6 — PRELIMINARY `llm_only` validation results (validation
-cell COMPLETE, n = 2,000; IID/OOD/stress cells in progress; snapshot
-2026-12-18 18:40 UTC). Final Tables 5–7 supersede this preview.**
+**Table C6 — `llm_only` validation results (cell complete, n = 2,000;
+recorded 2026-12-19). Integrated into final Tables 5–7 when all cells
+complete.**
 
 | family | llm_only verified (Wilson 95% CI) | best non-LLM arm on val | difference |
 |---|---|---|---|
 | diff | 500/500 = 100.0% [99.2, 100.0] | 100.0% (4 arms) | 0.0 pp |
 | int | 461/500 = 92.2% [89.5, 94.2] | 100.0% (6 arms) | -7.8 pp |
 | identity | 500/500 = 100.0% [99.2, 100.0] | 100.0% (4 arms) | 0.0 pp |
-| eq | 209/500 = 41.8% [37.6, 46.2] | 100.0% (all arms) | -58.2 pp |
-| overall | 1,670/2,000 = 83.5% [81.8, 85.1] | 100.0% (direct, repair_ladder, fixed_linearity) | -16.5 pp |
+| eq | 236/500 = 47.2% [42.9, 51.6] | 100.0% (10 arms) | -52.8 pp |
+| all | 1,697/2,000 = 84.8% [83.2, 86.4] | 100.0% (4 arms) | -15.2 pp |
 
-Status composition on eq: 209 verified, 291 budget (wall exhausted;
-0 incorrect answers). Cost over the cell: mean wall 14.0 s per episode
-(median 12.5, p95 33.8), 2.34 LLM calls, and 855 tokens per episode.
-Depth-0 direct answers: diff 64/500, int 324/500, identity 492/500,
-eq 103/500 — the selective-decomposition behavior the system is
-designed to exhibit, alongside the budget mechanism above.
+All 303 non-verified outcomes were budget stops (eq 264, int 39); the
+verifier rejected nothing. Cost: mean wall 13.6 s per episode
+(median 12.4, p95 33.0), 2.35 LLM calls, 858 tokens per episode. On
+identity the model answered directly in 492/500 episodes, whereas on
+diff it decomposed in only 64/500 — the selective-decomposition
+behavior the system is designed to exhibit.
 
 ### D. Benchmark strata
 

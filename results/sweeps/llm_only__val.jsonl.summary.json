@@ -1,9 +1,9 @@
 {
  "counts": {
-  "test:budget": 330,
-  "test:verified": 1670
+  "test:budget": 303,
+  "test:verified": 1697
  },
- "elapsed_s": 43935.6,
+ "elapsed_s": 96804.6,
  "note": "cell resumed after external kill; elapsed_s covers the resumed portion only; preserved part1 last flushed at 15252s (runner.log)",
  "out": "/home/user/lasd/results/sweeps/llm_only__val.jsonl",
  "policy": "llm_only",

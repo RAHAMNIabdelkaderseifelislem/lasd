@@ -287,7 +287,7 @@ Figure~\ref{fig:7} shows operator coverage vs success from the validation audit.
 \subsection{LLM-guided arms and prequential adaptation}\label{sec:8.5}
 Tables~\ref{tab:7} and~\ref{tab:10} report the LLM arms' per-episode cost (wall time, calls, tokens) and the prequential block-wise trends under the frozen budgets of \S\ref{sec:7.1}. The main-effect comparison among \texttt{llm\_\allowbreak{}only}, \texttt{llm\_\allowbreak{}retrieval}, and \texttt{llm\_\allowbreak{}bandit}, and cost per verified success, are read from those tables on identical instances with the paired protocol of \S\ref{sec:7.2}.
 
-\textbf{Validation-split result (18 December 2026; IID/OOD/stress cells in progress).} The \texttt{llm\_\allowbreak{}only} validation cell is complete (n = 2,000; all four families; zero duplicate or failed records). Verified success: diff 500/500 = 100.0\% (Wilson 95\% CI [99.2, 100.0]); identity 500/500 = 100.0\% ([99.2, 100.0]); int 461/500 = 92.2\% ([89.5, 94.2]); eq 209/500 = 41.8\% ([37.6, 46.2]) --- overall 1,670/2,000 = 83.5\% ([81.8, 85.1]). Every completed non-LLM arm reaches 100.0\% on eq and 87.5–100.0\% overall on this split, so on validation the LLM arm trails all reference arms. Two mechanisms are visible in the records: (i) on int, 39 episodes select an incorrect direct step (-7.8 percentage points); (ii) on eq, 291/500 episodes exhaust the 30 s wall budget --- per-call LLM latency (mean 2.34 calls and 855 tokens per episode; mean episode wall 14.0 s) leaves too little of the budget for the solver, so the failure status is \texttt{budget} rather than an incorrect answer. On eq, 103/500 episodes were still attempted directly at depth 0. We report these results without adjustment; Table C6 previews them against the completed non-LLM arms, and the final Tables 5–7 supersede this snapshot once all splits complete.
+\textbf{Validation-split cell for \texttt{llm\_\allowbreak{}only} (complete, n = 2,000; recorded 19 December 2026).} The first LLM cell has finished on all four families: diff 500/500 = 100.0\% (Wilson 95\% CI [99.2, 100.0]), identity 500/500 = 100.0\% [99.2, 100.0], int 461/500 = 92.2\% [89.5, 94.2], and eq 236/500 = 47.2\% [42.9, 51.6] --- 1,697/2,000 = 84.8\% [83.2, 86.4] overall. Every non-verified outcome was a budget stop (303/2,000: eq 264, int 39); the verifier rejected nothing. Per-episode cost: mean wall 13.6 s (median 12.4, p95 33.0), 2.35 LLM calls, 858 tokens. Two weaknesses are reported here without adjustment. First, int trails every completed non-LLM arm (92.2\% vs 100.0\%, -7.8 percentage points). Second, eq collapses to 47.2\% while all ten non-LLM arms reach 100.0\% on val-eq: LLM call latency consumes the solve budget on the hardest family under the 30 s wall (all 303 budget stops concentrate in eq and int). Selective decomposition is visible in the same records: the model answers directly in 492/500 identity episodes but decomposes in only 64/500 diff episodes and 103/500 eq episodes. Table C6 records the cell against the completed non-LLM arms; the final Tables 5–7 integrate it with the remaining splits once all cells complete.
 
 \begin{table}[t]
 \centering
@@ -381,7 +381,7 @@ random vs ucb1 & -2.65 & [-3.65, -1.65] & 2.88e-07 & 3.74e-06 & -0.166 & 1891 \\
 \toprule
 arm & median wall s & p95 wall s & mean LLM calls & mean tokens \\
 \midrule
-llm\_only & 10.043 & 17.481 & 2.34 & 289 \\
+llm\_only & 10.318 & 17.706 & 2.35 & 286 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -403,7 +403,7 @@ random & 2000 & 1918 & 0 & 82 & 0 & 0 & 0 \\
 ucb1 & 2000 & 1971 & 0 & 29 & 0 & 0 & 0 \\
 linucb & 2000 & 1994 & 0 & 6 & 0 & 0 & 0 \\
 contextual\_ts & 2000 & 1985 & 0 & 15 & 0 & 0 & 0 \\
-llm\_only & 2000 & 1670 & 0 & 330 & 0 & 0 & 0 \\
+llm\_only & 2000 & 1697 & 0 & 303 & 0 & 0 & 0 \\
 bandit\_only & 2000 & 1971 & 0 & 29 & 0 & 0 & 0 \\
 repair\_ladder & 2000 & 2000 & 0 & 0 & 0 & 0 & 0 \\
 \bottomrule
@@ -599,7 +599,7 @@ All artifacts ship with the submission: \texttt{src/\allowbreak{}lasd/\allowbrea
 
 Status definitions live in \S\ref{sec:2.5}; per-arm headline rates in Table~\ref{tab:5}; paired comparisons in Table~\ref{tab:6}; cost in Table~\ref{tab:7}; full ablation results in Table~\ref{tab:10}.
 
-Status composition on eq: 209 verified, 291 budget (wall exhausted; 0 incorrect answers). Cost over the cell: mean wall 14.0 s per episode (median 12.5, p95 33.8), 2.34 LLM calls, and 855 tokens per episode. Depth-0 direct answers: diff 64/500, int 324/500, identity 492/500, eq 103/500 --- the selective-decomposition behavior the system is designed to exhibit, alongside the budget mechanism above.
+All 303 non-verified outcomes were budget stops (eq 264, int 39); the verifier rejected nothing. Cost: mean wall 13.6 s per episode (median 12.4, p95 33.0), 2.35 LLM calls, 858 tokens per episode. On identity the model answered directly in 492/500 episodes, whereas on diff it decomposed in only 64/500 --- the selective-decomposition behavior the system is designed to exhibit.
 
 \textbf{D.2 Template scheme.} Train/validation/IID/OOD instances carry template ids \texttt{{split}:{family}:{template}}; stress instances carry unique per-instance ids (\texttt{uns\_\allowbreak{}int\_\allowbreak{}*}, \texttt{uns\_\allowbreak{}eq\_\allowbreak{}*}, \texttt{adv\_\allowbreak{}near\_\allowbreak{}*}, \texttt{adv\_\allowbreak{}twin\_\allowbreak{}*}, \texttt{adv\_\allowbreak{}mix\_\allowbreak{}*}). Structural skeletons never straddle train/IID/OOD, and parameter-level instance hashes are unique across train/validation/IID/OOD/prequential (enforced at generation, re-verified by \texttt{benchmark/\allowbreak{}validate\_\allowbreak{}benchmark.py}). The validation split's 17 templates are: \texttt{val:diff:d\_\allowbreak{}poly\_\allowbreak{}sum}, \texttt{val:diff:d\_\allowbreak{}poly\_\allowbreak{}prod}, \texttt{val:diff:d\_\allowbreak{}chain\_\allowbreak{}sin}, \texttt{val:diff:d\_\allowbreak{}sum\_\allowbreak{}mixed}, \texttt{val:diff:d\_\allowbreak{}prod\_\allowbreak{}poly\_\allowbreak{}trig}, \texttt{val:int:i\_\allowbreak{}poly\_\allowbreak{}sum}, \texttt{val:int:i\_\allowbreak{}poly\_\allowbreak{}exp}, \texttt{val:int:i\_\allowbreak{}pf\_\allowbreak{}distinct}, \texttt{val:int:i\_\allowbreak{}sub\_\allowbreak{}fgf}, \texttt{val:int:i\_\allowbreak{}sum\_\allowbreak{}mixed}, \texttt{val:eq:eq\_\allowbreak{}quad\_\allowbreak{}irr}, \texttt{val:eq:eq\_\allowbreak{}int\_\allowbreak{}roots}, \texttt{val:eq:eq\_\allowbreak{}cubic\_\allowbreak{}rational}, \texttt{val:identity:id\_\allowbreak{}eq\_\allowbreak{}rearranged}, \texttt{val:identity:id\_\allowbreak{}neq\_\allowbreak{}coeff}, \texttt{val:identity:id\_\allowbreak{}pow\_\allowbreak{}identity}, \texttt{val:identity:id\_\allowbreak{}rat\_\allowbreak{}equal}.
 

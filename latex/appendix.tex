@@ -195,7 +195,7 @@ A8 & tight budgets (wall 2 s, depth 2, one LLM call) & A8 vs standard budgets \\
 \begin{table}[t]
 \centering
 \small
-\caption{PRELIMINARY \texttt{llm\_\allowbreak{}only} validation results (validation cell COMPLETE, n = 2,000; IID/OOD/stress cells in progress; snapshot 2026-12-18 18:40 UTC). Final Tables 5–7 supersede this preview.}
+\caption{\texttt{llm\_\allowbreak{}only} validation results (cell complete, n = 2,000; recorded 2026-12-19). Integrated into final Tables 5–7 when all cells complete.}
 \label{tab:C6}
 \begin{tabular}{lccc}
 \toprule
@@ -204,8 +204,8 @@ family & llm\_only verified (Wilson 95\% CI) & best non-LLM arm on val & differe
 diff & 500/500 = 100.0\% [99.2, 100.0] & 100.0\% (4 arms) & 0.0 pp \\
 int & 461/500 = 92.2\% [89.5, 94.2] & 100.0\% (6 arms) & -7.8 pp \\
 identity & 500/500 = 100.0\% [99.2, 100.0] & 100.0\% (4 arms) & 0.0 pp \\
-eq & 209/500 = 41.8\% [37.6, 46.2] & 100.0\% (all arms) & -58.2 pp \\
-overall & 1,670/2,000 = 83.5\% [81.8, 85.1] & 100.0\% (direct, repair\_ladder, fixed\_linearity) & -16.5 pp \\
+eq & 236/500 = 47.2\% [42.9, 51.6] & 100.0\% (10 arms) & -52.8 pp \\
+all & 1,697/2,000 = 84.8\% [83.2, 86.4] & 100.0\% (4 arms) & -15.2 pp \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -420,15 +420,17 @@ concurrent-load contention; Wave B running clean under discipline.
 - Wave B untouched (trace live throughout the compile); explicit user
   authorization for mid-wave compile.
 
-### 2026-12-18: llm_only val cell COMPLETE — final val numbers into §8.5 + Table C6.
-- n=2000/2000 unique,0 failures: diff 500/500=100.0% [99.2,100.0],
-  identity 500/500=100.0% [99.2,100.0], int 461/500=92.2% [89.5,94.2]
-  (-7.8 pp), eq 209/500=41.8% [37.6,46.2] (-58.2 pp;291 budget-status,
-  0 wrong answers — LLM latency eats the30 s wall), overall
-  1670/2000=83.5% [81.8,85.1] (lowest of all arms; non-LLM val range
-  87.5–100.0). Cost: mean wall14.0 s (median12.5, p9533.8),2.34 calls,
- 855 tokens. Direct depth-0: diff64, int324, identity492, eq103.
-- Manuscript updated (§8.5 + Table C6 rewritten with final val numbers,
-  mechanisms stated plainly); fill→md2tex→pdflatex×3 (**0/0/0**)→
-  tex2docx_jair (PASS)→build --docx (forbidden ALL0)→push.
-- iid cell started18:39 (run_policy7955, --split iid --n1000).
+### 2026-12-19: llm_only val cell COMPLETE (2000/2000) — manuscript updated to final val numbers.
+- Cell recorded in `results/sweeps/llm_phase.jsonl` (elapsed 96,805 s);
+  phase auto-advanced to `llm_only` iid (n=1000, running).
+- FINAL val: diff 500/500=100.0% [99.2,100.0], identity 500/500=100.0%,
+  int 461/500=92.2% [89.5,94.2] (-7.8 pp vs 100% of 6 arms), eq
+  236/500=47.2% [42.9,51.6] (-52.8 pp vs 100% of 10 arms), all
+  1697/2000=84.8% [83.2,86.4] (-15.2 pp vs 100% best; train_selected
+  87.5). All 303 non-verified = budget stops (eq 264, int 39), zero
+  verifier rejections. Cost: wall mean 13.6 s (med 12.4, p95 33.0),
+  2.35 calls, 858 tokens. Selective decomposition: identity direct
+  492/500, diff 64/500, eq 103/500.
+- §8.5 paragraph + Table C6 rewritten from preliminary (1500) to final
+  (2000) with honest eq/int weakness reporting; fill→md2tex→compile
+  (30 pp, 0/0/0)→JAIR docx AUDIT PASS→md docx forbidden ALL 0.

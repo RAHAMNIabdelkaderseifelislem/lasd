@@ -1,0 +1,20 @@
+  [test] 100/1000 2180s {'test:verified': 68, 'test:budget': 32}
+  [test] 200/1000 5003s {'test:verified': 96, 'test:budget': 104}
+  [test] 300/1000 8142s {'test:verified': 112, 'test:budget': 188}
+  [test] 400/1000 11315s {'test:verified': 127, 'test:budget': 273}
+  [test] 500/1000 14457s {'test:verified': 142, 'test:budget': 358}
+  [test] 600/1000 16314s {'test:verified': 207, 'test:budget': 393}
+  [test] 700/1000 18010s {'test:verified': 279, 'test:budget': 421}
+  [test] 800/1000 19663s {'test:verified': 352, 'test:budget': 448}
+  [test] 900/1000 21300s {'test:verified': 426, 'test:budget': 474}
+  [test] 1000/1000 23033s {'test:verified': 496, 'test:budget': 504}
+{
+ "policy": "llm_only",
+ "split": "iid",
+ "counts": {
+  "test:verified": 496,
+  "test:budget": 504
+ },
+ "elapsed_s": 23033.0,
+ "out": "/home/user/lasd/results/sweeps/llm_only__iid.jsonl"
+}

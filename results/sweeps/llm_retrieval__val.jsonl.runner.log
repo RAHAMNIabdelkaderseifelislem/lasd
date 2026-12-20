@@ -1,0 +1,11 @@
+  [test] 100/2000 3093s {'test:verified': 46, 'test:budget': 54}
+  [test] 200/2000 6192s {'test:verified': 105, 'test:budget': 95}
+  [test] 300/2000 9247s {'test:verified': 170, 'test:budget': 130}
+  [test] 400/2000 12599s {'test:verified': 210, 'test:budget': 190}
+  [test] 500/2000 15928s {'test:verified': 244, 'test:budget': 256}
+  [test] 600/2000 18003s {'test:verified': 317, 'test:budget': 283}
+  [test] 700/2000 20164s {'test:verified': 390, 'test:budget': 310}
+  [test] 800/2000 22403s {'test:verified': 459, 'test:budget': 341}
+  [test] 900/2000 24653s {'test:verified': 529, 'test:budget': 371}
+  [test] 1000/2000 26788s {'test:verified': 601, 'test:budget': 399}
+  [test] 1100/2000 28114s {'test:verified': 701, 'test:budget': 399}

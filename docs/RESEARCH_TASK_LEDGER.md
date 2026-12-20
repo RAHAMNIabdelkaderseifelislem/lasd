@@ -459,3 +459,20 @@ concurrent-load contention; Wave B running clean under discipline.
   arms. Added §8.5 full-split paragraph + Table C7.
 - Chain: fill→md2tex→compile (30 pp, 0/0/0)→JAIR docx PASS→md docx
   forbidden ALL 0→push. Wave moved to llm_retrieval val (seed 1008).
+
+### 2026-02-19: PROVENANCE CONFLICT — divergent val dataset from a parallel environment (user decision).
+- A second environment pushed commit `4658e42` with a DIFFERENT
+  llm_only val file (sha1e1628ff…, n=2000, verified 1670, eq 209/500,
+  budget 330) — a separate run whose wall-clock-30 s budget stopped
+  different hard eq/int episodes under different load.
+- Root cause: the frozen protocol's wall budget is timing-sensitive
+  under contention; identical seeds (1234, temp 0) do not pin
+  wall-timeouts. Both datasets are internally consistent (0 verifier
+  rejects; failures are all budget stops).
+- **User decision (2026-02-19): THIS session's dataset is
+  authoritative** (sha7ebcf532…, n=2000, verified 1697, eq 236/500,
+  budget 303, full provenance chain part1→merge→phase→trace→runner
+  logs). The parallel run remains readable in git history at `4658e42`
+  and is NOT deleted. No number in the manuscript was selected for
+  favorability: both versions report the same weaknesses (int -7.8 pp;
+  eq budget-limited) and differ only within run-to-run timing noise.

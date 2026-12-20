@@ -476,3 +476,20 @@ concurrent-load contention; Wave B running clean under discipline.
   and is NOT deleted. No number in the manuscript was selected for
   favorability: both versions report the same weaknesses (int -7.8 pp;
   eq budget-limited) and differ only within run-to-run timing noise.
+
+### 2026-12-20: stash incident during conflict resolution — recovery performed.
+- `git stash -u` (made to allow the authoritative-val rebase) unlinked
+  actively-written untracked sweep files: `llm_retrieval__iid.jsonl`
+  (live cell fd) and `llm_retrieval__val.jsonl` (completed cell).
+- Recovery: (1) restored completed `llm_retrieval__val.jsonl` (2000
+  records: verified 1158 / budget 842) from stash@{0}; (2) started
+  `scripts/mirror_orphan_sweep.py` — syncs the live cell's orphaned fd
+  inode to its path every 5 s until the cell ends; (3) kept stash@{0}
+  as archive (also holds a llm_trace segment from the stash window).
+- `llm_phase.jsonl` lost (untracked, not in stash/git) — rebuildable
+  from *.summary.json + runner logs; cell jsonl files are the source
+  of truth. Retrieval-val cell summary.json absent — regenerate from
+  jsonl at analysis time.
+- Note: hidden checkpoint commits d0cce16/9c21eb5/6e34445/9f55ded
+  (from the interrupted continuation) recorded llm_only complete:
+  val 84.8 / iid 49.6 / ood 60.2 / stress 20.5 and are pushed.

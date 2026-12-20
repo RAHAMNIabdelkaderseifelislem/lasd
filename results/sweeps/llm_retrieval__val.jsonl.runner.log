@@ -9,3 +9,29 @@
   [test] 900/2000 24653s {'test:verified': 529, 'test:budget': 371}
   [test] 1000/2000 26788s {'test:verified': 601, 'test:budget': 399}
   [test] 1100/2000 28114s {'test:verified': 701, 'test:budget': 399}
+  [test] 1200/2000 29459s {'test:verified': 801, 'test:budget': 399}
+  [test] 1300/2000 30819s {'test:verified': 901, 'test:budget': 399}
+  [test] 1400/2000 32176s {'test:verified': 1001, 'test:budget': 399}
+  [test] 1500/2000 33524s {'test:verified': 1101, 'test:budget': 399}
+  [test] 1600/2000 36773s {'test:verified': 1118, 'test:budget': 482}
+  [test] 1700/2000 40123s {'test:verified': 1131, 'test:budget': 569}
+  [test] 1800/2000 43441s {'test:verified': 1148, 'test:budget': 652}
+Exception ignored in: <function LlamaSampler.__del__ at 0x7f62a9004360>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/llama_cpp/_internals.py", line 697, in __del__
+    def __del__(self):
+  File "/home/user/lasd/src/lasd/operators.py", line 76, in _handler
+    raise Timeout("sympy operation timed out")
+lasd.operators.Timeout: sympy operation timed out
+  [test] 1900/2000 46966s {'test:verified': 1154, 'test:budget': 746}
+  [test] 2000/2000 50548s {'test:verified': 1158, 'test:budget': 842}
+{
+ "policy": "llm_retrieval",
+ "split": "val",
+ "counts": {
+  "test:verified": 1158,
+  "test:budget": 842
+ },
+ "elapsed_s": 50548.1,
+ "out": "/home/user/lasd/results/sweeps/llm_retrieval__val.jsonl"
+}

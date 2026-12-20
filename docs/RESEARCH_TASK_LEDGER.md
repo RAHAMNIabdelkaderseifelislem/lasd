@@ -493,3 +493,17 @@ concurrent-load contention; Wave B running clean under discipline.
 - Note: hidden checkpoint commits d0cce16/9c21eb5/6e34445/9f55ded
   (from the interrupted continuation) recorded llm_only complete:
   val 84.8 / iid 49.6 / ood 60.2 / stress 20.5 and are pushed.
+
+### 2026-12-20: retrieval iid cell —29 records lost to mirror close-race; rerun deferred.
+- Cell completed1000 episodes (summary: verified669 / budget331) but
+  path holds971 (run-order indices0-970); indices971-999 lost when the
+  process closed its fd between the mirror's last tick and exit (orphan
+  inode freed). NOT cherry-picked — exactly the missing tail.
+- Plan: re-measure the29 with identical args (seed1008, --offset971
+  --n29) ONLY after the current phase ends — a second model process
+  alongside an active LLM cell risks OOM (hard rule). Backup file
+  first; run_policy open-mode must be verified against truncation
+  before the rerun. Must complete BEFORE final analysis/Table6 pairing.
+- Mirror tooling: for future emergencies, sync on summary.json
+  appearance as well as on tick; normal cells are not orphaned (paths
+  exist; no more mid-wave stashes).

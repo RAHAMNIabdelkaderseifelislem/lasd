@@ -265,8 +265,22 @@ budget stops concentrate in eq and int). Selective decomposition is
 visible in the same records: the model answers directly in 492/500
 identity episodes but decomposes in only 64/500 diff episodes and
 103/500 eq episodes. Table C6 records the cell against the completed
-non-LLM arms; the final Tables 5–7 integrate it with the remaining
-splits once all cells complete.
+non-LLM arms.
+
+All four `llm_only` splits are now complete (recorded 20 December
+2026; Table C7): val 1,697/2,000 = 84.8% [83.2, 86.4], iid
+496/1,000 = 49.6% [46.5, 52.7], ood 602/1,000 = 60.2% [57.1, 63.2],
+and stress 82/400 = 20.5% [16.8, 24.7]. Two patterns emerge without
+adjustment. First, the IID and OOD collapses are budget-bound, not
+error-bound: the frozen 30 s wall plus multi-call LLM latency exhausts
+the budget on 504/1,000 IID and 397/1,000 OOD instances (-43.5 and
+-33.2 percentage points against the best non-LLM arms), while the
+verifier rejects almost nothing (0 on IID, 1 on OOD). Second, on the
+stress split `llm_only` lands inside the non-LLM band (20.5% vs the
+20.0-24.0% range of all other arms; -3.5 pp): there coverage binds
+for every arm (225/400 unsupported), so latency costs the LLM arm
+almost nothing. The final Tables 5-7 integrate these cells with the
+remaining policies once the phase completes.
 
 **Table 5 — Success rates (Wilson 95% CI), all splits.**
 <!--TABLE:main_rates-->
@@ -740,6 +754,16 @@ verifier rejected nothing. Cost: mean wall 13.6 s per episode
 identity the model answered directly in 492/500 episodes, whereas on
 diff it decomposed in only 64/500 — the selective-decomposition
 behavior the system is designed to exhibit.
+
+**Table C7 — `llm_only` per-split results (all four cells complete;
+recorded 2026-12-20). Integrated into final Tables 5-7 at phase end.**
+
+| split | llm_only verified (Wilson 95% CI) | best non-LLM arm on split | difference | dominant failure |
+|---|---|---|---|---|
+| val | 1,697/2,000 = 84.8% [83.2, 86.4] | 100.0% (4 arms) | -15.1 pp | budget 303 (eq/int) |
+| iid | 496/1,000 = 49.6% [46.5, 52.7] | 93.15% (3 arms) | -43.5 pp | budget 504 |
+| ood | 602/1,000 = 60.2% [57.1, 63.2] | 93.45% (fixed_linearity) | -33.2 pp | budget 397, rejected 1 |
+| stress | 82/400 = 20.5% [16.8, 24.7] | 24.0% (3 arms) | -3.5 pp | unsupported 225, budget 93 |
 
 ### D. Benchmark strata
 

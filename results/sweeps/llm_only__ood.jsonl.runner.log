@@ -1,3 +1,21 @@
   [test] 100/1000 2353s {'test:verified': 52, 'test:budget': 48}
   [test] 200/1000 5166s {'test:verified': 74, 'test:budget': 126}
   [test] 300/1000 7994s {'test:verified': 96, 'test:budget': 204}
+  [test] 400/1000 21754s {'test:verified': 118, 'test:budget': 282}
+  [test] 500/1000 24788s {'test:verified': 132, 'test:budget': 367, 'test:rejected': 1}
+  [test] 600/1000 26206s {'test:verified': 216, 'test:budget': 383, 'test:rejected': 1}
+  [test] 700/1000 27524s {'test:verified': 305, 'test:budget': 394, 'test:rejected': 1}
+  [test] 800/1000 28625s {'test:verified': 403, 'test:budget': 396, 'test:rejected': 1}
+  [test] 900/1000 29691s {'test:verified': 502, 'test:budget': 397, 'test:rejected': 1}
+  [test] 1000/1000 30754s {'test:verified': 602, 'test:budget': 397, 'test:rejected': 1}
+{
+ "policy": "llm_only",
+ "split": "ood",
+ "counts": {
+  "test:verified": 602,
+  "test:budget": 397,
+  "test:rejected": 1
+ },
+ "elapsed_s": 30754.4,
+ "out": "/home/user/lasd/results/sweeps/llm_only__ood.jsonl"
+}

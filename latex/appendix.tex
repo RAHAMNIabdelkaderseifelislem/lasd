@@ -210,6 +210,24 @@ all & 1,697/2,000 = 84.8\% [83.2, 86.4] & 100.0\% (4 arms) & -15.2 pp \\
 \end{tabular}
 \end{table}
 
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{\texttt{llm\_\allowbreak{}only} per-split results (all four cells complete; recorded 2026-12-20). Integrated into final Tables 5-7 at phase end.}
+\label{tab:C7}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.101\linewidth}>{\raggedright\arraybackslash}p{0.186\linewidth}>{\raggedright\arraybackslash}p{0.287\linewidth}>{\raggedright\arraybackslash}p{0.169\linewidth}>{\raggedright\arraybackslash}p{0.186\linewidth}}
+\toprule
+split & llm\_only verified (Wilson 95\% CI) & best non-LLM arm on split & difference & dominant failure \\
+\midrule
+val & 1,697/\allowbreak{}2,000 = 84.8\% [83.2, 86.4] & 100.0\% (4 arms) & -15.1 pp & budget 303 (eq/\allowbreak{}int) \\
+iid & 496/\allowbreak{}1,000 = 49.6\% [46.5, 52.7] & 93.15\% (3 arms) & -43.5 pp & budget 504 \\
+ood & 602/\allowbreak{}1,000 = 60.2\% [57.1, 63.2] & 93.45\% (fixed\_linearity) & -33.2 pp & budget 397, rejected 1 \\
+stress & 82/\allowbreak{}400 = 20.5\% [16.8, 24.7] & 24.0\% (3 arms) & -3.5 pp & unsupported 225, budget 93 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Benchmark strata}\label{sec:D}
 \begin{table}[t]
 \centering

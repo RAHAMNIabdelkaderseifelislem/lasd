@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 93,
+  "test:unsupported": 225,
+  "test:verified": 82
+ },
+ "elapsed_s": 6178.2,
+ "out": "/home/user/lasd/results/sweeps/llm_only__stress.jsonl",
+ "policy": "llm_only",
+ "split": "stress"
+}

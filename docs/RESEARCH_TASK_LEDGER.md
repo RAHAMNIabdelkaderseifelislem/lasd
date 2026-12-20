@@ -448,3 +448,14 @@ concurrent-load contention; Wave B running clean under discipline.
   commit `4658e42`.
 - Lesson for the final report: cite wall-clock budget sensitivity as a
   validity threat (§9.3) and treat idle-condition reruns as authoritative.
+
+### 2026-12-20: llm_only ALL FOUR SPLITS COMPLETE — §8.5 + Table C7 added.
+- val 1697/2000=84.8% [83.2,86.4] | iid 496/1000=49.6% [46.5,52.7]
+  (budget 504) | ood 602/1000=60.2% [57.1,63.2] (budget 397, rej 1)
+  | stress 82/400=20.5% [16.8,24.7] (unsupported 225, budget 93 —
+  inside the non-LLM stress band 20.0–24.0%).
+- Interpretation (no adjustment): iid/ood collapses are budget-bound
+  (LLM latency vs frozen 30 s wall), stress is coverage-bound for all
+  arms. Added §8.5 full-split paragraph + Table C7.
+- Chain: fill→md2tex→compile (30 pp, 0/0/0)→JAIR docx PASS→md docx
+  forbidden ALL 0→push. Wave moved to llm_retrieval val (seed 1008).

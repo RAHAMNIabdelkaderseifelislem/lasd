@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 397,
+  "test:rejected": 1,
+  "test:verified": 602
+ },
+ "elapsed_s": 30754.4,
+ "out": "/home/user/lasd/results/sweeps/llm_only__ood.jsonl",
+ "policy": "llm_only",
+ "split": "ood"
+}

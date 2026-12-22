@@ -14,3 +14,4 @@
   [test] 1400/2000 37897s {'test:verified': 796, 'test:budget': 604}
   [test] 1500/2000 39699s {'test:verified': 896, 'test:budget': 604}
   [test] 1600/2000 41656s {'test:verified': 984, 'test:budget': 616}
+  [test] 1700/2000 43548s {'test:verified': 1074, 'test:budget': 626}

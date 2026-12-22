@@ -507,3 +507,19 @@ concurrent-load contention; Wave B running clean under discipline.
 - Mirror tooling: for future emergencies, sync on summary.json
   appearance as well as on tick; normal cells are not orphaned (paths
   exist; no more mid-wave stashes).
+
+### 2026-12-22: stash-pop unlink incident on llm_bandit ood — recovered; cell deferred to phase-end rerun.
+- Cause: `git stash -u`/`pop` during an active cell replaced
+  `llm_bandit__ood.jsonl` at the path while run_policy (pid19355) kept
+  writing the original inode (visible as `(deleted)` in /proc/PID/fd).
+- Recovery: `cp /proc/19355/fd/5 <path>` recovered **200 flushed
+  records**; child killed; run_sweeps correctly failed the cell
+  (rc≠0, no summary) and advanced to `llm_bandit__stress` (n400,
+  healthy: model present, trace live).
+- `llm_bandit__ood` stands at **200/1000, no .summary.json** → after
+  the current phase process exits, rerun `run_sweeps.py --phase llm`:
+  cells with summaries skip; ood resumes from 200 via the built-in
+  part1/offset logic (single model process — never parallel).
+- Hard lesson (reconfirmed): **no stash/checkout/reset operations on
+  sweep files while a cell is live** — only post-phase or via the
+  orphan-mirror tooling from ea91adf.

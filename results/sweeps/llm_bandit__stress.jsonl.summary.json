@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 117,
+  "test:unsupported": 205,
+  "test:verified": 78
+ },
+ "elapsed_s": 7362.5,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__stress.jsonl",
+ "policy": "llm_bandit",
+ "split": "stress"
+}

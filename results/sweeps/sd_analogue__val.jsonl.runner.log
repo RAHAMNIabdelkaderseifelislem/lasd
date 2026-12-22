@@ -1,22 +1,2 @@
-Traceback (most recent call last):
-  File "/home/user/lasd/scripts/run_policy.py", line 237, in <module>
-    main()
-    ~~~~^^
-  File "/home/user/lasd/scripts/run_policy.py", line 153, in main
-    policy = build_policy(args.policy, args.seed, args.train_selected_op)
-  File "/home/user/lasd/scripts/run_policy.py", line 72, in build_policy
-    backend = LocalLlamaBackend(
-        model_path=os.environ.get("LASD_MODEL", "/var/tmp/m.gguf"),
-        n_ctx=2048, n_threads=2, temperature=0.0, seed=1234)
-  File "/home/user/lasd/src/lasd/strategist.py", line 52, in __init__
-    self._llm = Llama(model_path=model_path, n_ctx=n_ctx, n_threads=n_threads,
-                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                      verbose=_os.environ.get("LASD_LLM_VERBOSE") == "1",
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                      use_mmap=True, use_mlock=False,
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                      seed=seed)
-                      ^^^^^^^^^^
-  File "/usr/local/lib/python3.13/site-packages/llama_cpp/llama.py", line 384, in __init__
-    raise ValueError(f"Model path does not exist: {model_path}")
-ValueError: Model path does not exist: /var/tmp/m.gguf
+  [test] 100/2000 3560s {'test:verified': 24, 'test:budget': 76}
+  [test] 200/2000 7408s {'test:verified': 32, 'test:budget': 168}

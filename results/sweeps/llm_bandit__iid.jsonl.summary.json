@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 131,
+  "test:verified": 869
+ },
+ "elapsed_s": 20325.6,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__iid.jsonl",
+ "policy": "llm_bandit",
+ "split": "iid"
+}

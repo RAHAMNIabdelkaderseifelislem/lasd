@@ -9,3 +9,4 @@
   [test] 900/2000 28170s {'test:verified': 330, 'test:budget': 570}
   [test] 1000/2000 30582s {'test:verified': 396, 'test:budget': 604}
   [test] 1100/2000 32312s {'test:verified': 496, 'test:budget': 604}
+  [test] 1200/2000 34090s {'test:verified': 596, 'test:budget': 604}

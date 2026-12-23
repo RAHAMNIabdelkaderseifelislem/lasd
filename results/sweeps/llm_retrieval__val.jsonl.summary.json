@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 842,
+  "test:verified": 1158
+ },
+ "elapsed_s": null,
+ "note": "all episodes already recorded; summary rebuilt from records",
+ "out": "/home/user/lasd/results/sweeps/llm_retrieval__val.jsonl",
+ "policy": "llm_retrieval",
+ "resumed": true,
+ "split": "val"
+}

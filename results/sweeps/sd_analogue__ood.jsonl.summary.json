@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 440,
+  "test:verified": 560
+ },
+ "elapsed_s": 27449.5,
+ "out": "/home/user/lasd/results/sweeps/sd_analogue__ood.jsonl",
+ "policy": "sd_analogue",
+ "split": "ood"
+}

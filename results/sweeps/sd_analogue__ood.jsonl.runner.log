@@ -7,3 +7,14 @@
   [test] 700/1000 22284s {'test:verified': 264, 'test:budget': 436}
   [test] 800/1000 24001s {'test:verified': 363, 'test:budget': 437}
   [test] 900/1000 25686s {'test:verified': 463, 'test:budget': 437}
+  [test] 1000/1000 27449s {'test:verified': 560, 'test:budget': 440}
+{
+ "policy": "sd_analogue",
+ "split": "ood",
+ "counts": {
+  "test:verified": 560,
+  "test:budget": 440
+ },
+ "elapsed_s": 27449.5,
+ "out": "/home/user/lasd/results/sweeps/sd_analogue__ood.jsonl"
+}

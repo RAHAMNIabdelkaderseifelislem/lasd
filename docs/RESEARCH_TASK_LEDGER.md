@@ -537,3 +537,15 @@ concurrent-load contention; Wave B running clean under discipline.
   runs LAST); resume-by-summary means only its unflushed buffer is
   lost. Lesson: never `--help` scripts without argparse; never two
   model processes (reconfirmed).
+
+### 2026-12-23: PHASE llm FINISHED (failures=1 = known bandit-ood kill, recovered).
+- All cells have summaries: llm_only (val2000/iid1000/ood1000/stress400),
+  llm_bandit (2000/1000/1000/400 incl. recovered ood), llm_retrieval
+  (2000/1000/1000/400 — iid re-verified 1000/1000 unique, diff500+int500,
+  summary present → deferred 29-rerun plan CLOSED, no data missing),
+  sd_analogue (2000/1000/1000/400).
+- LLM split sizes are protocol-frozen: iid/ood = first 1000 bench
+  instances (diff+int), stress =400 (int180/eq147/identity73) —
+  non-LLM Wave A cells are n=2000 (4 families); paired analysis uses
+  common pids.
+- Next: `--phase preq` (LLM prequential), then `--phase ablation`.

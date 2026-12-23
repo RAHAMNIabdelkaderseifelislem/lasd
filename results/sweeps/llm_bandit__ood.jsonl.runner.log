@@ -5,3 +5,15 @@
   [test] 500/800 11413s {'test:verified': 413, 'test:budget': 86, 'test:rejected': 1}
   [test] 600/800 12705s {'test:verified': 513, 'test:budget': 86, 'test:rejected': 1}
   [test] 700/800 14019s {'test:verified': 612, 'test:budget': 87, 'test:rejected': 1}
+  [test] 800/800 15281s {'test:verified': 712, 'test:budget': 87, 'test:rejected': 1}
+{
+ "policy": "llm_bandit",
+ "split": "ood",
+ "counts": {
+  "test:verified": 712,
+  "test:budget": 87,
+  "test:rejected": 1
+ },
+ "elapsed_s": 15281.1,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__ood.jsonl"
+}

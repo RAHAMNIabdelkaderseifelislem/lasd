@@ -4,3 +4,4 @@
   [test] 400/800 10028s {'test:verified': 315, 'test:budget': 84, 'test:rejected': 1}
   [test] 500/800 11413s {'test:verified': 413, 'test:budget': 86, 'test:rejected': 1}
   [test] 600/800 12705s {'test:verified': 513, 'test:budget': 86, 'test:rejected': 1}
+  [test] 700/800 14019s {'test:verified': 612, 'test:budget': 87, 'test:rejected': 1}

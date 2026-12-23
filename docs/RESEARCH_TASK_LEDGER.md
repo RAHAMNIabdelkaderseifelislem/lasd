@@ -523,3 +523,17 @@ concurrent-load contention; Wave B running clean under discipline.
 - Hard lesson (reconfirmed): **no stash/checkout/reset operations on
   sweep files while a cell is live** — only post-phase or via the
   orphan-mirror tooling from ea91adf.
+
+### 2026-12-23: phase-llm FINISHED; accidental retention launch killed; stage order restored.
+- `run_sweeps --phase llm` completed (failures=1 = known bandit-ood
+  incident); sd_analogue all four cells DONE. Remaining stages:
+  bandit ood (200/1000), retrieval iid fill (800+200), ablation,
+  preq, retention, then analysis/regen.
+- INCIDENT: probing script CLIs, `run_retention.py --help` (no
+  argparse → treats --help as a normal invocation) auto-started the
+  retention baseline probe (pid27929) at 17:20:50 — colliding with
+  the retrieval-iid fill (pid27693) → OOM kill137 of the fill.
+  Retention probe KILLED to restore planned stage order (retention
+  runs LAST); resume-by-summary means only its unflushed buffer is
+  lost. Lesson: never `--help` scripts without argparse; never two
+  model processes (reconfirmed).

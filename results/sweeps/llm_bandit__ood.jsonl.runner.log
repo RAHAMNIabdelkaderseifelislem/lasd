@@ -1,2 +1,3 @@
   [test] 100/800 1992s {'test:verified': 73, 'test:budget': 27}
   [test] 200/800 6365s {'test:verified': 153, 'test:budget': 47}
+  [test] 300/800 8512s {'test:verified': 219, 'test:budget': 80, 'test:rejected': 1}

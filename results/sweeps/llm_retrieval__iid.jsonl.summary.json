@@ -1,10 +1,12 @@
 {
  "counts": {
-  "test:budget": 15,
-  "test:verified": 185
+  "test:budget": 315,
+  "test:verified": 685
  },
- "elapsed_s": 3021.3,
- "out": "/home/user/lasd/results/sweeps/llm_retrieval__iid.jsonl",
+ "elapsed_s": null,
+ "note": "retrieval iid completed: 800 preserved + 200 re-measured at offset800 (seed1008); supersedes stale offset971/29 plan after file-state verification",
+ "out": "results/sweeps/llm_retrieval__iid.jsonl",
  "policy": "llm_retrieval",
+ "resumed": true,
  "split": "iid"
 }

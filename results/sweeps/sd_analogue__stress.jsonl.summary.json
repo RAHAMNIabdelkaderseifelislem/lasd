@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 135,
+  "test:unsupported": 169,
+  "test:verified": 96
+ },
+ "elapsed_s": 8747.6,
+ "out": "/home/user/lasd/results/sweeps/sd_analogue__stress.jsonl",
+ "policy": "sd_analogue",
+ "split": "stress"
+}

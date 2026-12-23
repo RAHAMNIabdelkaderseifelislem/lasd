@@ -1,3 +1,15 @@
   [test] 100/400 1425s {'test:unsupported': 84, 'test:budget': 16}
   [test] 200/400 3180s {'test:unsupported': 165, 'test:budget': 35}
   [test] 300/400 6114s {'test:unsupported': 165, 'test:budget': 89, 'test:verified': 46}
+  [test] 400/400 8748s {'test:unsupported': 169, 'test:budget': 135, 'test:verified': 96}
+{
+ "policy": "sd_analogue",
+ "split": "stress",
+ "counts": {
+  "test:unsupported": 169,
+  "test:budget": 135,
+  "test:verified": 96
+ },
+ "elapsed_s": 8747.6,
+ "out": "/home/user/lasd/results/sweeps/sd_analogue__stress.jsonl"
+}

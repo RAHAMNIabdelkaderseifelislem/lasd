@@ -1,1 +1,2 @@
   [test] 100/400 1425s {'test:unsupported': 84, 'test:budget': 16}
+  [test] 200/400 3180s {'test:unsupported': 165, 'test:budget': 35}

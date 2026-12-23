@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 541,
+  "test:verified": 459
+ },
+ "elapsed_s": 29344.1,
+ "out": "/home/user/lasd/results/sweeps/sd_analogue__iid.jsonl",
+ "policy": "sd_analogue",
+ "split": "iid"
+}

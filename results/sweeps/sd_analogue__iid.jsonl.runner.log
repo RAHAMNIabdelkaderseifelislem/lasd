@@ -7,3 +7,14 @@
   [test] 700/1000 22480s {'test:verified': 233, 'test:budget': 467}
   [test] 800/1000 24717s {'test:verified': 309, 'test:budget': 491}
   [test] 900/1000 27011s {'test:verified': 385, 'test:budget': 515}
+  [test] 1000/1000 29344s {'test:verified': 459, 'test:budget': 541}
+{
+ "policy": "sd_analogue",
+ "split": "iid",
+ "counts": {
+  "test:verified": 459,
+  "test:budget": 541
+ },
+ "elapsed_s": 29344.1,
+ "out": "/home/user/lasd/results/sweeps/sd_analogue__iid.jsonl"
+}

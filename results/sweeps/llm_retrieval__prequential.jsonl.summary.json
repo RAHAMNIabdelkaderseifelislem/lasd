@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 404,
+  "test:verified": 396,
+  "train:budget": 270,
+  "train:verified": 130
+ },
+ "elapsed_s": 33885.2,
+ "out": "/home/user/lasd/results/sweeps/llm_retrieval__prequential.jsonl",
+ "policy": "llm_retrieval",
+ "split": "prequential"
+}

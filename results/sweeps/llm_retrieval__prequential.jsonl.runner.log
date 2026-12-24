@@ -9,3 +9,16 @@
   [test] 500/800 25664s {'train:verified': 130, 'train:budget': 270, 'test:verified': 290, 'test:budget': 210}
   [test] 600/800 26944s {'train:verified': 130, 'train:budget': 270, 'test:verified': 390, 'test:budget': 210}
   [test] 700/800 30447s {'train:verified': 130, 'train:budget': 270, 'test:verified': 392, 'test:budget': 308}
+  [test] 800/800 33885s {'train:verified': 130, 'train:budget': 270, 'test:verified': 396, 'test:budget': 404}
+{
+ "policy": "llm_retrieval",
+ "split": "prequential",
+ "counts": {
+  "train:verified": 130,
+  "train:budget": 270,
+  "test:verified": 396,
+  "test:budget": 404
+ },
+ "elapsed_s": 33885.2,
+ "out": "/home/user/lasd/results/sweeps/llm_retrieval__prequential.jsonl"
+}

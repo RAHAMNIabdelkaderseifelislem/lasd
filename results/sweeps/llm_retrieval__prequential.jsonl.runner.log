@@ -8,3 +8,4 @@
   [test] 400/800 24336s {'train:verified': 130, 'train:budget': 270, 'test:verified': 191, 'test:budget': 209}
   [test] 500/800 25664s {'train:verified': 130, 'train:budget': 270, 'test:verified': 290, 'test:budget': 210}
   [test] 600/800 26944s {'train:verified': 130, 'train:budget': 270, 'test:verified': 390, 'test:budget': 210}
+  [test] 700/800 30447s {'train:verified': 130, 'train:budget': 270, 'test:verified': 392, 'test:budget': 308}

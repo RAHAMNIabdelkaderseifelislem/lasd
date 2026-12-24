@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 195,
+  "test:verified": 605,
+  "train:budget": 90,
+  "train:verified": 310
+ },
+ "elapsed_s": 23970.2,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__prequential.jsonl",
+ "policy": "llm_bandit",
+ "split": "prequential"
+}

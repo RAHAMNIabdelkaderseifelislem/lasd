@@ -9,3 +9,16 @@
   [test] 500/800 16666s {'train:verified': 310, 'train:budget': 90, 'test:budget': 46, 'test:verified': 454}
   [test] 600/800 17943s {'train:verified': 310, 'train:budget': 90, 'test:budget': 46, 'test:verified': 554}
   [test] 700/800 21155s {'train:verified': 310, 'train:budget': 90, 'test:budget': 128, 'test:verified': 572}
+  [test] 800/800 23970s {'train:verified': 310, 'train:budget': 90, 'test:budget': 195, 'test:verified': 605}
+{
+ "policy": "llm_bandit",
+ "split": "prequential",
+ "counts": {
+  "train:verified": 310,
+  "train:budget": 90,
+  "test:budget": 195,
+  "test:verified": 605
+ },
+ "elapsed_s": 23970.2,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__prequential.jsonl"
+}

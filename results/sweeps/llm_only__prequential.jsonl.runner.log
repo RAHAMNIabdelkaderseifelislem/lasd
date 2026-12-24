@@ -1,7 +1,0 @@
-  [train] 100/400 2698s {'train:verified': 34, 'train:budget': 66}
-  [train] 200/400 5668s {'train:verified': 54, 'train:budget': 146}
-  [train] 300/400 8649s {'train:verified': 74, 'train:budget': 226}
-  [train] 400/400 11774s {'train:verified': 88, 'train:budget': 312}
-  [test] 100/800 14829s {'train:verified': 88, 'train:budget': 312, 'test:verified': 18, 'test:budget': 82}
-  [test] 200/800 17775s {'train:verified': 88, 'train:budget': 312, 'test:verified': 40, 'test:budget': 160}
-  [test] 300/800 19732s {'train:verified': 88, 'train:budget': 312, 'test:verified': 102, 'test:budget': 198}

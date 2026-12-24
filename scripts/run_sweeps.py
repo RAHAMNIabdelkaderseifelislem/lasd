@@ -118,8 +118,13 @@ def run_cell(arm, split, seed, extra, memory, n, warmup, tag="",
         os.rename(out, part1)
     done = 0
     if os.path.exists(part1):
+        # count TEST episodes only: prequential cells also carry
+        # --warmup-train records (phase=train) in the same file, and
+        # counting them made resume believe the cell was nearer done
+        # than it was (llm_only preq incident 2026-12-24).
         done = sum(1 for l in open(part1)
-                   if l.strip() and not l.startswith("#META"))
+                   if l.strip() and not l.startswith("#META")
+                   and json.loads(l).get("phase") == "test")
     n_run = n - done
     if n_run <= 0:
         _merge_and_summarize(out, part1,

@@ -235,7 +235,7 @@ def main():
             failures += run_cell(arm, "prequential", 1000 + idx, extra, mem,
                                  n, warmup,
                                  train_selected_op=args.train_selected_op,
-                                 timeout=21600 if is_llm else 7200)
+                                 timeout=43200 if is_llm else 7200)
     elif args.phase == "ablation":
         # A1 no-verifier, A2 no-repair, A3 no-memory, A4 no-shuffle,
         # A7 no-memo, A8 tight budgets -- on val n=500 (positional subset)

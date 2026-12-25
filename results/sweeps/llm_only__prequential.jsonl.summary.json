@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "test:budget": 399,
+  "test:verified": 401,
+  "train:budget": 685,
+  "train:verified": 215
+ },
+ "elapsed_s": 20288.8,
+ "note": "cell resumed after external kill; elapsed_s covers the resumed portion only; preserved part1 last flushed at 15252s (runner.log)",
+ "out": "/home/user/lasd/results/sweeps/llm_only__prequential.jsonl",
+ "policy": "llm_only",
+ "resumed": true,
+ "split": "prequential"
+}

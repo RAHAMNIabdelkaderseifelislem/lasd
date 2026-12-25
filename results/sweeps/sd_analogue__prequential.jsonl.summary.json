@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 269,
+  "test:verified": 531,
+  "train:budget": 343,
+  "train:verified": 57
+ },
+ "elapsed_s": 41879.3,
+ "out": "/home/user/lasd/results/sweeps/sd_analogue__prequential.jsonl",
+ "policy": "sd_analogue",
+ "split": "prequential"
+}

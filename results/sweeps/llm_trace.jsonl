@@ -31137,3 +31137,7 @@
 {"t": 1798214631.4368603, "dt": 10.83, "usage": {"prompt_tokens": 363, "completion_tokens": 6, "total_tokens": 369}, "finish": "stop", "content": "{\"tool\":\"factor_eq\"}", "prompt_len": 1399}
 {"t": 1798214641.9042928, "dt": 10.45, "usage": {"prompt_tokens": 330, "completion_tokens": 6, "total_tokens": 336}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1302}
 {"t": 1798214651.9188385, "dt": 10.0, "usage": {"prompt_tokens": 329, "completion_tokens": 6, "total_tokens": 335}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1301}
+{"t": 1798215208.6208713, "dt": 8.45, "usage": {"prompt_tokens": 385, "completion_tokens": 6, "total_tokens": 391}, "finish": "stop", "content": "{\"tool\":\"direct_diff\"}", "prompt_len": 1497}
+{"t": 1798215214.3700004, "dt": 5.65, "usage": {"prompt_tokens": 460, "completion_tokens": 6, "total_tokens": 466}, "finish": "stop", "content": "{\"tool\":\"direct_diff\"}", "prompt_len": 1694}
+{"t": 1798215220.5823708, "dt": 6.17, "usage": {"prompt_tokens": 437, "completion_tokens": 6, "total_tokens": 443}, "finish": "stop", "content": "{\"tool\":\"direct_diff\"}", "prompt_len": 1678}
+{"t": 1798215226.3153672, "dt": 5.71, "usage": {"prompt_tokens": 457, "completion_tokens": 6, "total_tokens": 463}, "finish": "stop", "content": "{\"tool\":\"direct_diff\"}", "prompt_len": 1733}

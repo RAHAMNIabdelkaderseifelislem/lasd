@@ -549,3 +549,9 @@ concurrent-load contention; Wave B running clean under discipline.
   non-LLM Wave A cells are n=2000 (4 families); paired analysis uses
   common pids.
 - Next: `--phase preq` (LLM prequential), then `--phase ablation`.
+
+## 25 Dec 2026 — preq phase COMPLETE; ablation phase launched
+- llm_only prequential resumed from episode 370/800 (part1 preserved: 500 warmup + 370 test); child completed; merged file has 900 train + 800 test records, 800 unique test pids, summary written (test verified 401 / budget 399; resumed=true).
+- All 8 preq cells now have `.summary.json` (non-LLM 1600 test each; LLM 800 test each). `PHASE preq finished, failures=0`.
+- Ablation phase (A1 no-verify, A2 no-repair, A3 no-memory, A4 no-shuffle, A7 no-memo, A8 tight budget; llm_bandit val n=500) launched; status: RUNNING. Remaining after: retention → retrieval iid-29 rerun → analyze → fill → regen → audit → push.
+- Note: an older runner log line reads `PHASE nonllm finished, failures=-27`; current `run_sweeps.py` clamps failures to ≥0 (line 173); the value predates the clamp and is not used for any claim.

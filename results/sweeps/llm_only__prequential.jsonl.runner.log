@@ -5,3 +5,4 @@
   [test] 100/430 12816s {'train:verified': 99, 'train:budget': 301, 'test:budget': 11, 'test:verified': 89}
   [test] 200/430 13991s {'train:verified': 99, 'train:budget': 301, 'test:budget': 12, 'test:verified': 188}
   [test] 300/430 16524s {'train:verified': 99, 'train:budget': 301, 'test:budget': 76, 'test:verified': 224}
+  [test] 400/430 19391s {'train:verified': 99, 'train:budget': 301, 'test:budget': 149, 'test:verified': 251}

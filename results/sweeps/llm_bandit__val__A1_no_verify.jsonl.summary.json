@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "test:budget": 232,
+  "test:verified": 268
+ },
+ "elapsed_s": 5014.0,
+ "note": "cell resumed after external kill; elapsed_s covers the resumed portion only; preserved part1 last flushed at 15252s (runner.log)",
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__val__A1_no_verify.jsonl",
+ "policy": "llm_bandit",
+ "resumed": true,
+ "split": "val"
+}

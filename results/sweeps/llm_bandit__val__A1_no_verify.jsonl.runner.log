@@ -1,1 +1,12 @@
   [test] 100/200 2475s {'test:verified': 54, 'test:budget': 46}
+  [test] 200/200 5014s {'test:verified': 104, 'test:budget': 96}
+{
+ "policy": "llm_bandit",
+ "split": "val",
+ "counts": {
+  "test:verified": 104,
+  "test:budget": 96
+ },
+ "elapsed_s": 5014.0,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__val__A1_no_verify.jsonl"
+}

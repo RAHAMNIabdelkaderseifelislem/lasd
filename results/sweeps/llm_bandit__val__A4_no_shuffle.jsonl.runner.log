@@ -1,3 +1,4 @@
   [test] 100/500 3451s {'test:verified': 21, 'test:budget': 79}
   [test] 200/500 7108s {'test:verified': 23, 'test:budget': 177}
   [test] 300/500 10680s {'test:verified': 31, 'test:budget': 269}
+  [test] 400/500 14374s {'test:verified': 35, 'test:budget': 365}

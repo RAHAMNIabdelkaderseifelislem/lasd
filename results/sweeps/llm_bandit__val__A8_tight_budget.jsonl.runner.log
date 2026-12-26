@@ -1,0 +1,14 @@
+  [test] 100/500 1s {'test:verified': 100}
+  [test] 200/500 2s {'test:verified': 200}
+  [test] 300/500 3s {'test:verified': 300}
+  [test] 400/500 4s {'test:verified': 400}
+  [test] 500/500 5s {'test:verified': 500}
+{
+ "policy": "llm_bandit",
+ "split": "val",
+ "counts": {
+  "test:verified": 500
+ },
+ "elapsed_s": 5.1,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__val__A8_tight_budget.jsonl"
+}

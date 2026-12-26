@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 235,
+  "test:verified": 265
+ },
+ "elapsed_s": 17823.0,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__val__A7_no_memo.jsonl",
+ "policy": "llm_bandit",
+ "split": "val"
+}

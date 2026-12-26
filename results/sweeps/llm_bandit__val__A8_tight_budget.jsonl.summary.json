@@ -1,0 +1,9 @@
+{
+ "counts": {
+  "test:verified": 500
+ },
+ "elapsed_s": 5.1,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__val__A8_tight_budget.jsonl",
+ "policy": "llm_bandit",
+ "split": "val"
+}

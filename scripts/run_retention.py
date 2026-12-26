@@ -26,6 +26,7 @@ OUT = os.path.join(_ROOT, "results", "retention")
 BENCH_TRAIN = os.path.join(_ROOT, "benchmark", "train.jsonl")
 ARM = "llm_bandit"
 SEED = 1009  # arm index 9 -> 1000+9 (protocol)
+WALL = "30"  # ADDENDUM A: all LLM arms wall_s=30 (default 8.0 is retired)
 
 
 def load_jsonl(path, lo=None, hi=None):
@@ -69,7 +70,7 @@ def main():
     base_out = os.path.join(OUT, "probe_pre.jsonl")
     fails += run([sys.executable, RUN, "--policy", ARM, "--memory", "none",
                   "--split-file", probe_path, "--n", "1000",
-                  "--seed", str(SEED), "--out", base_out], base_out)
+                  "--seed", str(SEED), "--wall", WALL, "--out", base_out], base_out)
 
     for cfg in ["none", "recent", "retrieval", "full"]:
         state = os.path.join(OUT, f"mem_{cfg}.json")
@@ -77,12 +78,12 @@ def main():
         post_out = os.path.join(OUT, f"probe_post_{cfg}.jsonl")
         fails += run([sys.executable, RUN, "--policy", ARM, "--memory", cfg,
                       "--split", "prequential", "--n", "1600",
-                      "--warmup-train", "1000", "--seed", str(SEED),
+                      "--warmup-train", "1000", "--seed", str(SEED), "--wall", WALL,
                       "--memory-state", state, "--out", stream_out],
                      stream_out)
         fails += run([sys.executable, RUN, "--policy", ARM, "--memory", cfg,
                       "--split-file", probe_path, "--n", "1000",
-                      "--seed", str(SEED), "--memory-state", state,
+                      "--seed", str(SEED), "--wall", WALL, "--memory-state", state,
                       "--out", post_out], post_out)
 
     # analysis -> results/retention.json (fig12 input)

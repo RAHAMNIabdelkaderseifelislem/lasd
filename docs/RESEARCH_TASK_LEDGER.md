@@ -562,3 +562,8 @@ concurrent-load contention; Wave B running clean under discipline.
 - Retrieval iid 29-record gap: VERIFIED CLOSED. `llm_retrieval__iid.jsonl` holds 1000 unique test pids matching the expected set exactly (500 diff + 500 int, 0 missing, 0 extra); summary 23 Dec 18:38 (800 preserved + 200 re-measured, seed 1008). The earlier `--offset 971 --n 29` plan is superseded and will NOT be run.
 - Retention (`scripts/run_retention.py`, llm_bandit, seed 1009) LAUNCHED 26 Dec ~12:30 UTC as the single active model chain (baseline probe, then none/recent/retrieval/full streams + probes). Partial 200-record probe_pre from 23 Dec is restarted by run_policy (open-for-write); cost ~17 min.
 - Pending after retention: analyze_results.py → make_figures.py → fill → docx/pdf regen → audit → commit → push.
+
+### 2026-12-26 15:36 UTC: retention harness wall-budget error caught, discarded, relaunched.
+- Retention baseline probe was launched without `--wall`, so run_policy used its default 8.0 s, contrary to ADDENDUM A (LLM arms wall 30 s). Symptom: the last 100 probe episodes were all `eq` `budget`/`wall`; verified stuck at 336/600.
+- Killed at 600/1000 (parent first, then child). The 600 records are archived with a README at `results/retention/_discarded_wall8_20261226/` and are EXCLUDED from all analysis.
+- Fix: `scripts/run_retention.py` now passes `--wall 30` (constant WALL) on every run_policy call (3 call sites, all retention cells). Relaunched 15:36 UTC from scratch; the probe set `probe.jsonl` is unchanged.

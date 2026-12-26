@@ -37117,3 +37117,10 @@
 {"t": 1798299264.9184492, "dt": 11.33, "usage": {"prompt_tokens": 381, "completion_tokens": 6, "total_tokens": 387}, "finish": "stop", "content": "{\"tool\":\"factor_eq\"}", "prompt_len": 1458}
 {"t": 1798299276.453195, "dt": 11.51, "usage": {"prompt_tokens": 393, "completion_tokens": 6, "total_tokens": 399}, "finish": "stop", "content": "{\"tool\":\"factor_eq\"}", "prompt_len": 1473}
 {"t": 1798299288.6919074, "dt": 12.21, "usage": {"prompt_tokens": 369, "completion_tokens": 7, "total_tokens": 376}, "finish": "stop", "content": "{\"tool\":\"substitution_eq\"}", "prompt_len": 1442}
+{"t": 1798299299.9199848, "dt": 11.2, "usage": {"prompt_tokens": 375, "completion_tokens": 6, "total_tokens": 381}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1449}
+{"t": 1798299311.0565202, "dt": 11.11, "usage": {"prompt_tokens": 375, "completion_tokens": 6, "total_tokens": 381}, "finish": "stop", "content": "{\"tool\":\"factor_eq\"}", "prompt_len": 1449}
+{"t": 1798299345.606165, "dt": 7.32, "usage": {"prompt_tokens": 384, "completion_tokens": 6, "total_tokens": 390}, "finish": "stop", "content": "{\"tool\":\"direct_diff\"}", "prompt_len": 1497}
+{"t": 1798299350.2646196, "dt": 4.59, "usage": {"prompt_tokens": 392, "completion_tokens": 6, "total_tokens": 398}, "finish": "stop", "content": "{\"tool\":\"direct_diff\"}", "prompt_len": 1528}
+{"t": 1798299354.3774881, "dt": 4.09, "usage": {"prompt_tokens": 380, "completion_tokens": 6, "total_tokens": 386}, "finish": "stop", "content": "{\"tool\":\"direct_diff\"}", "prompt_len": 1465}
+{"t": 1798299358.7430983, "dt": 4.33, "usage": {"prompt_tokens": 382, "completion_tokens": 6, "total_tokens": 388}, "finish": "stop", "content": "{\"tool\":\"direct_diff\"}", "prompt_len": 1513}
+{"t": 1798299363.0559416, "dt": 4.29, "usage": {"prompt_tokens": 394, "completion_tokens": 6, "total_tokens": 400}, "finish": "stop", "content": "{\"tool\":\"direct_diff\"}", "prompt_len": 1531}

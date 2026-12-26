@@ -6,3 +6,4 @@
   [test] 600/1000 4562s {'test:verified': 588, 'test:budget': 12}
   [test] 700/1000 5856s {'test:verified': 688, 'test:budget': 12}
   [test] 800/1000 7112s {'test:verified': 788, 'test:budget': 12}
+  [test] 900/1000 8417s {'test:verified': 887, 'test:budget': 13}

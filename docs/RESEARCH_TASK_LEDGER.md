@@ -567,3 +567,7 @@ concurrent-load contention; Wave B running clean under discipline.
 - Retention baseline probe was launched without `--wall`, so run_policy used its default 8.0 s, contrary to ADDENDUM A (LLM arms wall 30 s). Symptom: the last 100 probe episodes were all `eq` `budget`/`wall`; verified stuck at 336/600.
 - Killed at 600/1000 (parent first, then child). The 600 records are archived with a README at `results/retention/_discarded_wall8_20261226/` and are EXCLUDED from all analysis.
 - Fix: `scripts/run_retention.py` now passes `--wall 30` (constant WALL) on every run_policy call (3 call sites, all retention cells). Relaunched 15:36 UTC from scratch; the probe set `probe.jsonl` is unchanged.
+
+### 2026-12-26 18:20 UTC: retention baseline probe (wall 30) COMPLETE; stream stage started.
+- `probe_pre.jsonl` (fresh memory, llm_bandit, seed 1009, wall 30): 1000/1000 test episodes, verified 986, budget 14, elapsed 9726 s. Probe seen/unseen classification verified: pids are globally numbered, trailing-number rule (<500 = seen) matches the position rule (probe lines 0–499 seen, 5500–5999 unseen) with 0 mismatches.
+- Next stages per memory config (none, recent, retrieval, full): prequential stream (warmup 1000, n 1600) then post-probe (1000). Estimated 30–40 h total at ~10 s/episode; a single model chain only.

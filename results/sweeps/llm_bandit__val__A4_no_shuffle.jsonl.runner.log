@@ -2,3 +2,14 @@
   [test] 200/500 7108s {'test:verified': 23, 'test:budget': 177}
   [test] 300/500 10680s {'test:verified': 31, 'test:budget': 269}
   [test] 400/500 14374s {'test:verified': 35, 'test:budget': 365}
+  [test] 500/500 18030s {'test:verified': 42, 'test:budget': 458}
+{
+ "policy": "llm_bandit",
+ "split": "val",
+ "counts": {
+  "test:verified": 42,
+  "test:budget": 458
+ },
+ "elapsed_s": 18030.2,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__val__A4_no_shuffle.jsonl"
+}

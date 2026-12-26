@@ -2,3 +2,14 @@
   [test] 200/500 1681s {'test:verified': 191, 'test:budget': 9}
   [test] 300/500 2633s {'test:verified': 288, 'test:budget': 12}
   [test] 400/500 3620s {'test:verified': 386, 'test:budget': 14}
+  [test] 500/500 4576s {'test:verified': 483, 'test:budget': 17}
+{
+ "policy": "llm_bandit",
+ "split": "val",
+ "counts": {
+  "test:verified": 483,
+  "test:budget": 17
+ },
+ "elapsed_s": 4575.9,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__val__A3_no_memory.jsonl"
+}

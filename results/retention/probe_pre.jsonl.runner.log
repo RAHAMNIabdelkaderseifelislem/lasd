@@ -1,2 +1,4 @@
   [test] 100/1000 1032s {'test:verified': 91, 'test:budget': 9}
   [test] 200/1000 1897s {'test:verified': 190, 'test:budget': 10}
+  [test] 300/1000 2615s {'test:verified': 289, 'test:budget': 11}
+  [test] 400/1000 3009s {'test:verified': 389, 'test:budget': 11}

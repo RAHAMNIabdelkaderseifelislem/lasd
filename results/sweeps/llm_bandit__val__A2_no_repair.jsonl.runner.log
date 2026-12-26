@@ -2,3 +2,15 @@
   [test] 200/500 4571s {'test:verified': 108, 'test:budget': 73, 'test:unsupported': 19}
   [test] 300/500 7146s {'test:verified': 150, 'test:budget': 120, 'test:unsupported': 30}
   [test] 400/500 9696s {'test:verified': 193, 'test:budget': 158, 'test:unsupported': 49}
+  [test] 500/500 12072s {'test:verified': 243, 'test:budget': 195, 'test:unsupported': 62}
+{
+ "policy": "llm_bandit",
+ "split": "val",
+ "counts": {
+  "test:verified": 243,
+  "test:budget": 195,
+  "test:unsupported": 62
+ },
+ "elapsed_s": 12071.7,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__val__A2_no_repair.jsonl"
+}

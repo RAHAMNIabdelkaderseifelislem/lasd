@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "test:budget": 195,
+  "test:unsupported": 62,
+  "test:verified": 243
+ },
+ "elapsed_s": 12071.7,
+ "out": "/home/user/lasd/results/sweeps/llm_bandit__val__A2_no_repair.jsonl",
+ "policy": "llm_bandit",
+ "split": "val"
+}

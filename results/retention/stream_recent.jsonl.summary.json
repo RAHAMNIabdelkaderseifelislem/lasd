@@ -1,0 +1,13 @@
+{
+ "counts": {
+  "test:budget": 168,
+  "test:rejected": 1,
+  "test:verified": 1431,
+  "train:budget": 229,
+  "train:verified": 771
+ },
+ "elapsed_s": 45207.5,
+ "out": "/home/user/lasd/results/retention/stream_recent.jsonl",
+ "policy": "llm_bandit",
+ "split": "prequential"
+}

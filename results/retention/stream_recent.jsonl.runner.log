@@ -6,3 +6,4 @@
   [train] 600/1000 10386s {'train:verified': 460, 'train:budget': 140}
   [train] 700/1000 12046s {'train:verified': 542, 'train:budget': 158}
   [train] 800/1000 13956s {'train:verified': 613, 'train:budget': 187}
+  [train] 900/1000 15624s {'train:verified': 693, 'train:budget': 207}

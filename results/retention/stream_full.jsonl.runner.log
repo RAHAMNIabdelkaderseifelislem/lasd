@@ -21,3 +21,10 @@
   [test] 1100/1600 31995s {'train:verified': 668, 'train:budget': 332, 'test:verified': 1086, 'test:budget': 14}
   [test] 1200/1600 33162s {'train:verified': 668, 'train:budget': 332, 'test:verified': 1176, 'test:budget': 15, 'test:unsupported': 9}
   [test] 1300/1600 35109s {'train:verified': 668, 'train:budget': 332, 'test:verified': 1258, 'test:budget': 15, 'test:unsupported': 27}
+Exception ignored in: <function LlamaSampler.__del__ at 0x7f17c3c5f060>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/llama_cpp/_internals.py", line 697, in __del__
+    def __del__(self):
+  File "/home/user/lasd/src/lasd/operators.py", line 76, in _handler
+    raise Timeout("sympy operation timed out")
+lasd.operators.Timeout: sympy operation timed out

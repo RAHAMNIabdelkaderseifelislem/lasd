@@ -57020,3 +57020,14 @@
 {"t": 1798533602.9747903, "dt": 5.42, "usage": {"prompt_tokens": 486, "completion_tokens": 6, "total_tokens": 492}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1766}
 {"t": 1798533611.2834494, "dt": 3.47, "usage": {"prompt_tokens": 490, "completion_tokens": 7, "total_tokens": 497}, "finish": "stop", "content": "{\"tool\":\"substitution_eq\"}", "prompt_len": 1782}
 {"t": 1798533616.073138, "dt": 4.77, "usage": {"prompt_tokens": 441, "completion_tokens": 6, "total_tokens": 447}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1592}
+{"t": 1798533627.8389726, "dt": 6.75, "usage": {"prompt_tokens": 462, "completion_tokens": 6, "total_tokens": 468}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1665}
+{"t": 1798533634.5535696, "dt": 6.66, "usage": {"prompt_tokens": 498, "completion_tokens": 6, "total_tokens": 504}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1764}
+{"t": 1798533640.669891, "dt": 5.68, "usage": {"prompt_tokens": 486, "completion_tokens": 6, "total_tokens": 492}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1766}
+{"t": 1798533649.6332355, "dt": 3.95, "usage": {"prompt_tokens": 490, "completion_tokens": 7, "total_tokens": 497}, "finish": "stop", "content": "{\"tool\":\"substitution_eq\"}", "prompt_len": 1782}
+{"t": 1798533654.7205555, "dt": 5.06, "usage": {"prompt_tokens": 440, "completion_tokens": 6, "total_tokens": 446}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1590}
+{"t": 1798533665.1411035, "dt": 5.39, "usage": {"prompt_tokens": 462, "completion_tokens": 6, "total_tokens": 468}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1665}
+{"t": 1798533671.6868894, "dt": 6.5, "usage": {"prompt_tokens": 524, "completion_tokens": 6, "total_tokens": 530}, "finish": "stop", "content": "{\"tool\":\"factor_eq\"}", "prompt_len": 1844}
+{"t": 1798533677.0815504, "dt": 5.37, "usage": {"prompt_tokens": 443, "completion_tokens": 9, "total_tokens": 452}, "finish": "stop", "content": "{\"tool\":\"quadratic_isolate_eq\"}", "prompt_len": 1644}
+{"t": 1798533680.3137689, "dt": 3.22, "usage": {"prompt_tokens": 440, "completion_tokens": 6, "total_tokens": 446}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1620}
+{"t": 1798533685.9952369, "dt": 5.63, "usage": {"prompt_tokens": 443, "completion_tokens": 9, "total_tokens": 452}, "finish": "stop", "content": "{\"tool\":\"quadratic_isolate_eq\"}", "prompt_len": 1644}
+{"t": 1798533691.789434, "dt": 5.67, "usage": {"prompt_tokens": 486, "completion_tokens": 6, "total_tokens": 492}, "finish": "stop", "content": "{\"tool\":\"direct_eq\"}", "prompt_len": 1766}

@@ -12,3 +12,5 @@
   [test] 200/1600 22730s {'train:verified': 980, 'train:budget': 20, 'test:verified': 189, 'test:budget': 11}
   [test] 300/1600 24076s {'train:verified': 980, 'train:budget': 20, 'test:verified': 289, 'test:budget': 11}
   [test] 400/1600 25619s {'train:verified': 980, 'train:budget': 20, 'test:verified': 386, 'test:budget': 14}
+  [test] 500/1600 26417s {'train:verified': 980, 'train:budget': 20, 'test:verified': 486, 'test:budget': 14}
+  [test] 600/1600 27136s {'train:verified': 980, 'train:budget': 20, 'test:verified': 586, 'test:budget': 14}

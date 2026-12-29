@@ -1,2 +1,3 @@
   [train] 100/1000 1914s {'train:verified': 72, 'train:budget': 28}
   [train] 200/1000 3865s {'train:verified': 144, 'train:budget': 56}
+  [train] 300/1000 6242s {'train:verified': 202, 'train:budget': 98}

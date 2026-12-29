@@ -23,3 +23,18 @@
   [test] 1300/1600 34217s {'train:verified': 980, 'train:budget': 20, 'test:verified': 1239, 'test:budget': 37, 'test:unsupported': 24}
   [test] 1400/1600 35996s {'train:verified': 980, 'train:budget': 20, 'test:verified': 1324, 'test:budget': 44, 'test:unsupported': 32}
   [test] 1500/1600 38528s {'train:verified': 980, 'train:budget': 20, 'test:verified': 1395, 'test:budget': 72, 'test:unsupported': 32, 'test:rejected': 1}
+  [test] 1600/1600 40112s {'train:verified': 980, 'train:budget': 20, 'test:verified': 1485, 'test:budget': 82, 'test:unsupported': 32, 'test:rejected': 1}
+{
+ "policy": "llm_bandit",
+ "split": "prequential",
+ "counts": {
+  "train:verified": 980,
+  "train:budget": 20,
+  "test:verified": 1485,
+  "test:budget": 82,
+  "test:unsupported": 32,
+  "test:rejected": 1
+ },
+ "elapsed_s": 40111.7,
+ "out": "/home/user/lasd/results/retention/stream_full.jsonl"
+}

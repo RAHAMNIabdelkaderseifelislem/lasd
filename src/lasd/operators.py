@@ -62,7 +62,10 @@ class _Alarm:
     def __enter__(self):
         if self.seconds and self.seconds > 0:
             self._old = signal.signal(signal.SIGALRM, self._handler)
-            signal.setitimer(signal.ITIMER_REAL, self.seconds)
+            # Re-arm every 1 s: if a Timeout is swallowed inside a finalizer
+            # (e.g. llama LlamaSampler.__del__ during GC), the next tick still
+            # interrupts the running sympy call instead of leaving it unbounded.
+            signal.setitimer(signal.ITIMER_REAL, self.seconds, 1.0)
         return self
 
     def __exit__(self, *a):

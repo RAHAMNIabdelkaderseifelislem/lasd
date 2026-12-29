@@ -63547,3 +63547,4 @@
 {"t": 1798576112.0886116, "dt": 5.85, "usage": {"prompt_tokens": 456, "completion_tokens": 7, "total_tokens": 463}, "finish": "stop", "content": "{\"tool\":\"linearity_diff\"}", "prompt_len": 1729}
 {"t": 1798576118.343448, "dt": 6.23, "usage": {"prompt_tokens": 494, "completion_tokens": 6, "total_tokens": 500}, "finish": "stop", "content": "{\"tool\":\"direct_diff\"}", "prompt_len": 1845}
 {"t": 1798576124.754582, "dt": 6.38, "usage": {"prompt_tokens": 487, "completion_tokens": 7, "total_tokens": 494}, "finish": "stop", "content": "{\"tool\":\"linearity_diff\"}", "prompt_len": 1811}
+{"t": 1798576141.5870154, "dt": 9.26, "usage": {"prompt_tokens": 503, "completion_tokens": 7, "total_tokens": 510}, "finish": "stop", "content": "{\"tool\":\"expr_tree_diff\"}", "prompt_len": 1903}

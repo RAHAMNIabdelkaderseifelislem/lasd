@@ -20,3 +20,4 @@
   [test] 1000/1600 30424s {'train:verified': 980, 'train:budget': 20, 'test:verified': 979, 'test:budget': 21}
   [test] 1100/1600 31243s {'train:verified': 980, 'train:budget': 20, 'test:verified': 1079, 'test:budget': 21}
   [test] 1200/1600 32399s {'train:verified': 980, 'train:budget': 20, 'test:verified': 1168, 'test:budget': 23, 'test:unsupported': 9}
+  [test] 1300/1600 34217s {'train:verified': 980, 'train:budget': 20, 'test:verified': 1239, 'test:budget': 37, 'test:unsupported': 24}

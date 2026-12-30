@@ -1,0 +1,64 @@
+arms: ['bandit_only', 'contextual_ts', 'direct', 'fixed_linearity', 'linucb', 'llm_bandit', 'llm_only', 'llm_retrieval', 'oracle_retro', 'random', 'repair_ladder', 'sd_analogue', 'train_selected', 'ucb1']
+splits: ['iid', 'ood', 'stress', 'val']
+wrote /home/user/lasd/results/analysis_summary.json and tables/*.csv
+
+== iid ==
+  bandit_only       1833/ 2000 = 0.916
+  contextual_ts     1845/ 2000 = 0.922
+  direct            1863/ 2000 = 0.931
+  fixed_linearity   1863/ 2000 = 0.931
+  linucb            1859/ 2000 = 0.929
+  llm_bandit         869/ 1000 = 0.869
+  llm_only           496/ 1000 = 0.496
+  llm_retrieval      685/ 1000 = 0.685
+  random            1783/ 2000 = 0.891
+  repair_ladder     1863/ 2000 = 0.931
+  sd_analogue        459/ 1000 = 0.459
+  train_selected    1779/ 2000 = 0.889
+  ucb1              1839/ 2000 = 0.919
+
+== ood ==
+  bandit_only       1841/ 2000 = 0.920
+  contextual_ts     1853/ 2000 = 0.926
+  direct            1858/ 2000 = 0.929
+  fixed_linearity   1869/ 2000 = 0.934
+  linucb            1851/ 2000 = 0.925
+  llm_bandit         856/ 1000 = 0.856
+  llm_only           602/ 1000 = 0.602
+  llm_retrieval      638/ 1000 = 0.638
+  random            1634/ 2000 = 0.817
+  repair_ladder     1855/ 2000 = 0.927
+  sd_analogue        560/ 1000 = 0.560
+  train_selected    1667/ 2000 = 0.834
+  ucb1              1804/ 2000 = 0.902
+
+== stress ==
+  bandit_only         91/  400 = 0.228
+  contextual_ts       93/  400 = 0.233
+  direct              96/  400 = 0.240
+  fixed_linearity     96/  400 = 0.240
+  linucb              95/  400 = 0.237
+  llm_bandit          78/  400 = 0.195
+  llm_only            82/  400 = 0.205
+  llm_retrieval       74/  400 = 0.185
+  random              80/  400 = 0.200
+  repair_ladder       96/  400 = 0.240
+  sd_analogue         96/  400 = 0.240
+  train_selected      23/  400 = 0.058
+  ucb1                91/  400 = 0.228
+
+== val ==
+  bandit_only       1971/ 2000 = 0.986
+  contextual_ts     1985/ 2000 = 0.993
+  direct            2000/ 2000 = 1.000
+  fixed_linearity   2000/ 2000 = 1.000
+  linucb            1994/ 2000 = 0.997
+  llm_bandit        1817/ 2000 = 0.908
+  llm_only          1697/ 2000 = 0.849
+  llm_retrieval     1158/ 2000 = 0.579
+  oracle_retro      1000/ 1000 = 1.000
+  random            1918/ 2000 = 0.959
+  repair_ladder     2000/ 2000 = 1.000
+  sd_analogue       1338/ 2000 = 0.669
+  train_selected    1750/ 2000 = 0.875
+  ucb1              1971/ 2000 = 0.986

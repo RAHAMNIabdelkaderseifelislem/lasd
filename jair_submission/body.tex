@@ -366,16 +366,22 @@ Cells are verified-success \% [Wilson 95\% CI]; n = 2000 (2000/1000 for LLM arms
 \caption{Success rate by problem family (diff / int / identity / eq), per arm.}
 \label{fig:6}
 \end{figure}
-\begin{table}[t]
-\centering
-\footnotesize
-\caption{Paired comparisons vs reference arms (val).}
-\label{tab:6}
+{\footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.360\linewidth}>{\raggedright\arraybackslash}p{0.080\linewidth}>{\raggedright\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.107\linewidth}>{\raggedright\arraybackslash}p{0.107\linewidth}>{\raggedright\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.067\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.360\linewidth}>{\raggedright\arraybackslash}p{0.080\linewidth}>{\raggedright\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.107\linewidth}>{\raggedright\arraybackslash}p{0.107\linewidth}>{\raggedright\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.067\linewidth}}
+\caption{Paired comparisons vs reference arms (val).}\label{tab:6}\\
 \toprule
 comparison (val) & $\Delta$ pp & 95\% CI & McNemar p & Holm p & Cohen's h & n joint \\
 \midrule
+\endfirsthead
+\toprule
+comparison (val) & $\Delta$ pp & 95\% CI & McNemar p & Holm p & Cohen's h & n joint \\
+\midrule
+\endhead
+\midrule \multicolumn{7}{r}{\itshape continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
 bandit\_only vs direct & -1.45 & [-2.00, -0.95] & 3.73e-09 & 8.94e-08 & -0.241 & 1971 \\
 bandit\_only vs repair\_ladder & -1.45 & [-2.00, -0.95] & 3.73e-09 & 8.94e-08 & -0.241 & 1971 \\
 bandit\_only vs train\_selected & +11.05 & [+9.60, +12.55] & 6.54e-53 & 2.29e-51 & 0.481 & 1736 \\
@@ -440,9 +446,7 @@ sd\_analogue vs direct & -33.10 & [-35.20, -31.00] & 1.05e-199 & 6.38e-198 & -1.
 sd\_analogue vs repair\_ladder & -33.10 & [-35.20, -31.00] & 1.05e-199 & 6.38e-198 & -1.226 & 1338 \\
 sd\_analogue vs train\_selected & -20.60 & [-23.15, -18.05] & 2.11e-53 & 7.61e-52 & -0.503 & 1167 \\
 sd\_analogue vs ucb1 & -31.65 & [-33.85, -29.45] & 1.55e-160 & 9.16e-159 & -0.985 & 1313 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}}
 
 \begin{figure}[t]
 \centering

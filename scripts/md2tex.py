@@ -232,6 +232,25 @@ def md_table_to_tex(rows: list[str], caption: str, label: str) -> str:
     else:
         align = "l" + "c" * (ncols - 1)
         size = r"\small" if ncols <= 5 else r"\footnotesize"
+    if len(body) > 20:
+        # A float cannot break across pages, so a long table overflows the
+        # page. Emit a longtable (repeats the header, breaks across pages).
+        def _row(r):
+            cells = [inline(c) for c in r]
+            if wide:
+                cells = [c.replace("/", "/\\allowbreak{}") for c in cells]
+            cells += [""] * (ncols - len(cells))
+            return " & ".join(cells) + r" \\"
+        hdr = _row(body[0])
+        lines = [r"{\footnotesize"] + ([r"\setlength{\tabcolsep}{3pt}"] if wide else []) + [r"\begin{longtable}{" + align + "}",
+                 f"\\caption{{{caption}}}\\label{{{label}}}\\\\",
+                 r"\toprule", hdr, r"\midrule", r"\endfirsthead",
+                 r"\toprule", hdr, r"\midrule", r"\endhead",
+                 r"\midrule \multicolumn{" + str(ncols) + r"}{r}{\itshape continued on next page} \\",
+                 r"\endfoot", r"\bottomrule", r"\endlastfoot"]
+        lines += [_row(r) for r in body[1:]]
+        lines += [r"\end{longtable}}", ""]
+        return "\n".join(lines) + "\n"
     lines = [r"\begin{table}[t]", r"\centering", size,
              f"\\caption{{{caption}}}", f"\\label{{{label}}}"]
     if wide:

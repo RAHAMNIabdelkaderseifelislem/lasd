@@ -111,39 +111,11 @@ Adaptive Symbolic Problem Decomposition with Verifier-Backed Tool Use}
 \begin{document}
 
 \begin{abstract}
-Reasoning agents often face a strategic choice before any solver runs:
-decompose the problem, or solve it monolithically. We present LASD, an
-agent in which a local LLM strategist reads a typed symbolic state,
-compares a portfolio of decomposition operators, and commits to one
-through a schema-constrained function call; the selected operator builds
-a subproblem DAG with explicit reconstruction obligations, solvers execute
-the leaves, and an independent four-layer verifier checks child answers
-and the recomposed result before any outcome is stored to experience
-memory. We instantiate the full system --- real LLM strategist,
-19-operator portfolio over four symbolic families, persistent memory,
-hard resource budgets, and a verifier that shares no code with SymPy ---
-and evaluate it on a new 12,000-instance template-split benchmark
-(6,000/2,000/2,000/2,000 train/validation/IID/OOD plus a 400-instance
-stress split and a 1,600-instance chronological prequential stream)
-whose ground truth was independently re-validated (0 failures across six
-checks). Thirteen deployable arms --- including a
-Select-Then-Decompose-style analogue, bandit controls, verifier-guided
-repair, and three LLM strategist variants --- are compared under frozen
-budgets with paired statistics (McNemar, 10,000-sample bootstrap CIs,
-Wilcoxon, Holm correction, effect sizes), together with eight ablations
-and a retention experiment. The verifier's false-accept and false-reject
-rates are measured directly ($n \geq 200$ corruptions and $n \geq 200$
-valid answers per family). On the validation split, the strongest
-deployable arm is \texttt{direct} at 100.0\% verified success; 16 paired
-comparisons reach Holm-adjusted significance at $\alpha = 0.05$.
-Negative and mixed results are reported without reframing. Code,
-benchmark, prompts (hashed), seeds, and raw results are released for
-reproduction.
+Reasoning agents often face a strategic choice before any solver runs: decompose the problem or solve it monolithically. We present LASD, an agent in which a local LLM strategist reads a typed symbolic state, compares a portfolio of 19 decomposition operators, and commits to one through a schema-constrained function call. The selected operator builds a subproblem DAG with explicit reconstruction obligations, solvers execute the leaves, and an independent four-layer verifier, which shares no code with SymPy, checks child answers and the recomposed result before any outcome is written to experience memory. We evaluate the system on a new 12,000-instance template-split benchmark (6,000 train, 2,000 validation, 2,000 IID test, 2,000 OOD test, plus a 400-instance stress split and a 1,600-instance prequential stream). Ground truth was re-validated independently with zero hard failures; the 91 tolerance warnings are reported in full. Thirteen deployable arms, including a Select-Then-Decompose-style analogue, bandit controls, verifier-guided repair, and three LLM strategist variants, are compared under frozen budgets with paired statistics. Six ablation arms, two paired contrasts on the full validation split, and a retention experiment complete the evaluation. The verifier produced zero false accepts in 200 corrupted answers and zero false rejects in 200 valid answers per family (Wilson 95\% upper bounds 1.9\%). The main findings are negative for the LLM policies under our budgets. On identical instances, every LLM arm trails every non-LLM arm on both IID and OOD splits (best LLM 86.9\% and 85.6\%; weakest non-LLM 94.9\% and 91.6\%). Among non-LLM arms, online bandit feedback holds under distribution shift (about 92.6\% on the full OOD family for LinUCB and contextual Thompson sampling), while training-time static selection does not (83.35\%). The equation family is operator-independent (72.6\% IID for all nine non-LLM arms), and the stress split is capped by its unsupported-by-construction share (267 of 400 instances). Code, benchmark, prompts (hashed), seeds, and raw results are released for reproduction.
 \end{abstract}
 
 \begin{keywords}
-adaptive decomposition; symbolic reasoning; LLM tool use;
-contextual bandits; independent verification
+adaptive decomposition; symbolic reasoning; LLM tool use; contextual bandits; subgoal planning; independent verification; benchmark
 \end{keywords}
 
 \maketitle

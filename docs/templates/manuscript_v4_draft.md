@@ -15,31 +15,7 @@ bouchiha@cuniv-naama.dz; rahmani.ikramamina@cuniv-naama.dz.
 
 ## Abstract
 
-Reasoning agents often face a strategic choice before any solver runs:
-decompose the problem, or solve it monolithically. We present LASD, an
-agent in which a local LLM strategist reads a typed symbolic state,
-compares a portfolio of decomposition operators, and commits to one
-through a schema-constrained function call; the selected operator builds
-a subproblem DAG with explicit reconstruction obligations, solvers execute
-the leaves, and an independent four-layer verifier checks child answers
-and the recomposed result before any outcome is stored to experience
-memory. We instantiate the full system — real LLM strategist, 19-operator
-portfolio over four symbolic families, persistent memory, hard resource
-budgets, and a verifier that shares no code with SymPy — and evaluate it
-on a new 12,000-instance template-split benchmark (6,000/2,000/2,000/2,000
-train/validation/IID/OOD plus a 400-instance stress split and a
-1,600-instance chronological prequential stream) whose ground truth was
-independently re-validated (0 failures across six checks). Thirteen
-deployable arms — including a Select-Then-Decompose-style analogue,
-bandit controls, verifier-guided repair, and three LLM strategist
-variants — are compared under frozen budgets with paired statistics
-(McNemar, 10,000-sample bootstrap CIs, Wilcoxon, Holm correction, effect
-sizes), together with eight ablations and a retention experiment. The
-verifier's false-accept and false-reject rates are measured directly
-(n ≥ 200 corruptions and n ≥ 200 valid answers per family).
-<!--TABLE:abstract_headline-->. Negative and mixed results are reported
-without reframing. Code, benchmark, prompts (hashed), seeds, and raw
-results are released for reproduction.
+Reasoning agents often face a strategic choice before any solver runs: decompose the problem or solve it monolithically. We present LASD, an agent in which a local LLM strategist reads a typed symbolic state, compares a portfolio of 19 decomposition operators, and commits to one through a schema-constrained function call. The selected operator builds a subproblem DAG with explicit reconstruction obligations, solvers execute the leaves, and an independent four-layer verifier, which shares no code with SymPy, checks child answers and the recomposed result before any outcome is written to experience memory. We evaluate the system on a new 12,000-instance template-split benchmark (6,000 train, 2,000 validation, 2,000 IID test, 2,000 OOD test, plus a 400-instance stress split and a 1,600-instance prequential stream). Ground truth was re-validated independently with zero hard failures; the 91 tolerance warnings are reported in full. Thirteen deployable arms, including a Select-Then-Decompose-style analogue, bandit controls, verifier-guided repair, and three LLM strategist variants, are compared under frozen budgets with paired statistics. Six ablation arms, two paired contrasts on the full validation split, and a retention experiment complete the evaluation. The verifier produced zero false accepts in 200 corrupted answers and zero false rejects in 200 valid answers per family (Wilson 95% upper bounds 1.9%). The main findings are negative for the LLM policies under our budgets. On identical instances, every LLM arm trails every non-LLM arm on both IID and OOD splits (best LLM 86.9% and 85.6%; weakest non-LLM 94.9% and 91.6%). Among non-LLM arms, online bandit feedback holds under distribution shift (about 92.6% on the full OOD family for LinUCB and contextual Thompson sampling), while training-time static selection does not (83.35%). The equation family is operator-independent (72.6% IID for all nine non-LLM arms), and the stress split is capped by its unsupported-by-construction share (267 of 400 instances). Code, benchmark, prompts (hashed), seeds, and raw results are released for reproduction.
 
 **Keywords:** adaptive decomposition; symbolic reasoning; LLM tool use;
 contextual bandits; subgoal planning; independent verification; benchmark
@@ -124,20 +100,23 @@ The manuscript makes six contributions, each tied to executed evidence:
 
 3. **Benchmark.** A 12,000-instance, template-disjoint benchmark
    (train/val/IID/OOD + stress + prequential stream) with generator
-   ground truth independently re-validated by six checks (0 failures),
-   released with hashes and seeds.
+   ground truth independently re-validated (zero hard failures; the 91
+   tolerance warnings are reported in full), released with hashes and seeds.
 
 4. **Comparison.** Executed, budget-matched comparison of 13 arms —
    direct, fixed-structure, train-selected fixed, random, UCB1, LinUCB,
    contextual Thompson sampling, bandit-with-memory, verifier-guided
-   repair, three LLM strategist variants (only / +retrieval
-   /+bandit-evidence), and a clearly labeled S&D-style analogue — plus
-   a retrospective oracle, with paired statistics and full correction.
+   repair, three LLM strategist variants (only / +retrieval /+bandit-
+   evidence), and a clearly labeled S&D-style analogue — plus a
+   retrospective oracle, with paired statistics and full correction.
+   LLM arms were run only on the diff and int families of the IID and
+   OOD splits (protocol §8); comparisons are therefore reported on
+   matched instances (§8.3).
 
-5. **Ablations and adaptation.** Eight ablations (verification,
-   repair, memory, prompt position-shuffle, LLM evidence, features,
-   memoization, budgets) and prequential/retention evaluation of
-   memory configurations.
+5. **Ablations and adaptation.** Six ablation arms (verification, repair,
+   memory, operator-order shuffle, memoization, tight budget) and two
+   contrasts (LLM evidence; contextual features), plus prequential and
+   retention evaluation of memory configurations.
 
 6. **Transparency.** Web-verified reference audit (41/41), frozen
    protocol with pre-hoc resource clarifications, hashed prompts, and
@@ -166,9 +145,7 @@ feature construction, model fitting, and generalization [10]; SATzilla is
 a portfolio-based selector [29]; hyper-heuristics select or generate
 heuristics across instances [4]. Contextual bandits select actions from
 partial feedback: UCB [2], Thompson sampling [1], contextual bandits [13],
-with Sutton & Barto as the broader RL framework [25]. Recent LLM routing
-applies contextual bandits to model choice under quality/cost feedback
-(PILOT's preference-prior LinUCB [40]). These are baseline and design
+with Sutton & Barto as the broader RL framework [25]. Recent work on LLM routing selects among models under budget constraints [40]. These are baseline and design
 analogues; the action in LASD alters the *decomposition* of the problem
 itself, not which solver or model processes it.
 
@@ -249,9 +226,9 @@ scores not comparable across rows).**
 | Select-Then-Decompose [34] | NL agent selects, then decomposes (T=0.7, K=3) | general NL reasoning | answer-level | none reported | five NL benchmarks; token Pareto |
 | AlphaIntegrator [26] | LLM-proposed integration steps | integration only | none reported | none reported | 87.3% vs SymPy 83.3% (their setup) |
 | LADDER [41] | recursive decomposition, GRPO training | integration (MIT Bee) | none reported | RL during TTRL | ~90% MIT Integration Bee (their setup) |
-| PILOT [40] | plan-then-solve prompting | tool/planning tasks | tool execution | none reported | EMNLP Findings benchmarks |
-| TaskBench [35], ToolLLM [37] | task/tool-graph planning | tool APIs | execution checks | retrieval variants | tool-use benchmarks |
-| **LASD (ours)** | adaptive selection over a typed operator DAG (LLM + bandit policies) | 19 symbolic operators, four families | four-layer independent verifier with measured FA/FR | persistent post-verification experience memory | 12,000-instance template-split benchmark; frozen budgets; paired statistics; eight ablations; retention experiment |
+| PILOT [40] | LLM routing among models under a budget | model selection (not decomposition) | none reported | none reported | EMNLP Findings benchmarks |
+| TaskBench [37], ToolLLM [36] | task/tool-graph planning | tool APIs | execution checks | retrieval variants | tool-use benchmarks |
+| **LASD (ours)** | adaptive selection over a typed operator DAG (LLM + bandit policies) | 19 symbolic operators, four families | four-layer independent verifier with measured FA/FR | persistent post-verification experience memory | 12,000-instance template-split benchmark; frozen budgets; paired statistics; six ablation arms and two contrasts; retention experiment |
 
 ---
 
@@ -287,7 +264,7 @@ for decision steps *t* = 1, …, *T* with state *s_t*, applicable set
 *A*(*s_t*) ⊆ 𝒪 (the19-operator portfolio), and remaining budget
 
   *B_t* = (wall, depth, subgoals, attempts, leaf-time, calls, tokens),
-  *B_0* = (8 s, 4, 64, 3, 5 s, 4, 4000).
+  *B_0* = (8 s, 4, 64, 3, 5 s, 4, 4000) for non-LLM arms; the four LLM arms use wall = 30 s (ADDENDUM A, §7.1) with all other components unchanged.
 
 The objective is to maximize verified success under the frozen budget,
 
@@ -386,9 +363,9 @@ independently of any policy, so masks are identical across arms.
 ### 4.4 Subproblem DAG executor
 
 `lasd.dag.Engine.run_episode` executes a plan under a `BudgetConfig`:
-wall time (8 s), recursion depth (4), subgoals (64), per-node operator
-attempts (3), per-leaf solver time (5 s), LLM calls (4) and tokens
-(4,000). Nodes are memoized by (family, goal, rhs, var) to reuse
+wall time (8 s for non-LLM arms; 30 s for LLM arms, §7.1), recursion depth
+(4), subgoals (64), per-node operator attempts (3), per-leaf solver time (5 s),
+LLM calls (4) and tokens (4,000, prompt plus completion). Nodes are memoized by (family, goal, rhs, var) to reuse
 verified duplicates; operator order is deterministically shuffled per
 node (hash-seeded) to neutralize list-position bias in prompts.
 Recovery is bounded: failed operators are blacklisted for the node and

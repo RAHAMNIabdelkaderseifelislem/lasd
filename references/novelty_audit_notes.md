@@ -11,7 +11,7 @@ Final citations go through the reference audit (`references/` + manuscript).
   high-level precedent. LASD's declared delta: typed symbolic tools with
   reconstruction obligations, verifier-backed cross-episode experience,
   separation of selection/execution/verification. Protocol: matched-LLM
-  `sd_analogue` arm (transparent non-reproduction, confidence 0.5).
+  `sd_analogue` arm (transparent non-reproduction, confidence threshold 0.7).
 - **AlphaIntegrator** (Ünsal, Gehr, Vechev, arXiv:2410.02666, 2024):
   Transformer action search for symbolic integration, correct-by-
   construction engine. Transparent non-reproduction (no official

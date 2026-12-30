@@ -75,12 +75,11 @@ def load_statuses():
     for path in glob.glob(os.path.join(ROOT, "results", "sweeps", "*.jsonl")):
         base = os.path.basename(path)[:-6]
         parts = base.split("__")
-        if len(parts) >= 3:
-            arm, split = parts[0], parts[1]
-        elif len(parts) == 2:
-            arm, split = parts
-        else:
+        # main cells only: ablation files "<arm>__<split>__A*.jsonl" are
+        # reported separately (Table 10) and must not inflate the arm's counts
+        if len(parts) != 2:
             continue
+        arm, split = parts
         with open(path) as f:
             for line in f:
                 if line.startswith("#"):
@@ -88,6 +87,8 @@ def load_statuses():
                 try:
                     r = json.loads(line)
                 except Exception:  # noqa: BLE001
+                    continue
+                if r.get("phase", "test") != "test":
                     continue
                 out[arm][split][r.get("status", "?")] += 1
     return out
@@ -99,9 +100,11 @@ def load_walls():
     for path in glob.glob(os.path.join(ROOT, "results", "sweeps", "*.jsonl")):
         base = os.path.basename(path)[:-6]
         parts = base.split("__")
-        arm, split = (parts[0], parts[1]) if len(parts) >= 2 else (None, None)
-        if not arm:
+        # only main cells "<arm>__<split>.jsonl"; ablation files
+        # "<arm>__<split>__A*.jsonl" must not feed the main-arm walls
+        if len(parts) != 2:
             continue
+        arm, split = parts[0], parts[1]
         with open(path) as f:
             for line in f:
                 if line.startswith("#"):
@@ -110,7 +113,7 @@ def load_walls():
                     r = json.loads(line)
                 except Exception:  # noqa: BLE001
                     continue
-                if r.get("status") == "verified" and r.get("wall_s") is not None:
+                if r.get("phase") == "test" and r.get("status") == "verified" and r.get("wall_s") is not None:
                     out[arm][split].append(float(r["wall_s"]))
     return out
 
@@ -227,23 +230,31 @@ def t_cost(A):
         med = stats.median(w)
         p95 = sorted(w)[max(0, int(0.95 * len(w)) - 1)]
         # llm calls/tokens from records
-        calls, toks = [], []
+        calls, toks, allw = [], [], []
         for path in glob.glob(os.path.join(
                 ROOT, "results", "sweeps", f"{arm}__val.jsonl")):
             for line in open(path):
                 if line.startswith("#"):
                     continue
                 r = json.loads(line)
+                if r.get("phase") != "test":
+                    continue
                 calls.append(r.get("llm_calls", 0))
                 toks.append(r.get("llm_tokens", 0))
+                allw.append(float(r.get("wall_s") or 0.0))
         rows.append([arm, f"{med:.3f}", f"{p95:.3f}",
+                     f"{stats.mean(allw):.2f}" if allw else "—",
                      f"{stats.mean(calls):.2f}" if calls else "—",
                      f"{stats.mean(toks):.0f}" if toks else "—"])
+    hdr = ["arm", "median wall s (verified episodes)",
+           "p95 wall s (verified episodes)", "mean wall s (all episodes)",
+           "mean LLM calls (all episodes)", "mean tokens (all episodes)"]
     if not rows:
-        return md_table(["arm", "median wall s", "p95 wall s",
-                         "mean LLM calls", "mean tokens"], [])
-    return md_table(["arm", "median wall s", "p95 wall s",
-                     "mean LLM calls", "mean tokens"], rows)
+        return md_table(hdr, [])
+    return md_table(hdr, rows) + (
+        "\n\nWall-time median and p95 are over verified episodes only (the "
+        "successes whose time the arm is credited for); the mean wall, calls, "
+        "and tokens are over all test episodes.")
 
 
 def t_status(_A):
@@ -263,17 +274,54 @@ def t_status(_A):
         "\n\nCounts over validation-split episode records."
 
 
+def _wilson(k, n, z=1.959963984540054):
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def _stress_supported(arm):
+    """Verified count over test-phase, deduplicated, supported==True stress records."""
+    path = os.path.join(ROOT, "results", "sweeps", f"{arm}__stress.jsonl")
+    seen = {}
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        for line in f:
+            if not line.strip() or line.startswith("#META"):
+                continue
+            r = json.loads(line)
+            if r.get("phase") != "test" or not r.get("supported"):
+                continue
+            seen[r["pid"]] = r.get("status") == "verified"
+    n = len(seen)
+    k = sum(1 for v in seen.values() if v)
+    return {"k": k, "n": n}
+
+
 def t_stress(A):
     if not A:
         return "_not yet recorded_"
     rows = []
     for arm in ARMS:
         c = A.get("rates", {}).get(arm, {}).get("stress", {}).get("all")
-        if c:
-            rows.append([arm, f"{c['k']}/{c['n']}", fmt_rate(c)])
+        if not c:
+            continue
+        sup = _stress_supported(arm)
+        if sup and sup["n"]:
+            lo, hi = _wilson(sup["k"], sup["n"])
+            sup_txt = f"{sup['k']}/{sup['n']} ({pct(sup['k']/sup['n'])} [{pct(lo)}, {pct(hi)}])"
+        else:
+            sup_txt = "—"
+        rows.append([arm, f"{c['k']}/{c['n']}", fmt_rate(c), sup_txt])
     if not rows:
         return "_not yet recorded_"
-    return md_table(["arm", "k/n", "verified % [95% CI]"], rows)
+    return md_table(["arm", "all 400: verified / n", "all 400: verified % [95% CI]",
+                     "supported subset (133): verified / n (% [95% CI])"], rows)
 
 
 def _ok_by_pid(path):
@@ -336,26 +384,34 @@ def t_ablations(A):
         rows.append([tag, f"{k_ab}/{n} = {_r1(k_ab / n)}",
                      _r1(k_m / n),
                      f"{100*d:+.1f} [{100*lo:+.1f}, {100*hi:+.1f}]"])
-    # A5 / A6 are contrasts between existing main sweep cells (protocol section 3)
-    A_rates = A.get("rates", {}) if A else {}
+    # A5 / A6 are contrasts between existing main sweep cells (protocol section 3).
+    # Both cells cover the same 2,000 validation pids, so they are PAIRED.
     for label, a, b in [("A5 llm-only contrast", "llm_only", "llm_bandit"),
                         ("A6 features contrast", "linucb", "ucb1")]:
-        ca = A_rates.get(a, {}).get("val", {}).get("all")
-        cb = A_rates.get(b, {}).get("val", {}).get("all")
-        if ca and cb:
-            rows.append([label, f"{_r1(ca['rate'])} vs {_r1(cb['rate'])}",
-                         "n=2000 each",
-                         f"{100*(ca['rate']-cb['rate']):+.1f} (unpaired)"])
+        ra = _ok_by_pid(os.path.join(ROOT, "results", "sweeps", f"{a}__val.jsonl"))
+        rb = _ok_by_pid(os.path.join(ROOT, "results", "sweeps", f"{b}__val.jsonl"))
+        common = sorted(set(ra) & set(rb))
+        if not common:
+            continue
+        n = len(common)
+        k_a = sum(ra[p] for p in common)
+        k_b = sum(rb[p] for p in common)
+        diffs = [ra[p] - rb[p] for p in common]
+        d = (k_a - k_b) / n
+        lo, hi = _paired_boot(diffs)
+        rows.append([label, f"{k_a}/{n} = {100*k_a/n:.2f} vs {k_b}/{n} = {100*k_b/n:.2f}",
+                     f"{a} vs {b}", f"{100*d:+.2f} [{100*lo:+.2f}, {100*hi:+.2f}] (paired)"])
     if not rows:
         return "_not yet recorded_"
     return md_table(["ablation", "success % (k/n)", "main arm %", "Δ pp [95% CI]"],
                     rows) + (
         "\n\nA1–A4, A7 and A8 are paired with the main `llm_bandit` arm on the "
         "same 500 instances (the pre-registered first 500 validation instances, all "
-        "`diff` family; main arm 357/500 here, 90.8% over all 2,000 validation "
+        "`diff` family; main arm 357/500 here, 90.85% over all 2,000 validation "
         "instances). Intervals use a seeded paired bootstrap (10,000 resamples). "
         "A5 (llm_only vs llm_bandit) and A6 (linucb vs ucb1) are contrasts between "
-        "existing main-sweep cells over n=2,000 each, reported unpaired. A8 issued "
+        "existing main-sweep cells on the same 2,000 validation instances, paired "
+        "with the same bootstrap. A8 issued "
         "no LLM calls (all episodes executed `direct_diff`).")
 
 
@@ -412,6 +468,20 @@ def _preq_counts(arm):
     return test, warm
 
 
+def _warm_unique(arm):
+    p = os.path.join(ROOT, "results", "sweeps", f"{arm}__prequential.jsonl")
+    if not os.path.exists(p):
+        return 0
+    pids = set()
+    for line in open(p):
+        if line.startswith("#") or not line.strip():
+            continue
+        r = json.loads(line)
+        if r.get("phase") == "train":
+            pids.add(r.get("pid"))
+    return len(pids)
+
+
 def t_preq(_A):
     rows = []
     for arm in ["ucb1", "linucb", "contextual_ts", "bandit_only",
@@ -421,15 +491,17 @@ def t_preq(_A):
             continue
         total = sum(test.values())
         k = test.get("verified", 0)
+        warm = _warm_unique(arm) or warm
         rows.append([arm, total, warm, k, pct(k / total if total else 0)])
     if not rows:
         return "_not yet recorded_"
-    return md_table(["arm", "test episodes", "warm-up records (train phase, excluded)",
+    return md_table(["arm", "test episodes", "warm-up instances (unique, excluded)",
                      "verified (test)", "% verified (test)"], rows) + \
         "\n\nPrequential success counts test-phase episodes only. " \
-        "`llm_only` warm-up records include those from the first, " \
-        "interrupted attempt (preserved as a part file and merged by " \
-        "`run_sweeps.py`) together with the resumed warm-up. Block-wise " \
+        "`llm_only` has 900 raw warm-up lines for 400 unique warm-up " \
+        "instances: the first, interrupted attempt (preserved as a part file " \
+        "and merged by `run_sweeps.py`) and the resumed run both wrote warm-up " \
+        "lines, and only unique instances are counted. Block-wise " \
         "curves and regret: Figures 8–9."
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build LASD_MANUSCRIPT_v4.docx and .pdf from the markdown draft parts.
+"""Build LASD_MANUSCRIPT_v5.docx and .pdf from the markdown draft parts.
 
 Usage:
   python3 scripts/build_manuscript.py            # docx + pdf
@@ -11,7 +11,7 @@ Sources (in order):
   docs/manuscript_v4_draft_part2.md
   docs/MANUSCRIPT_v3_original_backup.md  (references section extracted)
 
-Output: LASD_MANUSCRIPT_v4.docx / .pdf in project root.
+Output: LASD_MANUSCRIPT_v5.docx / .pdf in project root.
 PDF: markdown -> styled HTML -> chromium headless print-to-pdf.
 """
 from __future__ import annotations
@@ -25,8 +25,8 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCX_OUT = os.path.join(ROOT, "LASD_MANUSCRIPT_v4.docx")
-PDF_OUT = os.path.join(ROOT, "LASD_MANUSCRIPT_v4.pdf")
+DOCX_OUT = os.path.join(ROOT, "LASD_MANUSCRIPT_v5.docx")
+PDF_OUT = os.path.join(ROOT, "LASD_MANUSCRIPT_v5.pdf")
 SOURCES = [
     os.path.join(ROOT, "docs", "manuscript_v4_draft.md"),
     os.path.join(ROOT, "docs", "manuscript_v4_draft_part2.md"),

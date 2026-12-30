@@ -16,7 +16,7 @@
 \begin{enumerate}
 \item Execute leaves in dependency order in the solver layer (SymPy recipes). The verifier never calls this layer.
 \item Each leaf gets at most three attempts. The \texttt{repair\_\allowbreak{}ladder} arm replaces a failed attempt with the family's deterministic operator ladder; other arms retry only within the remaining budget.
-\item Episode budgets: wall 8 s (30 s for the LLM arms; 2 s in ablation A8), leaf time 5 s, at most four solver calls, at most 4,000 prompt tokens.
+\item Episode budgets: wall 8 s for non-LLM arms, 30 s for the LLM arms (ADDENDUM A), and 2 s in ablation A8; leaf time 5 s; at most four solver calls; at most 4,000 tokens (prompt plus completion) per episode.
 \item Emit status $\in$ {verified, rejected, unsupported, budget, abstain, error} (\S\ref{sec:2.5}); \texttt{budget} and \texttt{error} count as failures for success metrics and \texttt{unsupported} is scored separately.
 \end{enumerate}
 \begin{enumerate}
@@ -210,18 +210,19 @@ A8 & tight budgets (wall 2 s, depth 2, one LLM call) & A8 vs standard budgets \\
 
 \begin{table}[t]
 \centering
-\small
-\caption{\texttt{llm\_\allowbreak{}only} validation results (cell complete, n = 2,000; recorded 2026-12-19). Integrated into final Tables 5–7 when all cells complete.}
+\footnotesize
+\caption{\texttt{llm\_\allowbreak{}only} validation results (complete, n = 2,000), by family.}
 \label{tab:C6}
-\begin{tabular}{lccc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.174\linewidth}>{\raggedright\arraybackslash}p{0.240\linewidth}>{\raggedright\arraybackslash}p{0.138\linewidth}>{\raggedright\arraybackslash}p{0.218\linewidth}>{\raggedright\arraybackslash}p{0.160\linewidth}}
 \toprule
-family & llm\_only verified (Wilson 95\% CI) & best non-LLM arm on val & difference \\
+family & llm\_only verified (Wilson 95\% CI) & best non-LLM on val & difference & non-LLM arms at 100.0\% \\
 \midrule
-diff & 500/500 = 100.0\% [99.2, 100.0] & 100.0\% (4 arms) & 0.0 pp \\
-int & 461/500 = 92.2\% [89.5, 94.2] & 100.0\% (6 arms) & -7.8 pp \\
-identity & 500/500 = 100.0\% [99.2, 100.0] & 100.0\% (4 arms) & 0.0 pp \\
-eq & 236/500 = 47.2\% [42.9, 51.6] & 100.0\% (10 arms) & -52.8 pp \\
-all & 1,697/2,000 = 84.8\% [83.2, 86.4] & 100.0\% (4 arms) & -15.2 pp \\
+diff & 500/\allowbreak{}500 = 100.0\% [99.2, 100.0] & 100.0\% & 0.0 pp & 3 \\
+int & 461/\allowbreak{}500 = 92.2\% [89.5, 94.2] & 100.0\% & -7.8 pp & 5 \\
+identity & 500/\allowbreak{}500 = 100.0\% [99.2, 100.0] & 100.0\% & 0.0 pp & 3 \\
+eq & 236/\allowbreak{}500 = 47.2\% [42.9, 51.6] & 100.0\% & -52.8 pp & 9 \\
+all & 1,697/\allowbreak{}2,000 = 84.85\% [83.2, 86.4] & 100.0\% & -15.15 pp & 3 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -229,17 +230,17 @@ all & 1,697/2,000 = 84.8\% [83.2, 86.4] & 100.0\% (4 arms) & -15.2 pp \\
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{\texttt{llm\_\allowbreak{}only} per-split results (all four cells complete; recorded 2026-12-20). Integrated into final Tables 5-7 at phase end.}
+\caption{\texttt{llm\_\allowbreak{}only} per-split results (all four splits complete).}
 \label{tab:C7}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.101\linewidth}>{\raggedright\arraybackslash}p{0.186\linewidth}>{\raggedright\arraybackslash}p{0.287\linewidth}>{\raggedright\arraybackslash}p{0.169\linewidth}>{\raggedright\arraybackslash}p{0.186\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.101\linewidth}>{\raggedright\arraybackslash}p{0.186\linewidth}>{\raggedright\arraybackslash}p{0.169\linewidth}>{\raggedright\arraybackslash}p{0.287\linewidth}>{\raggedright\arraybackslash}p{0.186\linewidth}}
 \toprule
-split & llm\_only verified (Wilson 95\% CI) & best non-LLM arm on split & difference & dominant failure \\
+split & llm\_only verified (Wilson 95\% CI) & matched comparator (diff+int) & best non-LLM, full family & dominant non-verified outcome \\
 \midrule
-val & 1,697/\allowbreak{}2,000 = 84.8\% [83.2, 86.4] & 100.0\% (4 arms) & -15.1 pp & budget 303 (eq/\allowbreak{}int) \\
-iid & 496/\allowbreak{}1,000 = 49.6\% [46.5, 52.7] & 93.15\% (3 arms) & -43.5 pp & budget 504 \\
-ood & 602/\allowbreak{}1,000 = 60.2\% [57.1, 63.2] & 93.45\% (fixed\_linearity) & -33.2 pp & budget 397, rejected 1 \\
-stress & 82/\allowbreak{}400 = 20.5\% [16.8, 24.7] & 24.0\% (3 arms) & -3.5 pp & unsupported 225, budget 93 \\
+val & 1,697/\allowbreak{}2,000 = 84.85\% [83.2, 86.4] & not applicable (full family) & 100.0\% (direct, fixed\_linearity, repair\_ladder) & budget 303 (eq 264, int 39) \\
+iid & 496/\allowbreak{}1,000 = 49.6\% [46.5, 52.7] & direct 100.0\% (gap -50.4 pp) & 93.15\% (direct, fixed\_linearity, repair\_ladder) & budget 504 \\
+ood & 602/\allowbreak{}1,000 = 60.2\% [57.1, 63.2] & direct 99.4\% (gap -39.2 pp) & 93.45\% (fixed\_linearity) & budget 397; rejected 1 \\
+stress & 82/\allowbreak{}400 = 20.5\% [16.8, 24.7] & not applicable & 24.0\% (direct, fixed\_linearity, repair\_ladder) & unsupported 225; budget 93 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -248,7 +249,7 @@ stress & 82/\allowbreak{}400 = 20.5\% [16.8, 24.7] & 24.0\% (3 arms) & -3.5 pp &
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{Composition of the template-split benchmark (v1.1, seed 20261215; validator: 0 failures).}
+\caption{Composition of the template-split benchmark (v1.1, seed 20261215; validator: 0 hard failures; 91 V5 warnings).}
 \label{tab:D1}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.179\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.130\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.146\linewidth}>{\raggedright\arraybackslash}p{0.179\linewidth}}

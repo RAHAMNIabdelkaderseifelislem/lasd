@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build LASD_MANUSCRIPT_v4_JAIR.docx — a Word rendering of the JAIR
+"""Build LASD_MANUSCRIPT_v5_JAIR.docx — a Word rendering of the JAIR
 LaTeX package (latex/main.tex + body.tex + appendix.tex), same text,
 same structure, author-year citations, JAIR-style title page.
 
@@ -24,7 +24,7 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LATEX = os.path.join(ROOT, "latex")
 MD = os.path.join(ROOT, "docs", "manuscript_v4_draft.md")
-OUT = os.path.join(ROOT, "LASD_MANUSCRIPT_v4_JAIR.docx")
+OUT = os.path.join(ROOT, "LASD_MANUSCRIPT_v5_JAIR.docx")
 
 CSL = r"""<?xml version="1.0" encoding="utf-8"?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0"

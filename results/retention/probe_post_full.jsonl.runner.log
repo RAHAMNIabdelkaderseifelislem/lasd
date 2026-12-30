@@ -7,3 +7,14 @@
   [test] 700/1000 13428s {'test:verified': 691, 'test:budget': 9}
   [test] 800/1000 14147s {'test:verified': 791, 'test:budget': 9}
   [test] 900/1000 15081s {'test:verified': 891, 'test:budget': 9}
+  [test] 1000/1000 15996s {'test:verified': 991, 'test:budget': 9}
+{
+ "policy": "llm_bandit",
+ "split": "val",
+ "counts": {
+  "test:verified": 991,
+  "test:budget": 9
+ },
+ "elapsed_s": 15996.2,
+ "out": "/home/user/lasd/results/retention/probe_post_full.jsonl"
+}

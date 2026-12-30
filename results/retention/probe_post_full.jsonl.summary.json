@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "test:budget": 9,
+  "test:verified": 991
+ },
+ "elapsed_s": 15996.2,
+ "out": "/home/user/lasd/results/retention/probe_post_full.jsonl",
+ "policy": "llm_bandit",
+ "split": "val"
+}

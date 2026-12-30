@@ -1,0 +1,46 @@
+{
+ "arm": "llm_bandit",
+ "configs": {
+  "full": {
+   "interference_delta": 0.002,
+   "n_seen": 500,
+   "n_unseen": 500,
+   "post_probe": 0.986,
+   "post_unseen": 0.996,
+   "pre_probe": 0.978,
+   "pre_unseen": 0.994,
+   "retention_delta": 0.008
+  },
+  "none": {
+   "interference_delta": 0.002,
+   "n_seen": 500,
+   "n_unseen": 500,
+   "post_probe": 0.97,
+   "post_unseen": 0.996,
+   "pre_probe": 0.978,
+   "pre_unseen": 0.994,
+   "retention_delta": -0.008
+  },
+  "recent": {
+   "interference_delta": -0.008,
+   "n_seen": 500,
+   "n_unseen": 500,
+   "post_probe": 0.776,
+   "post_unseen": 0.986,
+   "pre_probe": 0.978,
+   "pre_unseen": 0.994,
+   "retention_delta": -0.202
+  },
+  "retrieval": {
+   "interference_delta": 0.002,
+   "n_seen": 500,
+   "n_unseen": 500,
+   "post_probe": 0.564,
+   "post_unseen": 0.996,
+   "pre_probe": 0.978,
+   "pre_unseen": 0.994,
+   "retention_delta": -0.414
+  }
+ },
+ "seed": 1009
+}

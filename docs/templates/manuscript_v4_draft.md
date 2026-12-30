@@ -1,8 +1,5 @@
 # LASD: LLM-Guided Adaptive Symbolic Problem Decomposition with Verifier-Backed Tool Use
 
-**Manuscript v4 draft (part 1 of 2 — results-independent sections)**
-Status: table markers `TABLE:id` markers are populated by
-`scripts/fill_manuscript.py` from `results/analysis_summary.json`.
 **Authors:** AbdElKader Seif El Islem Rahmani (1,2,3)*, Yasser Yahiaoui
 (2,3), Abdelghani Bouziane (2), Djelloul Bouchiha (2,3), Ikram Amina
 Rahmani (1,2,3). *Affiliations:* (1) Laboratory of Mathematics,

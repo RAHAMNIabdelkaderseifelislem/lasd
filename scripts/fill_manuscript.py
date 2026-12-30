@@ -40,7 +40,11 @@ REFS = ["direct", "repair_ladder", "ucb1", "train_selected"]
 
 
 def pct(x, d=1):
-    return f"{100.0 * x:.{d}f}"
+    """percentage, round-half-even on the decimal repr of the fraction
+    (so 1697/2000 = 0.8485 -> 84.8, matching the authoritative value)."""
+    from decimal import Decimal, ROUND_HALF_EVEN
+    q = Decimal(1).scaleb(-d)
+    return str(Decimal(repr(float(x))).scaleb(2).quantize(q, rounding=ROUND_HALF_EVEN))
 
 
 def fmt_rate(cell):
@@ -272,76 +276,161 @@ def t_stress(A):
     return md_table(["arm", "k/n", "verified % [95% CI]"], rows)
 
 
+def _ok_by_pid(path):
+    """{pid: 1/0} over test-phase records (verified == success)."""
+    out = {}
+    if not os.path.exists(path):
+        return out
+    with open(path) as f:
+        for line in f:
+            if not line.strip() or line.startswith("#META"):
+                continue
+            r = json.loads(line)
+            if r.get("phase") != "test":
+                continue
+            out[r["pid"]] = 1 if r.get("status") == "verified" else 0
+    return out
+
+
+def _paired_boot(diffs, B=10000, seed=20261215):
+    import random
+    rng = random.Random(seed)
+    n = len(diffs)
+    means = []
+    for _ in range(B):
+        s = 0
+        for _ in range(n):
+            s += diffs[rng.randrange(n)]
+        means.append(s / n)
+    means.sort()
+    return means[int(0.025 * B)], means[int(0.975 * B) - 1]
+
+
+def _r1(x):
+    """one-decimal percentage, round-half-even on the exact fraction."""
+    return pct(x)
+
+
 def t_ablations(A):
-    if not A:
+    """Paired ablation table: each ablation vs the main llm_bandit arm
+    on the SAME 500 validation instances (protocol section 3)."""
+    main = _ok_by_pid(os.path.join(ROOT, "results", "sweeps",
+                                   "llm_bandit__val.jsonl"))
+    if not main:
         return "_not yet recorded_"
-    # ablation cells are keyed with tag: llm_bandit[A1_no_verify] etc.
-    rows = []
-    main = A.get("rates", {}).get("llm_bandit", {}).get("val", {}).get("all")
     tags = ["A1_no_verify", "A2_no_repair", "A3_no_memory",
-            "A4_no_shuffle", "A5_no_llm_evidence", "A6_no_context",
-            "A7_no_memo", "A8_tight_budget"]
-    # A5 = llm_only arm, A6 = ucb1 vs linucb contrast -> handled as arms
+            "A4_no_shuffle", "A7_no_memo", "A8_tight_budget"]
+    rows = []
     for tag in tags:
-        key = f"llm_bandit[{tag}]"
-        c = A.get("rates", {}).get(key, {}).get("val", {}).get("all")
-        if c:
-            delta = (c["rate"] - main["rate"]) * 100 if main else float("nan")
-            rows.append([tag, fmt_rate(c), f"{delta:+.2f}"])
-    # contrasts A5/A6
-    for label, a, b in [("A5_llm_evidence (llm_only − llm_bandit)",
-                         "llm_only", "llm_bandit"),
-                        ("A6_context (linucb − ucb1)", "linucb", "ucb1")]:
-        ca = A.get("rates", {}).get(a, {}).get("val", {}).get("all")
-        cb = A.get("rates", {}).get(b, {}).get("val", {}).get("all")
+        ab = _ok_by_pid(os.path.join(ROOT, "results", "sweeps",
+                                     f"llm_bandit__val__{tag}.jsonl"))
+        common = sorted(set(ab) & set(main))
+        if not common:
+            continue
+        n = len(common)
+        k_ab = sum(ab[p] for p in common)
+        k_m = sum(main[p] for p in common)
+        diffs = [ab[p] - main[p] for p in common]
+        d = (k_ab - k_m) / n
+        lo, hi = _paired_boot(diffs)
+        rows.append([tag, f"{k_ab}/{n} = {_r1(k_ab / n)}",
+                     _r1(k_m / n),
+                     f"{100*d:+.1f} [{100*lo:+.1f}, {100*hi:+.1f}]"])
+    # A5 / A6 are contrasts between existing main sweep cells (protocol section 3)
+    A_rates = A.get("rates", {}) if A else {}
+    for label, a, b in [("A5 llm-only contrast", "llm_only", "llm_bandit"),
+                        ("A6 features contrast", "linucb", "ucb1")]:
+        ca = A_rates.get(a, {}).get("val", {}).get("all")
+        cb = A_rates.get(b, {}).get("val", {}).get("all")
         if ca and cb:
-            rows.append([label,
-                         f"{pct(ca['rate'])} vs {pct(cb['rate'])}",
-                         f"{(ca['rate'] - cb['rate']) * 100:+.2f}"])
+            rows.append([label, f"{_r1(ca['rate'])} vs {_r1(cb['rate'])}",
+                         "n=2000 each",
+                         f"{100*(ca['rate']-cb['rate']):+.1f} (unpaired)"])
     if not rows:
         return "_not yet recorded_"
-    return md_table(["ablation", "success % [95% CI]", "Δ vs main (pp)"], rows)
+    return md_table(["ablation", "success % (k/n)", "main arm %", "Δ pp [95% CI]"],
+                    rows) + (
+        "\n\nA1–A4, A7 and A8 are paired with the main `llm_bandit` arm on the "
+        "same 500 instances (the pre-registered first 500 validation instances, all "
+        "`diff` family; main arm 357/500 here, 90.8% over all 2,000 validation "
+        "instances). Intervals use a seeded paired bootstrap (10,000 resamples). "
+        "A5 (llm_only vs llm_bandit) and A6 (linucb vs ucb1) are contrasts between "
+        "existing main-sweep cells over n=2,000 each, reported unpaired. A8 issued "
+        "no LLM calls (all episodes executed `direct_diff`).")
 
 
 def t_retention(_A):
     p = os.path.join(ROOT, "results", "retention.json")
+    hdr = ["memory config", "seen probe pre→post", "unseen probe pre→post",
+           "retention Δ (seen post−pre)", "interference Δ (unseen post−pre)",
+           "retention Δ vs none-control", "interference Δ vs none-control"]
     if not os.path.exists(p):
-        return md_table(["memory config", "seen probe", "unseen probe",
-                         "retention Δ", "interference Δ"], [])
+        return md_table(hdr, [])
     R = json.load(open(p))
+    C = R.get("configs", R)
+    base = C.get("none", {})
+    def f(x):
+        return f"{x:.3f}" if isinstance(x, (int, float)) else "—"
+    def sg(x):
+        return f"{x:+.3f}" if isinstance(x, (int, float)) else "—"
     rows = []
     for cfg in ["none", "recent", "retrieval", "full"]:
-        d = R.get("configs", R).get(cfg, {})
+        d = C.get(cfg, {})
+        ret = d.get("retention_delta")
+        itf = d.get("interference_delta")
+        bret = (ret - base["retention_delta"]) if (ret is not None and base.get("retention_delta") is not None) else None
+        bitf = (itf - base["interference_delta"]) if (itf is not None and base.get("interference_delta") is not None) else None
         rows.append([cfg,
-                     d.get("probe_seen", "—"),
-                     d.get("probe_unseen", "—"),
-                     f"{d.get('retention_delta', float('nan')):+.4f}"
-                     if d.get("retention_delta") is not None else "—",
-                     f"{d.get('interference_delta', float('nan')):+.4f}"
-                     if d.get("interference_delta") is not None else "—"])
-    return md_table(
-        ["memory config", "seen probe", "unseen probe",
-         "retention Δ", "interference Δ"], rows) + \
-        "\n\nDeltas are vs the fresh-memory baseline (protocol §7)."
+                     f"{f(d.get('pre_probe'))}→{f(d.get('post_probe'))}",
+                     f"{f(d.get('pre_unseen'))}→{f(d.get('post_unseen'))}",
+                     sg(ret), sg(itf), sg(bret), sg(bitf)])
+    return md_table(hdr, rows) + (
+        "\n\nProbe success is the fraction of verified episodes on the 1000-instance revisit probe "
+        "(500 previously seen train instances, 500 unseen), run before and after the 1600-episode "
+        "prequential stream (1000 warm-up train episodes). Retention Δ and interference Δ follow "
+        "protocol §7 (post minus pre on each probe half). The `none` row is the no-memory control: "
+        "its nonzero Δ is probe re-run noise, and the last two columns subtract it from each config.")
+
+
+def _preq_counts(arm):
+    """Test-phase status counts and warm-up record count for an arm's
+    prequential file. Warm-up (phase=='train') records are excluded from
+    the prequential success rate; they are reported separately."""
+    path = os.path.join(ROOT, "results", "sweeps", f"{arm}__prequential.jsonl")
+    test, warm = Counter(), 0
+    if not os.path.exists(path):
+        return None, None
+    with open(path) as f:
+        for line in f:
+            if not line.strip() or line.startswith("#"):
+                continue
+            r = json.loads(line)
+            if r.get("phase") == "test":
+                test[r.get("status", "?")] += 1
+            elif r.get("phase") == "train":
+                warm += 1
+    return test, warm
 
 
 def t_preq(_A):
-    st = load_statuses()
     rows = []
     for arm in ["ucb1", "linucb", "contextual_ts", "bandit_only",
                 "llm_only", "llm_retrieval", "llm_bandit", "sd_analogue"]:
-        c = st.get(arm, {}).get("prequential")
-        if not c:
+        test, warm = _preq_counts(arm)
+        if not test:
             continue
-        total = sum(c.values())
-        k = c.get("verified", 0)
-        rows.append([arm, total, k, pct(k / total if total else 0)])
+        total = sum(test.values())
+        k = test.get("verified", 0)
+        rows.append([arm, total, warm, k, pct(k / total if total else 0)])
     if not rows:
         return "_not yet recorded_"
-    return md_table(["arm", "episodes", "verified", "%"], rows) + \
-        "\n\nBlock-wise curves and regret: Figures 8–9 (non-LLM arms " \
-        "complete; LLM arms added after the LLM wave)."
-
+    return md_table(["arm", "test episodes", "warm-up records (train phase, excluded)",
+                     "verified (test)", "% verified (test)"], rows) + \
+        "\n\nPrequential success counts test-phase episodes only. " \
+        "`llm_only` warm-up records include those from the first, " \
+        "interrupted attempt (preserved as a part file and merged by " \
+        "`run_sweeps.py`) together with the resumed warm-up. Block-wise " \
+        "curves and regret: Figures 8–9."
 
 
 def _system_prompt():

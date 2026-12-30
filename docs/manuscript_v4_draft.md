@@ -1,8 +1,5 @@
 # LASD: LLM-Guided Adaptive Symbolic Problem Decomposition with Verifier-Backed Tool Use
 
-**Manuscript v4 draft (part 1 of 2 — results-independent sections)**
-Status: table markers `TABLE:id` markers are populated by
-`scripts/fill_manuscript.py` from `results/analysis_summary.json`.
 **Authors:** AbdElKader Seif El Islem Rahmani (1,2,3)*, Yasser Yahiaoui
 (2,3), Abdelghani Bouziane (2), Djelloul Bouchiha (2,3), Ikram Amina
 Rahmani (1,2,3). *Affiliations:* (1) Laboratory of Mathematics,
@@ -40,7 +37,7 @@ variants — are compared under frozen budgets with paired statistics
 sizes), together with eight ablations and a retention experiment. The
 verifier's false-accept and false-reject rates are measured directly
 (n ≥ 200 corruptions and n ≥ 200 valid answers per family).
-On the validation split, the strongest deployable arm is `direct` at 100.0% verified success; 16 paired comparisons reach Holm-adjusted significance at α = 0.05. Negative and mixed results are reported
+On the validation split, the strongest deployable arm is `direct` at 100.0% verified success; 51 paired comparisons reach Holm-adjusted significance at α = 0.05. Negative and mixed results are reported
 without reframing. Code, benchmark, prompts (hashed), seeds, and raw
 results are released for reproduction.
 

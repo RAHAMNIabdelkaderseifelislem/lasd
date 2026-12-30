@@ -296,14 +296,18 @@ remaining policies once the phase completes.
 | arm | val | IID | OOD | stress |
 |---|---|---|---|---|
 | direct | 100.0 [99.8, 100.0] | 93.2 [92.0, 94.2] | 92.9 [91.7, 93.9] | 24.0 [20.1, 28.4] |
-| fixed_linearity | 100.0 [99.8, 100.0] | 93.2 [92.0, 94.2] | 93.5 [92.3, 94.5] | 24.0 [20.1, 28.4] |
-| train_selected | 87.5 [86.0, 88.9] | 88.9 [87.5, 90.3] | 83.4 [81.7, 84.9] | 5.8 [3.9, 8.5] |
-| random | 95.9 [94.9, 96.7] | 89.1 [87.7, 90.4] | 81.7 [79.9, 83.3] | 20.0 [16.4, 24.2] |
+| fixed_linearity | 100.0 [99.8, 100.0] | 93.2 [92.0, 94.2] | 93.4 [92.3, 94.5] | 24.0 [20.1, 28.4] |
+| train_selected | 87.5 [86.0, 88.9] | 89.0 [87.5, 90.3] | 83.4 [81.7, 84.9] | 5.8 [3.9, 8.5] |
+| random | 95.9 [94.9, 96.7] | 89.2 [87.7, 90.4] | 81.7 [79.9, 83.3] | 20.0 [16.4, 24.2] |
 | ucb1 | 98.6 [97.9, 99.0] | 92.0 [90.7, 93.1] | 90.2 [88.8, 91.4] | 22.8 [18.9, 27.1] |
-| linucb | 99.7 [99.3, 99.9] | 93.0 [91.7, 94.0] | 92.5 [91.3, 93.6] | 23.8 [19.8, 28.2] |
-| contextual_ts | 99.2 [98.8, 99.5] | 92.2 [91.0, 93.3] | 92.7 [91.4, 93.7] | 23.2 [19.4, 27.6] |
+| linucb | 99.7 [99.3, 99.9] | 93.0 [91.7, 94.0] | 92.6 [91.3, 93.6] | 23.8 [19.8, 28.2] |
+| contextual_ts | 99.2 [98.8, 99.5] | 92.2 [91.0, 93.3] | 92.6 [91.4, 93.7] | 23.2 [19.4, 27.6] |
+| llm_only | 84.8 [83.2, 86.4] | 49.6 [46.5, 52.7] | 60.2 [57.1, 63.2] | 20.5 [16.8, 24.7] |
+| llm_retrieval | 57.9 [55.7, 60.0] | 68.5 [65.6, 71.3] | 63.8 [60.8, 66.7] | 18.5 [15.0, 22.6] |
+| llm_bandit | 90.8 [89.5, 92.0] | 86.9 [84.7, 88.9] | 85.6 [83.3, 87.6] | 19.5 [15.9, 23.7] |
 | bandit_only | 98.6 [97.9, 99.0] | 91.6 [90.4, 92.8] | 92.0 [90.8, 93.2] | 22.8 [18.9, 27.1] |
 | repair_ladder | 100.0 [99.8, 100.0] | 93.2 [92.0, 94.2] | 92.8 [91.5, 93.8] | 24.0 [20.1, 28.4] |
+| sd_analogue | 66.9 [64.8, 68.9] | 45.9 [42.8, 49.0] | 56.0 [52.9, 59.0] | 24.0 [20.1, 28.4] |
 | oracle_retro | 100.0 [99.6, 100.0] | — | — | — |
 
 Cells are verified-success % [Wilson 95% CI]; n = 2000 (2000/1000 for LLM arms on IID/OOD), 400 (stress). Success = status `verified` only.
@@ -313,30 +317,70 @@ Cells are verified-success % [Wilson 95% CI]; n = 2000 (2000/1000 for LLM arms o
 **Table 6 — Paired comparisons vs reference arms (val).**
 | comparison (val) | Δ pp | 95% CI | McNemar p | Holm p | Cohen's h | n joint |
 |---|---|---|---|---|---|---|
-| bandit_only vs direct | -1.45 | [-2.00, -0.95] | 3.73e-09 | 5.96e-08 | -0.241 | 1971 |
-| bandit_only vs repair_ladder | -1.45 | [-2.00, -0.95] | 3.73e-09 | 5.96e-08 | -0.241 | 1971 |
-| bandit_only vs train_selected | +11.05 | [+9.60, +12.55] | 6.54e-53 | 1.37e-51 | 0.481 | 1736 |
+| bandit_only vs direct | -1.45 | [-2.00, -0.95] | 3.73e-09 | 8.94e-08 | -0.241 | 1971 |
+| bandit_only vs repair_ladder | -1.45 | [-2.00, -0.95] | 3.73e-09 | 8.94e-08 | -0.241 | 1971 |
+| bandit_only vs train_selected | +11.05 | [+9.60, +12.55] | 6.54e-53 | 2.29e-51 | 0.481 | 1736 |
 | bandit_only vs ucb1 | +0.00 | [-0.40, +0.40] | 1 | 1 | 0.000 | 1963 |
-| contextual_ts vs direct | -0.75 | [-1.15, -0.40] | 6.1e-05 | 0.000671 | -0.173 | 1985 |
-| contextual_ts vs repair_ladder | -0.75 | [-1.15, -0.40] | 6.1e-05 | 0.000671 | -0.173 | 1985 |
-| contextual_ts vs train_selected | +11.75 | [+10.30, +13.25] | 1.99e-61 | 4.39e-60 | 0.549 | 1742 |
-| contextual_ts vs ucb1 | +0.70 | [+0.10, +1.35] | 0.0385 | 0.25 | 0.068 | 1958 |
+| contextual_ts vs direct | -0.75 | [-1.15, -0.40] | 6.1e-05 | 0.00104 | -0.173 | 1985 |
+| contextual_ts vs repair_ladder | -0.75 | [-1.15, -0.40] | 6.1e-05 | 0.00104 | -0.173 | 1985 |
+| contextual_ts vs train_selected | +11.75 | [+10.30, +13.25] | 1.99e-61 | 8.38e-60 | 0.549 | 1742 |
+| contextual_ts vs ucb1 | +0.70 | [+0.10, +1.35] | 0.0385 | 0.346 | 0.068 | 1958 |
 | fixed_linearity vs direct | +0.00 | [+0.00, +0.00] | 1 | 1 | 0.000 | 2000 |
 | fixed_linearity vs repair_ladder | +0.00 | [+0.00, +0.00] | 1 | 1 | 0.000 | 2000 |
-| fixed_linearity vs train_selected | +12.50 | [+11.10, +13.95] | 1.11e-75 | 2.65e-74 | 0.723 | 1750 |
-| fixed_linearity vs ucb1 | +1.45 | [+0.95, +2.00] | 3.73e-09 | 5.96e-08 | 0.241 | 1971 |
-| linucb vs direct | -0.30 | [-0.55, -0.10] | 0.0312 | 0.25 | -0.110 | 1994 |
-| linucb vs repair_ladder | -0.30 | [-0.55, -0.10] | 0.0312 | 0.25 | -0.110 | 1994 |
-| linucb vs train_selected | +12.20 | [+10.80, +13.65] | 2.88e-69 | 6.62e-68 | 0.613 | 1747 |
-| linucb vs ucb1 | +1.15 | [+0.65, +1.70] | 5.65e-06 | 6.78e-05 | 0.132 | 1969 |
+| fixed_linearity vs train_selected | +12.50 | [+11.10, +13.95] | 1.11e-75 | 5.42e-74 | 0.723 | 1750 |
+| fixed_linearity vs ucb1 | +1.45 | [+0.95, +2.00] | 3.73e-09 | 8.94e-08 | 0.241 | 1971 |
+| linucb vs direct | -0.30 | [-0.55, -0.10] | 0.0312 | 0.344 | -0.110 | 1994 |
+| linucb vs repair_ladder | -0.30 | [-0.55, -0.10] | 0.0312 | 0.344 | -0.110 | 1994 |
+| linucb vs train_selected | +12.20 | [+10.80, +13.65] | 2.88e-69 | 1.27e-67 | 0.613 | 1747 |
+| linucb vs ucb1 | +1.15 | [+0.65, +1.70] | 5.65e-06 | 0.000113 | 0.132 | 1969 |
+| llm_bandit[A1_no_verify] vs direct | -46.40 | [-50.80, -42.00] | 2.9e-70 | 1.33e-68 | -1.499 | 268 |
+| llm_bandit[A1_no_verify] vs repair_ladder | -46.40 | [-50.80, -42.00] | 2.9e-70 | 1.33e-68 | -1.499 | 268 |
+| llm_bandit[A1_no_verify] vs train_selected | -29.40 | [-35.20, -23.40] | 2.92e-20 | 7.59e-19 | -0.649 | 209 |
+| llm_bandit[A1_no_verify] vs ucb1 | -45.00 | [-49.60, -40.40] | 2.15e-60 | 8.59e-59 | -1.262 | 262 |
+| llm_bandit[A2_no_repair] vs direct | -51.40 | [-55.80, -47.00] | 8.64e-78 | 4.4e-76 | -1.599 | 243 |
+| llm_bandit[A2_no_repair] vs repair_ladder | -51.40 | [-55.80, -47.00] | 8.64e-78 | 4.4e-76 | -1.599 | 243 |
+| llm_bandit[A2_no_repair] vs train_selected | -34.40 | [-40.60, -28.20] | 1.73e-23 | 4.84e-22 | -0.749 | 174 |
+| llm_bandit[A2_no_repair] vs ucb1 | -50.00 | [-54.60, -45.40] | 1.17e-67 | 5.04e-66 | -1.362 | 237 |
+| llm_bandit[A3_no_memory] vs direct | -3.40 | [-5.00, -2.00] | 1.53e-05 | 0.00029 | -0.371 | 483 |
+| llm_bandit[A3_no_memory] vs repair_ladder | -3.40 | [-5.00, -2.00] | 1.53e-05 | 0.00029 | -0.371 | 483 |
+| llm_bandit[A3_no_memory] vs train_selected | +13.60 | [+10.00, +17.40] | 1.4e-12 | 3.5e-11 | 0.479 | 400 |
+| llm_bandit[A3_no_memory] vs ucb1 | -2.00 | [-4.00, -0.20] | 0.0639 | 0.511 | -0.134 | 476 |
+| llm_bandit[A4_no_shuffle] vs direct | -91.60 | [-94.00, -89.00] | 2.69e-138 | 1.56e-136 | -2.553 | 42 |
+| llm_bandit[A4_no_shuffle] vs repair_ladder | -91.60 | [-94.00, -89.00] | 2.69e-138 | 1.56e-136 | -2.553 | 42 |
+| llm_bandit[A4_no_shuffle] vs train_selected | -74.60 | [-78.40, -70.60] | 4.63e-109 | 2.55e-107 | -1.704 | 40 |
+| llm_bandit[A4_no_shuffle] vs ucb1 | -90.20 | [-93.00, -87.20] | 5.77e-128 | 3.23e-126 | -2.316 | 37 |
+| llm_bandit[A7_no_memo] vs direct | -47.00 | [-51.40, -42.60] | 3.62e-71 | 1.74e-69 | -1.511 | 265 |
+| llm_bandit[A7_no_memo] vs repair_ladder | -47.00 | [-51.40, -42.60] | 3.62e-71 | 1.74e-69 | -1.511 | 265 |
+| llm_bandit[A7_no_memo] vs train_selected | -30.00 | [-35.80, -24.00] | 2.28e-20 | 6.17e-19 | -0.661 | 203 |
+| llm_bandit[A7_no_memo] vs ucb1 | -45.60 | [-50.20, -41.00] | 2.89e-61 | 1.19e-59 | -1.274 | 259 |
+| llm_bandit[A8_tight_budget] vs direct | +0.00 | [+0.00, +0.00] | 1 | 1 | 0.000 | 500 |
+| llm_bandit[A8_tight_budget] vs repair_ladder | +0.00 | [+0.00, +0.00] | 1 | 1 | 0.000 | 500 |
+| llm_bandit[A8_tight_budget] vs train_selected | +17.00 | [+13.80, +20.40] | 5.17e-26 | 1.6e-24 | 0.850 | 415 |
+| llm_bandit[A8_tight_budget] vs ucb1 | +1.40 | [+0.40, +2.40] | 0.0156 | 0.203 | 0.237 | 493 |
+| llm_bandit vs direct | -9.15 | [-10.45, -7.95] | 1.63e-55 | 6.2e-54 | -0.615 | 1817 |
+| llm_bandit vs repair_ladder | -9.15 | [-10.45, -7.95] | 1.63e-55 | 6.2e-54 | -0.615 | 1817 |
+| llm_bandit vs train_selected | +3.35 | [+1.35, +5.35] | 0.0012 | 0.0168 | 0.108 | 1575 |
+| llm_bandit vs ucb1 | -7.70 | [-9.10, -6.35] | 7.52e-29 | 2.41e-27 | -0.373 | 1789 |
+| llm_only vs direct | -15.15 | [-16.75, -13.65] | 1.23e-91 | 6.63e-90 | -0.800 | 1697 |
+| llm_only vs repair_ladder | -15.15 | [-16.75, -13.65] | 1.23e-91 | 6.63e-90 | -0.800 | 1697 |
+| llm_only vs train_selected | -2.65 | [-4.90, -0.40] | 0.0269 | 0.323 | -0.077 | 1447 |
+| llm_only vs ucb1 | -13.70 | [-15.35, -12.05] | 3.35e-59 | 1.31e-57 | -0.558 | 1669 |
+| llm_retrieval vs direct | -42.10 | [-44.25, -39.95] | 6.82e-254 | 4.36e-252 | -1.412 | 1158 |
+| llm_retrieval vs repair_ladder | -42.10 | [-44.25, -39.95] | 6.82e-254 | 4.36e-252 | -1.412 | 1158 |
+| llm_retrieval vs train_selected | -29.60 | [-32.45, -26.80] | 6.06e-81 | 3.15e-79 | -0.689 | 942 |
+| llm_retrieval vs ucb1 | -40.65 | [-42.85, -38.45] | 4.86e-216 | 3.01e-214 | -1.171 | 1137 |
 | oracle_retro vs direct | +0.00 | [+0.00, +0.00] | 1 | 1 | 0.000 | 1000 |
 | oracle_retro vs repair_ladder | +0.00 | [+0.00, +0.00] | 1 | 1 | 0.000 | 1000 |
-| oracle_retro vs train_selected | +12.70 | [+10.70, +14.70] | 1.18e-38 | 2.35e-37 | 0.729 | 873 |
-| oracle_retro vs ucb1 | +1.20 | [+0.60, +1.90] | 0.000488 | 0.00439 | 0.220 | 988 |
-| random vs direct | -4.10 | [-5.00, -3.25] | 4.14e-25 | 7.44e-24 | -0.408 | 1918 |
-| random vs repair_ladder | -4.10 | [-5.00, -3.25] | 4.14e-25 | 7.44e-24 | -0.408 | 1918 |
-| random vs train_selected | +8.40 | [+7.00, +9.85] | 1.42e-30 | 2.71e-29 | 0.315 | 1717 |
-| random vs ucb1 | -2.65 | [-3.65, -1.65] | 2.88e-07 | 3.74e-06 | -0.166 | 1891 |
+| oracle_retro vs train_selected | +12.70 | [+10.70, +14.70] | 1.18e-38 | 4e-37 | 0.729 | 873 |
+| oracle_retro vs ucb1 | +1.20 | [+0.60, +1.90] | 0.000488 | 0.00732 | 0.220 | 988 |
+| random vs direct | -4.10 | [-5.00, -3.25] | 4.14e-25 | 1.24e-23 | -0.408 | 1918 |
+| random vs repair_ladder | -4.10 | [-5.00, -3.25] | 4.14e-25 | 1.24e-23 | -0.408 | 1918 |
+| random vs train_selected | +8.40 | [+7.00, +9.85] | 1.42e-30 | 4.7e-29 | 0.315 | 1717 |
+| random vs ucb1 | -2.65 | [-3.65, -1.65] | 2.88e-07 | 6.04e-06 | -0.166 | 1891 |
+| sd_analogue vs direct | -33.10 | [-35.20, -31.00] | 1.05e-199 | 6.38e-198 | -1.226 | 1338 |
+| sd_analogue vs repair_ladder | -33.10 | [-35.20, -31.00] | 1.05e-199 | 6.38e-198 | -1.226 | 1338 |
+| sd_analogue vs train_selected | -20.60 | [-23.15, -18.05] | 2.11e-53 | 7.61e-52 | -0.503 | 1167 |
+| sd_analogue vs ucb1 | -31.65 | [-33.85, -29.45] | 1.55e-160 | 9.16e-159 | -0.985 | 1313 |
 
 ![Figure 2 — Verified success rates with Wilson 95% CIs, all arms × splits (validation highlighted).](figures/fig01_success_rates.png)
 
@@ -346,6 +390,9 @@ Cells are verified-success % [Wilson 95% CI]; n = 2000 (2000/1000 for LLM arms o
 | arm | median wall s | p95 wall s | mean LLM calls | mean tokens |
 |---|---|---|---|---|
 | llm_only | 10.318 | 17.706 | 2.35 | 286 |
+| llm_retrieval | 13.314 | 29.492 | 1.95 | 402 |
+| llm_bandit | 12.379 | 27.074 | 1.28 | 448 |
+| sd_analogue | 17.125 | 18.543 | 1.35 | 409 |
 
 **Table 8 — Status composition (val).**
 | arm | n | verified | rejected | budget | unsupported | abstain | error |
@@ -358,8 +405,11 @@ Cells are verified-success % [Wilson 95% CI]; n = 2000 (2000/1000 for LLM arms o
 | linucb | 2000 | 1994 | 0 | 6 | 0 | 0 | 0 |
 | contextual_ts | 2000 | 1985 | 0 | 15 | 0 | 0 | 0 |
 | llm_only | 2000 | 1697 | 0 | 303 | 0 | 0 | 0 |
+| llm_retrieval | 2000 | 1158 | 0 | 842 | 0 | 0 | 0 |
+| llm_bandit | 5000 | 3618 | 0 | 1320 | 62 | 0 | 0 |
 | bandit_only | 2000 | 1971 | 0 | 29 | 0 | 0 | 0 |
 | repair_ladder | 2000 | 2000 | 0 | 0 | 0 | 0 | 0 |
+| sd_analogue | 2000 | 1338 | 0 | 662 | 0 | 0 | 0 |
 
 Counts over validation-split episode records.
 
@@ -377,8 +427,12 @@ Counts over validation-split episode records.
 | ucb1 | 91/400 | 22.8 [18.9, 27.1] |
 | linucb | 95/400 | 23.8 [19.8, 28.2] |
 | contextual_ts | 93/400 | 23.2 [19.4, 27.6] |
+| llm_only | 82/400 | 20.5 [16.8, 24.7] |
+| llm_retrieval | 74/400 | 18.5 [15.0, 22.6] |
+| llm_bandit | 78/400 | 19.5 [15.9, 23.7] |
 | bandit_only | 91/400 | 22.8 [18.9, 27.1] |
 | repair_ladder | 96/400 | 24.0 [20.1, 28.4] |
+| sd_analogue | 96/400 | 24.0 [20.1, 28.4] |
 
 ![Figure 7 — Operator coverage (applicable n) vs per-operator success rate, validation audit.](figures/fig10_op_complementarity.png)
 
@@ -393,18 +447,24 @@ prequentially, and what threats remain (§9.1–§9.3).
 
 Table 10 reports the eight ablations. Each removes exactly one
 component of the main `llm_bandit` configuration on the same
-500-instance validation subset, so the paired delta isolates that
-component: A1 disables the independent verifier (acceptance without
+500-instance validation subset. Following the pre-registered rule
+(protocol §3: "val, n=500 (first 500)"), this subset is the first 500
+validation instances, which all belong to the `diff` (differentiation)
+family; the ablation evidence therefore characterizes that family and
+is not a validation-wide estimate. The main arm succeeds on 71.4% of
+this subset (357/500), compared with 90.8% over all 2,000 validation
+instances. The paired delta isolates each component: A1 disables the independent verifier (acceptance without
 four-layer checking), A2 disables the bounded repair ladder, A3
 disables persistent memory writes, A4 disables the operator-order
 shuffle (exposing position bias in selection), A5 removes the
 strategist's evidence section (and, as a contrast, compares the
 LLM-only arm against the full LLM-bandit arm), A6 removes contextual
 features (LinUCB vs plain UCB1), A7 disables DAG node memoization, and
-A8 tightens the per-episode wall budget from 8 s to 2 s. All eight are
-paired against the same main-arm instances with the statistics of
-§7.2, so differences are attributable to the component rather than to
-instance difficulty.
+A8 tightens the per-episode wall budget from 8 s to 2 s. Six of the eight are
+run arms (A1–A4, A7, A8) and are paired against the main arm on the
+identical instances, with a seeded paired bootstrap; A5 and A6 are
+contrasts between existing main-sweep cells over n = 2,000 and are
+reported unpaired.
 
 Table 11 reports the retention experiment. Four memory
 configurations — none, recent-only, retrieval, and full — run the same
@@ -412,18 +472,60 @@ prequential stream; each is probed on seen and unseen goals before and
 after the stream. The seen-probe change measures retention of what the
 stream taught (do earlier verified episodes still steer later
 choices?), while the unseen-probe change measures interference (does
-memory help or harm on goals the stream never covered?). Deltas are
-reported against the fresh-memory baseline, which separates the value
-of persistence from the base policy's quality (Table 11).
+memory help or harm on goals the stream never covered?). Table 11 reports
+the protocol deltas (post minus pre on each probe half) and, in the
+final two columns, the same deltas relative to the no-memory control,
+which absorbs probe re-run noise.
 
 **Table 10 — Ablations (n=500 val, paired vs main llm_bandit).**
-| ablation | success % [95% CI] | Δ vs main (pp) |
-|---|---|---|
-| A6_context (linucb − ucb1) | 99.7 vs 98.6 | +1.15 |
+| ablation | success % (k/n) | main arm % | Δ pp [95% CI] |
+|---|---|---|---|
+| A1_no_verify | 268/500 = 53.6 | 71.4 | -17.8 [-23.0, -12.6] |
+| A2_no_repair | 243/500 = 48.6 | 71.4 | -22.8 [-28.2, -17.4] |
+| A3_no_memory | 483/500 = 96.6 | 71.4 | +25.2 [+21.0, +29.4] |
+| A4_no_shuffle | 42/500 = 8.4 | 71.4 | -63.0 [-67.4, -58.6] |
+| A7_no_memo | 265/500 = 53.0 | 71.4 | -18.4 [-23.2, -13.4] |
+| A8_tight_budget | 500/500 = 100.0 | 71.4 | +28.6 [+24.6, +32.6] |
+| A5 llm-only contrast | 84.8 vs 90.8 | n=2000 each | -6.0 (unpaired) |
+| A6 features contrast | 99.7 vs 98.6 | n=2000 each | +1.1 (unpaired) |
+
+A1–A4, A7 and A8 are paired with the main `llm_bandit` arm on the same 500 instances (the pre-registered first 500 validation instances, all `diff` family; main arm 357/500 here, 90.8% over all 2,000 validation instances). Intervals use a seeded paired bootstrap (10,000 resamples). A5 (llm_only vs llm_bandit) and A6 (linucb vs ucb1) are contrasts between existing main-sweep cells over n=2,000 each, reported unpaired. A8 issued no LLM calls (all episodes executed `direct_diff`).
+
+On this subset, removing the independent verifier (A1) lowers success
+to 53.6% (−17.8 pp, 95% CI [−23.0, −12.6]); removing the repair ladder
+(A2) lowers it to 48.6% (−22.8 pp); removing node memoization (A7)
+lowers it to 53.0% (−18.4 pp); and removing the operator-order shuffle
+(A4) lowers it to 8.4% (−63.0 pp), the largest effect in the matrix.
+Two ablations score higher than the main arm. Disabling memory writes
+(A3) gives 96.6% (+25.2 pp), and the 2-second budget (A8) gives 100.0%
+(+28.6 pp). For A8 the trace shows that all 500 episodes executed only
+the direct operator with zero LLM calls, so the A8 arm is the direct
+baseline on this family, not a tightened LLM policy. These two positive
+deltas are negative results for the main configuration on this subset:
+under the reported budgets, persistent memory and the 8-second LLM
+budget reduce success relative to the ablated variants. The A5 contrast
+(llm_only vs llm_bandit) is −6.0 pp over 2,000 instances, and the A6
+contrast (linucb vs ucb1) is +1.1 pp.
 
 **Table 11 — Retention experiment.**
-| memory config | seen probe | unseen probe | retention Δ | interference Δ |
-|---|---|---|---|---|
+| memory config | seen probe pre→post | unseen probe pre→post | retention Δ (seen post−pre) | interference Δ (unseen post−pre) | retention Δ vs none-control | interference Δ vs none-control |
+|---|---|---|---|---|---|---|
+| none | 0.978→0.970 | 0.994→0.996 | -0.008 | +0.002 | +0.000 | +0.000 |
+| recent | 0.978→0.776 | 0.994→0.986 | -0.202 | -0.008 | -0.194 | -0.010 |
+| retrieval | 0.978→0.564 | 0.994→0.996 | -0.414 | +0.002 | -0.406 | +0.000 |
+| full | 0.978→0.986 | 0.994→0.996 | +0.008 | +0.002 | +0.016 | +0.000 |
+
+Probe success is the fraction of verified episodes on the 1000-instance revisit probe (500 previously seen train instances, 500 unseen), run before and after the 1600-episode prequential stream (1000 warm-up train episodes). Retention Δ and interference Δ follow protocol §7 (post minus pre on each probe half). The `none` row is the no-memory control: its nonzero Δ is probe re-run noise, and the last two columns subtract it from each config.
+
+Relative to the no-memory control, whose pre-to-post change of −0.8 pp
+measures probe re-run noise, the recent-only configuration lowers
+seen-probe success by 20.2 pp (97.8% to 77.6%) and the retrieval
+configuration by 41.4 pp (97.8% to 56.4%). Full memory raises it by
+0.8 pp (97.8% to 98.6%). Unseen-probe changes lie between −0.8 and
++0.2 pp across all configurations. Each configuration was run once, on
+one seed, with one probe pass, and no confidence intervals were
+computed for the probe deltas, so these results describe this run and
+do not establish a general ranking of memory policies.
 
 ### 9.2 Generalization and prequential adaptation
 
@@ -432,14 +534,28 @@ adaptive arms. Figure 8 tracks block-wise learning curves and Figure 9
 the cumulative regret against the best fixed operator in hindsight.
 
 **Table 12 — Prequential block-wise summary (adaptive arms).**
-| arm | episodes | verified | % |
-|---|---|---|---|
-| ucb1 | 2600 | 2513 | 96.7 |
-| linucb | 2600 | 2548 | 98.0 |
-| contextual_ts | 2600 | 2542 | 97.8 |
-| bandit_only | 2600 | 2247 | 86.4 |
+| arm | test episodes | warm-up records (train phase, excluded) | verified (test) | % verified (test) |
+|---|---|---|---|---|
+| ucb1 | 1600 | 1000 | 1533 | 95.8 |
+| linucb | 1600 | 1000 | 1550 | 96.9 |
+| contextual_ts | 1600 | 1000 | 1549 | 96.8 |
+| bandit_only | 1600 | 1000 | 1532 | 95.8 |
+| llm_only | 800 | 900 | 401 | 50.1 |
+| llm_retrieval | 800 | 400 | 396 | 49.5 |
+| llm_bandit | 800 | 400 | 605 | 75.6 |
+| sd_analogue | 800 | 400 | 531 | 66.4 |
 
-Block-wise curves and regret: Figures 8–9 (non-LLM arms complete; LLM arms added after the LLM wave).
+Prequential success counts test-phase episodes only. `llm_only` warm-up records include those from the first, interrupted attempt (preserved as a part file and merged by `run_sweeps.py`) together with the resumed warm-up. Block-wise curves and regret: Figures 8–9.
+
+On the prequential stream, the non-LLM adaptive arms verify 95.8–96.9%
+of their 1,600 test episodes, after a 1,000-episode warm-up. The
+LLM-based arms, run with a 400-episode warm-up and 800 test episodes
+for cost reasons, verify 75.6% (llm_bandit), 66.4% (sd_analogue), 50.1%
+(llm_only) and 49.5% (llm_retrieval). The gap between llm_bandit and the
+best non-LLM arm (linucb, 96.9%) is 21.3 pp. The arms do not share a
+stream length or warm-up size, so the comparison is descriptive, not a
+matched test. We report it as a negative result for the LLM policies
+under this stream.
 
 ![Figure 8 — Prequential block-wise verified success (learning curves) for adaptive arms.](figures/fig06_learning_curves.png)
 
@@ -827,8 +943,12 @@ confirmatory wave; the hash is recorded in the trace.
 | ucb1 | 98.6 | 100.0 | 96.8 | 98.8 | 98.6 |
 | linucb | 99.6 | 100.0 | 99.4 | 99.8 | 99.7 |
 | contextual_ts | 99.2 | 100.0 | 97.8 | 100.0 | 99.2 |
+| llm_only | 100.0 | 47.2 | 100.0 | 92.2 | 84.8 |
+| llm_retrieval | 48.8 | 11.4 | 100.0 | 71.4 | 57.9 |
+| llm_bandit | 71.4 | 98.8 | 99.4 | 93.8 | 90.8 |
 | bandit_only | 98.6 | 100.0 | 96.8 | 98.8 | 98.6 |
 | repair_ladder | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| sd_analogue | 12.6 | 88.4 | 100.0 | 66.6 | 66.9 |
 | oracle_retro | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
 
 **Table C2 — Per-family verified success % (IID split).**
@@ -837,27 +957,35 @@ confirmatory wave; the hash is recorded in the trace.
 |---|---|---|---|---|---|
 | direct | 100.0 | 72.6 | 100.0 | 100.0 | 93.2 |
 | fixed_linearity | 100.0 | 72.6 | 100.0 | 100.0 | 93.2 |
-| train_selected | 100.0 | 72.6 | 83.2 | 100.0 | 88.9 |
-| random | 91.6 | 72.6 | 94.2 | 98.2 | 89.1 |
+| train_selected | 100.0 | 72.6 | 83.2 | 100.0 | 89.0 |
+| random | 91.6 | 72.6 | 94.2 | 98.2 | 89.2 |
 | ucb1 | 99.4 | 72.6 | 96.6 | 99.2 | 92.0 |
 | linucb | 99.8 | 72.6 | 99.6 | 99.8 | 93.0 |
 | contextual_ts | 98.6 | 72.6 | 98.2 | 99.6 | 92.2 |
+| llm_only | 28.4 | — | — | 70.8 | 49.6 |
+| llm_retrieval | 51.0 | — | — | 86.0 | 68.5 |
+| llm_bandit | 74.6 | — | — | 99.2 | 86.9 |
 | bandit_only | 97.8 | 72.6 | 96.8 | 99.4 | 91.6 |
 | repair_ladder | 100.0 | 72.6 | 100.0 | 100.0 | 93.2 |
+| sd_analogue | 18.0 | — | — | 73.8 | 45.9 |
 
 **Table C3 — Per-family verified success % (OOD split).**
 
 | arm | diff | eq | identity | int | all |
 |---|---|---|---|---|---|
 | direct | 98.8 | 72.8 | 100.0 | 100.0 | 92.9 |
-| fixed_linearity | 98.8 | 75.2 | 99.8 | 100.0 | 93.5 |
+| fixed_linearity | 98.8 | 75.2 | 99.8 | 100.0 | 93.4 |
 | train_selected | 83.2 | 75.2 | 75.0 | 100.0 | 83.4 |
 | random | 88.0 | 52.6 | 87.0 | 99.2 | 81.7 |
 | ucb1 | 92.6 | 72.2 | 96.8 | 99.2 | 90.2 |
-| linucb | 98.2 | 73.2 | 99.8 | 99.0 | 92.5 |
-| contextual_ts | 97.2 | 75.0 | 99.0 | 99.4 | 92.7 |
+| linucb | 98.2 | 73.2 | 99.8 | 99.0 | 92.6 |
+| contextual_ts | 97.2 | 75.0 | 99.0 | 99.4 | 92.6 |
+| llm_only | 26.4 | — | — | 94.0 | 60.2 |
+| llm_retrieval | 31.2 | — | — | 96.4 | 63.8 |
+| llm_bandit | 72.6 | — | — | 98.6 | 85.6 |
 | bandit_only | 96.0 | 75.2 | 97.8 | 99.2 | 92.0 |
 | repair_ladder | 98.8 | 72.2 | 100.0 | 100.0 | 92.8 |
+| sd_analogue | 16.8 | — | — | 95.2 | 56.0 |
 
 **Table C4 — Per-family verified success % (stress split).**
 
@@ -870,8 +998,12 @@ confirmatory wave; the hash is recorded in the trace.
 | ucb1 | — | 15.6 | 93.2 | 0.0 | 22.8 |
 | linucb | — | 15.6 | 98.6 | 0.0 | 23.8 |
 | contextual_ts | — | 15.6 | 95.9 | 0.0 | 23.2 |
+| llm_only | — | 6.1 | 100.0 | 0.0 | 20.5 |
+| llm_retrieval | — | 0.7 | 100.0 | 0.0 | 18.5 |
+| llm_bandit | — | 4.8 | 97.3 | 0.0 | 19.5 |
 | bandit_only | — | 15.6 | 93.2 | 0.0 | 22.8 |
 | repair_ladder | — | 15.6 | 100.0 | 0.0 | 24.0 |
+| sd_analogue | — | 15.6 | 100.0 | 0.0 | 24.0 |
 
 **Table C5 — Ablation matrix (protocol §3, n = 500 on validation).**
 

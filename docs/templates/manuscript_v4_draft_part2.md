@@ -320,18 +320,24 @@ prequentially, and what threats remain (§9.1–§9.3).
 
 Table 10 reports the eight ablations. Each removes exactly one
 component of the main `llm_bandit` configuration on the same
-500-instance validation subset, so the paired delta isolates that
-component: A1 disables the independent verifier (acceptance without
+500-instance validation subset. Following the pre-registered rule
+(protocol §3: "val, n=500 (first 500)"), this subset is the first 500
+validation instances, which all belong to the `diff` (differentiation)
+family; the ablation evidence therefore characterizes that family and
+is not a validation-wide estimate. The main arm succeeds on 71.4% of
+this subset (357/500), compared with 90.8% over all 2,000 validation
+instances. The paired delta isolates each component: A1 disables the independent verifier (acceptance without
 four-layer checking), A2 disables the bounded repair ladder, A3
 disables persistent memory writes, A4 disables the operator-order
 shuffle (exposing position bias in selection), A5 removes the
 strategist's evidence section (and, as a contrast, compares the
 LLM-only arm against the full LLM-bandit arm), A6 removes contextual
 features (LinUCB vs plain UCB1), A7 disables DAG node memoization, and
-A8 tightens the per-episode wall budget from 8 s to 2 s. All eight are
-paired against the same main-arm instances with the statistics of
-§7.2, so differences are attributable to the component rather than to
-instance difficulty.
+A8 tightens the per-episode wall budget from 8 s to 2 s. Six of the eight are
+run arms (A1–A4, A7, A8) and are paired against the main arm on the
+identical instances, with a seeded paired bootstrap; A5 and A6 are
+contrasts between existing main-sweep cells over n = 2,000 and are
+reported unpaired.
 
 Table 11 reports the retention experiment. Four memory
 configurations — none, recent-only, retrieval, and full — run the same
@@ -339,15 +345,42 @@ prequential stream; each is probed on seen and unseen goals before and
 after the stream. The seen-probe change measures retention of what the
 stream taught (do earlier verified episodes still steer later
 choices?), while the unseen-probe change measures interference (does
-memory help or harm on goals the stream never covered?). Deltas are
-reported against the fresh-memory baseline, which separates the value
-of persistence from the base policy's quality (Table 11).
+memory help or harm on goals the stream never covered?). Table 11 reports
+the protocol deltas (post minus pre on each probe half) and, in the
+final two columns, the same deltas relative to the no-memory control,
+which absorbs probe re-run noise.
 
 **Table 10 — Ablations (n=500 val, paired vs main llm_bandit).**
 <!--TABLE:ablations-->
 
+On this subset, removing the independent verifier (A1) lowers success
+to 53.6% (−17.8 pp, 95% CI [−23.0, −12.6]); removing the repair ladder
+(A2) lowers it to 48.6% (−22.8 pp); removing node memoization (A7)
+lowers it to 53.0% (−18.4 pp); and removing the operator-order shuffle
+(A4) lowers it to 8.4% (−63.0 pp), the largest effect in the matrix.
+Two ablations score higher than the main arm. Disabling memory writes
+(A3) gives 96.6% (+25.2 pp), and the 2-second budget (A8) gives 100.0%
+(+28.6 pp). For A8 the trace shows that all 500 episodes executed only
+the direct operator with zero LLM calls, so the A8 arm is the direct
+baseline on this family, not a tightened LLM policy. These two positive
+deltas are negative results for the main configuration on this subset:
+under the reported budgets, persistent memory and the 8-second LLM
+budget reduce success relative to the ablated variants. The A5 contrast
+(llm_only vs llm_bandit) is −6.0 pp over 2,000 instances, and the A6
+contrast (linucb vs ucb1) is +1.1 pp.
+
 **Table 11 — Retention experiment.**
 <!--TABLE:retention-->
+
+Relative to the no-memory control, whose pre-to-post change of −0.8 pp
+measures probe re-run noise, the recent-only configuration lowers
+seen-probe success by 20.2 pp (97.8% to 77.6%) and the retrieval
+configuration by 41.4 pp (97.8% to 56.4%). Full memory raises it by
+0.8 pp (97.8% to 98.6%). Unseen-probe changes lie between −0.8 and
++0.2 pp across all configurations. Each configuration was run once, on
+one seed, with one probe pass, and no confidence intervals were
+computed for the probe deltas, so these results describe this run and
+do not establish a general ranking of memory policies.
 
 ### 9.2 Generalization and prequential adaptation
 
@@ -357,6 +390,16 @@ the cumulative regret against the best fixed operator in hindsight.
 
 **Table 12 — Prequential block-wise summary (adaptive arms).**
 <!--TABLE:preq_summary-->
+
+On the prequential stream, the non-LLM adaptive arms verify 95.8–96.9%
+of their 1,600 test episodes, after a 1,000-episode warm-up. The
+LLM-based arms, run with a 400-episode warm-up and 800 test episodes
+for cost reasons, verify 75.6% (llm_bandit), 66.4% (sd_analogue), 50.1%
+(llm_only) and 49.5% (llm_retrieval). The gap between llm_bandit and the
+best non-LLM arm (linucb, 96.9%) is 21.3 pp. The arms do not share a
+stream length or warm-up size, so the comparison is descriptive, not a
+matched test. We report it as a negative result for the LLM policies
+under this stream.
 
 ![Figure 8 — Prequential block-wise verified success (learning curves) for adaptive arms.](figures/fig06_learning_curves.png)
 

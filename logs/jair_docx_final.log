@@ -1,0 +1,31 @@
+wrote /home/user/lasd/LASD_MANUSCRIPT_v4_JAIR.docx
+  'LASD: LLM-Guided Adaptive Symbolic Problem Decomposition': 1
+  'AbdElKader Seif El Islem Rahmani': 2
+  'Abstract': 1
+  'Keywords: adaptive decomposition': 1
+  '1 Introduction': 1
+  'A Appendix': 1
+  'References': 1
+  '14 Reproducibility checklist': 1
+  'A.1 Algorithms': 1
+  'A.4 Benchmark strata': 1
+  'You are the strategy selector': 1
+  'Table B1': 2
+  'Table C5': 1
+  'Table D1': 1
+  'Reproducibility Checklist': 1
+  '(Liu et al., 2025)': 4
+  'Select-Then-Decompose': 4
+  'RAHAMNIabdelkaderseifelislem/lasd': 2
+  forbidden 'results-pending': 0
+  forbidden 'pending': 0
+  forbidden 'missing image': 0
+  forbidden 'not yet recorded': 0
+  forbidden 'placeholder': 0
+  forbidden 'REF{': 0
+  forbidden '\\cite': 0
+  forbidden 'A.5 Explanations': 0
+  author-year citations: 49
+  bibliography year markers: 41
+  images: 9
+JAIR DOCX AUDIT: PASS

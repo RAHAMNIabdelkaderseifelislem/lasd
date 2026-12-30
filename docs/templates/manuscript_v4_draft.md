@@ -48,17 +48,6 @@ stored and strategy statistics updated. We do not require the model to
 disclose private chain-of-thought: the action choice, arguments, verifier
 traces, and resource counters are the auditable record.
 
-v3 of this manuscript reported an engineering pilot of a non-LLM
-prototype on 100 generated cases in which every policy saturated at 100%
-verified success and fixed decomposition was fastest. That pilot could
-neither support nor refute an adaptive advantage. The present manuscript
-replaces the pilot with the full evaluation the research claim requires:
-the LLM tool-calling layer is implemented and evaluated; the benchmark is
-12,000 instances with template-level splits, stress, and prequential
-sections; the comparison set is 13 deployable arms plus a retrospective
-oracle; and the verifier is independent of the solver stack with measured
-error rates.
-
 This direction is closely related to recent LLM decomposition and
 tool-use systems. Select-Then-Decompose (S&D) uses an LLM to select a
 decomposition approach with confidence-triggered staged fallback [34];
@@ -119,7 +108,7 @@ The manuscript makes six contributions, each tied to executed evidence:
    retention evaluation of memory configurations.
 
 6. **Transparency.** Web-verified reference audit (41/41), frozen
-   protocol with pre-hoc resource clarifications, hashed prompts, and
+   protocol, hashed prompts, and
    honest reporting of losses and non-reproductions (AlphaIntegrator,
    LADDER).
 
@@ -327,7 +316,7 @@ round-trip guarantees; real and complex evaluation (`evalf`, `evalf_complex`,
 arithmetic over ℚ (`Poly` with fractions); Sturm sequences for real-root
 counting; Gauss–Legendre adaptive quadrature; and constant folding.
 SymPy is used **by the solver layer only** — never inside the verifier —
-removing the shared-dependency risk that v3 disclosed (v3 §4.5, §7.3).
+removing the shared-dependency risk of using one library for both solving and checking.
 
 ### 4.2 Problem representation and features
 

@@ -78,11 +78,7 @@ rejections, n = 200 each per family (Wilson 95% CIs).**
 
 ### 5.3 Why this matters
 
-v3's equation verifier called SymPy `solveset` — the same library as the
-solver — so a shared defect could produce agreeing wrong answers (v3
-§4.5, §7.3). The v4 verifier removes that dependency entirely; the
-mutation batteries measure the residual risk directly, and §9 lists
-what remains outside the boundary.
+The verifier does not call the solver library, so a defect shared with the solver cannot produce agreeing wrong answers. The mutation batteries measure the residual risk directly, and §9 lists what remains outside the boundary.
 
 ---
 
@@ -115,24 +111,7 @@ being silently dropped.
 every ground truth with an independent path: numeric differentiation /
 quadrature residuals (V1–V3), template-disjointness and split hygiene
 (V4), identity truth via exact coefficient checks (V5), equation root
-counts via Sturm (V6). Final run: **0 hard failures** (`failures: []` in `results/validation_report.json`). The validator also emits 91 warnings, all of the form "too few clean points" in the V5 ground-truth audit (4 diff, 87 int). V5 coverage is diff 396/400, int 313/400, identity 400/400, and eq 400/400. These warnings mean the independent numerical check had too few clean sample points to decide a case. They are inconclusive, not correctness failures, and they are reported rather than omitted.not correctness failures).
-
-### 6.3 Comparison with v3's pilot
-
-The v3 pilot (100 instances, one seed, no splits, same-environment
-development) saturated every policy at 100% and could not discriminate.
-The v4 benchmark is 120× larger, template-disjoint, validated, with
-stress and chronological sections; early validation already shows
-discriminative spread: Table 4 gives direct-solve success by family on
-the IID test split, where easy families saturate and the hard equation
-family does not.
-
-**Table 4 — Direct-solve success rate by family, IID test split
-(discriminative check of the benchmark).**
-
-<!--TABLE:direct_iid_family-->
-
----
+counts via Sturm (V6). Final run: **0 hard failures** (`failures: []` in `results/validation_report.json`). The validator also emits 91 warnings, all of the form "too few clean points" in the V5 ground-truth audit (4 diff, 87 int). V5 coverage is diff 396/400, int 313/400, identity 400/400, and eq 400/400. These warnings mean the independent numerical check had too few clean sample points to decide a case. They are inconclusive, not correctness failures, and they are reported rather than omitted.
 
 ## 7. Experimental protocol
 
@@ -141,7 +120,7 @@ Frozen in `docs/EXPERIMENTAL_PROTOCOL.md` before confirmatory runs
 
 ### 7.1 Budgets and integrity rules
 
-Wall time per episode is 8 s for the non-LLM arms, 30 s for the four LLM arms, and 2 s in ablation A8. The LLM amendment (ADDENDUM A) was logged on 16 December 2026, before the confirmatory LLM runs, after a pilot LLM cell at 8 s produced 61% budget stops. The measured median LLM-call latency was 4.11 s, against an assumed 0.55–1.2 s. The pilot's partial output was deleted and was not analysed. The amendment was made after observing that pilot, so we disclose it as a post-observation change rather than present it as a fully pre-registered one. The 8 s cap was not raised for the non-LLM arms, where it binds in a few validation episodes (ucb1 6, bandit_only 6, contextual_ts 4, linucb 1, random 1); those episodes are counted as `budget` failures. Because the wall budget differs between the LLM and non-LLM arms, the cross-family comparisons are budget-heterogeneous; §10 discusses the consequence.
+Wall time per episode is 8 s for the non-LLM arms, 30 s for the four LLM arms, and 2 s in ablation A8. The LLM wall budget (ADDENDUM A) was set by an amendment logged on 16 December 2026, after a pilot LLM cell at 8 s produced 61% budget stops. The pilot's partial output was deleted and not analysed, so this is a post-observation change rather than a fully pre-registered one. The 8 s cap binds for the non-LLM arms in a few validation episodes (ucb1 6, bandit_only 6, contextual_ts 4, linucb 1, random 1); these count as `budget` failures. Because the wall budget differs between the LLM and non-LLM arms, the cross-family comparisons are budget-heterogeneous; §10 discusses the consequence.
 
 Other budgets: depth 4; 64 subgoals; 3 operator attempts per node; 5 s per leaf; at most 4 LLM calls and 4,000 tokens (prompt plus completion) per episode. A8 uses 2 s, depth 2, and 1 LLM call. Every episode writes `#META` (hash of the frozen prompt and policy seed) before any record. Records carry pid, family, status, policy, wall, nodes, tool calls, retries, LLM calls and tokens, operator trace, and depth. Resume is keyed on `.summary.json` per cell. Success means status `verified` only, so every other status is a non-success in the headline rate; abstention on instances flagged `supported=false` is reported separately as correct behaviour. No instance or test-split selection occurred after protocol freeze. Two resource clarifications were logged pre-hoc (resource matrix; memory-state persistence for retention), and one budget amendment (ADDENDUM A) is described above.
 
@@ -343,8 +322,8 @@ under this stream.
 5. **Matched subset.** The LLM arms cover only the diff and int families of the IID and OOD splits, as the protocol's positional rule specifies. Cross-arm comparisons on those splits must therefore use the matched values of Table 5b. The full-family IID and OOD rates of the LLM arms are not comparable with the non-LLM rates.
 6. **Ablation scope.** The six ablation arms and the first-500 subset are all `diff` instances. They characterize that family only.
 7. **Non-reproduced systems.** S&D-style analogue, AlphaIntegrator, and LADDER comparisons are qualitative or analogous, never numeric head-to-heads with their published scores. The analogue runs at T = 0.7 with staged fallback, as in the S&D default, and is not the original system.
-8. **Reward engineering.** λ = 0.01 time penalty is an engineering default (v3 §3), frozen before confirmatory runs, not tuned.
-9. **Solver timeouts inside a finalizer.** In two cells (`llm_bandit` stress and `llm_retrieval` validation), one leaf-solver timeout was raised inside a model finalizer and logged as "Exception ignored" rather than converted to a `budget` status. The affected episode may therefore be misclassified, at most once per cell (0.25% of the stress cell and 0.05% of the validation cell). The timer defect was fixed in `src/lasd/operators.py` (commit 7a7f789) before the later cells ran. The two cells were not rerun; the bound is stated here rather than assumed away.
+8. **Reward engineering.** λ = 0.01 time penalty is an engineering default, frozen before confirmatory runs, not tuned.
+9. **Solver timeouts inside a finalizer.** In two cells (`llm_bandit` stress and `llm_retrieval` validation), one leaf-solver timeout was logged as "Exception ignored" instead of a `budget` status. At most one episode per cell may be misclassified (0.25% of the stress cell and 0.05% of the validation cell). The defect was fixed before the later cells ran; the two cells were not rerun.
 10. **Single run for the retention experiment.** The retention experiment is one seed, one probe pass, with no confidence intervals (§9.1).
 11. **Quantitative context from related systems, and why those numbers could not be replicated here.** For orientation only (not comparable evaluations): S&D [34] reports performance/token Pareto results on five natural-language benchmarks; AlphaIntegrator [26] reports 87.3% integration accuracy vs SymPy 83.3%; external LADDER [41] reports ≈90% on the MIT Integration Bee after TTRL. None of these figures can be reproduced on the LASD benchmark, and ours cannot be read against theirs, because every relevant axis differs: different models (their frontier or RL-tuned setups vs our frozen 1.5B local model), different data (natural-language task suites or competition integrals vs template-generated symbolic expressions with template-disjoint splits), different budgets (open-ended compute vs the frozen wall and 4-call budgets of §7.1), and different correctness criteria (execution checks or exact match vs four-layer verified re-derivation). Two of the three systems also cannot be re-run at all: AlphaIntegrator releases no code, and LADDER's GRPO training pipeline is not specified for our environment; S&D's selection stage targets natural-language decomposition rather than typed symbolic operators. An honest replication would require re-implementing three systems from prose under conditions we cannot control, so we declare non-reproduction and restrict all cross-system statements to the qualitative scope comparison of Table 1.
 12. **Why the results look the way they do.** The observed pattern (near-ceiling in-distribution rates for direct and fixed strategies, small adaptation costs, online bandits that hold under shift while static selection degrades, an operator-independent equation family, and a stress split capped by unsupported-by-construction instances) follows from the design rather than from chance. The families are template-generated, so direct methods saturate in-distribution. Equation failures are dominated by per-leaf solver timeouts under the frozen budget (133 on IID, identical across arms), which no operator choice can remove. Static selection receives no shift feedback while bandit policies keep updating. The stress split is capped at 133/400 supported instances by construction. These explanations are bounded to this benchmark, this 1.5B model, and this hardware regime. The results are a map of where adaptation helps (robustness under shift) and where it cannot (budget walls, solver-limited families, unverifiable instances), not a universal ranking of decomposition strategies.
@@ -460,10 +439,7 @@ competing interests, AI-use disclosure).
 
 ## 15. References
 
-(Exactly the 41 audited references from v3 — `references/reference_audit
-.md`, 41/41 verified 15 Dec 2026; unchanged numbering. The full list is
-taken verbatim from `docs/MANUSCRIPT_v3_original_backup.md` at build
-time so in-text citation keys stay stable.)
+(All 41 references were web-verified on 15 Dec 2026.)
 
 ## 16. Appendix
 

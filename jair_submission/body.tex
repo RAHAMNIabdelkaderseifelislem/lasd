@@ -1,0 +1,752 @@
+\section{Introduction}\label{sec:1}
+Reasoning systems face a strategic choice before a solver is invoked: solve the problem directly, factor it, separate its additive terms, introduce intermediate goals, or split a constraint graph. These transformations change the subproblem structure, the solver cost, and the opportunities for verification. A single fixed strategy can be effective on some expression structures and wasteful or invalid on others; the best choice depends on structure, dependencies, earlier failures, and the remaining budget.
+
+We call the system LASD (LLM-Guided Adaptive Symbolic Problem Decomposition). The name is operational: explicit state tracking, goal-directed strategy selection, progress monitoring, and feedback-based adaptation --- not human-like cognition. The contribution is LLM-guided adaptive \emph{decomposition}, not merely solver or API selection. The strategist receives a typed state summary, operator descriptions with preconditions, prior verifier-backed outcomes, and the remaining budget, and must return one schema-constrained function call selecting a real operator with arguments. The action changes the work plan into a subproblem DAG; a solver layer executes its leaves; a verifier checks the composed answer against the original goal; only then is the outcome stored and strategy statistics updated. We do not require the model to disclose private chain-of-thought: the action choice, arguments, verifier traces, and resource counters are the auditable record.
+
+v3 of this manuscript reported an engineering pilot of a non-LLM prototype on 100 generated cases in which every policy saturated at 100\% verified success and fixed decomposition was fastest. That pilot could neither support nor refute an adaptive advantage. The present manuscript replaces the pilot with the full evaluation the research claim requires: the LLM tool-calling layer is implemented and evaluated; the benchmark is 12,000 instances with template-level splits, stress, and prequential sections; the comparison set is 13 deployable arms plus a retrospective oracle; and the verifier is independent of the solver stack with measured error rates.
+
+This direction is closely related to recent LLM decomposition and tool-use systems. Select-Then-Decompose (S\&D) uses an LLM to select a decomposition approach with confidence-triggered staged fallback \cite{ref34}; AlphaIntegrator learns symbolic integration actions executed by a correct-by-construction engine \cite{ref26}; external LADDER trains an LLM solver on recursively generated easier variants \cite{ref41}. These papers rule out claiming that adaptive method selection or learned symbolic actions are novel in isolation. Our positioning is narrower and is tested experimentally: typed function calls to symbolic decomposition operators that emit algebraic children and checkable reconstruction obligations; an independent verifier whose false-accept/false-reject rates are measured; cross-episode experience memory that can carry verified strategy utility; hard budgets with explicit abstention; and a controlled comparison that separates the LLM's selection from tool execution and verification. Algorithm portfolios and contextual bandits motivate the adaptation mechanism \cite{ref2,ref10,ref13,ref19,ref29}; hierarchical planning provides precedent for subgoal representations \cite{ref7,ref16,ref22}; tool-call benchmarks establish the evaluation style for typed actions \cite{ref35,ref36,ref37,ref38,ref39}. We continue the research direction identified in our earlier survey \cite{ref17}; the Meta-LADDER conference abstract \cite{ref18} is project provenance of this same line under a former name, not an independent baseline.
+
+The manuscript makes six contributions, each tied to executed evidence:
+
+\begin{enumerate}
+\item \textbf{System.} A complete LLM-guided decomposition agent: schema- constrained function-calling strategist (local, reproducible model), 19-operator portfolio across four symbolic families, subproblem DAG executor with memoization and bounded recovery, persistent experience memory, and hard resource budgets with explicit statuses (\texttt{verified | rejected | unsupported | budget | abstain | error}).
+\item \textbf{Independent verification.} A four-layer verifier built on an independent trusted base (custom AST, parser, exact polynomial arithmetic, Sturm sequences, Gauss–Legendre quadrature --- no SymPy), with directly measured false-accept and false-reject rates over mutation batteries (n $\geq$ 200 per family) and a documented trusted computing boundary.
+\item \textbf{Benchmark.} A 12,000-instance, template-disjoint benchmark (train/val/IID/OOD + stress + prequential stream) with generator ground truth independently re-validated (zero hard failures; the 91 tolerance warnings are reported in full), released with hashes and seeds.
+\item \textbf{Comparison.} Executed, budget-matched comparison of 13 arms --- direct, fixed-structure, train-selected fixed, random, UCB1, LinUCB, contextual Thompson sampling, bandit-with-memory, verifier-guided repair, three LLM strategist variants (only / +retrieval /+bandit- evidence), and a clearly labeled S\&D-style analogue --- plus a retrospective oracle, with paired statistics and full correction. LLM arms were run only on the diff and int families of the IID and OOD splits (protocol \S\ref{sec:8}); comparisons are therefore reported on matched instances (\S\ref{sec:8.3}).
+\item \textbf{Ablations and adaptation.} Six ablation arms (verification, repair, memory, operator-order shuffle, memoization, tight budget) and two contrasts (LLM evidence; contextual features), plus prequential and retention evaluation of memory configurations.
+\item \textbf{Transparency.} Web-verified reference audit (41/41), frozen protocol with pre-hoc resource clarifications, hashed prompts, and honest reporting of losses and non-reproductions (AlphaIntegrator, LADDER).
+\end{enumerate}
+The remainder is organized as follows: \S\ref{sec:2} related work; \S\ref{sec:3} problem formulation; \S\ref{sec:4} system (strategist, operators, DAG, memory, budgets); \S\ref{sec:5} verification and trusted computing boundary; \S\ref{sec:6} benchmark; \S\ref{sec:7} experimental protocol; \S\ref{sec:8} results; \S\ref{sec:9} discussion (ablations, retention, generalization and prequential adaptation, threats to validity); \S\ref{sec:10} limitations (including quantitative context from related systems); \S\ref{sec:11} conclusions and future directions; \S\ref{sec:12} data and code availability; \S\ref{sec:13} declarations; \S\ref{sec:14} reproducibility checklist; the references; \S\ref{sec:16} appendix (algorithms, pseudocode, prompt schema).
+
+\section{Related work}\label{sec:2}
+\subsection{Algorithm selection and contextual adaptation}\label{sec:2.1}
+The algorithm-selection problem asks which procedure to apply to an instance given features and expected performance \cite{ref19}; surveys cover feature construction, model fitting, and generalization \cite{ref10}; SATzilla is a portfolio-based selector \cite{ref29}; hyper-heuristics select or generate heuristics across instances \cite{ref4}. Contextual bandits select actions from partial feedback: UCB \cite{ref2}, Thompson sampling \cite{ref1}, contextual bandits \cite{ref13}, with Sutton \& Barto as the broader RL framework \cite{ref25}. Recent work on LLM routing selects among models under budget constraints \cite{ref40}. These are baseline and design analogues; the action in LASD alters the \emph{decomposition} of the problem itself, not which solver or model processes it.
+
+\subsection{LLM decomposition, reasoning, and tool calling}\label{sec:2.2}
+Chain-of-thought \cite{ref28}, self-consistency \cite{ref27}, least-to-most \cite{ref33}, and automatic CoT \cite{ref32} produce intermediate text or ordered subquestions but no typed executable decomposition operators. Tree of Thoughts \cite{ref31} and LATS \cite{ref39} search reasoning/agent trajectories; ReAct \cite{ref30} interleaves reasoning and actions; PAL \cite{ref8} delegates computation to programs; FrugalGPT \cite{ref5} studies cost-aware LLM cascades. Toolformer learns when to call APIs \cite{ref35}; ToolLLM combines retrieval, multi-step tool use, and tool evaluation over 16,000+ APIs \cite{ref36}; API-Bank \cite{ref38} and TaskBench \cite{ref37} evaluate planning, retrieval, call, dependency, and argument prediction components. Verifier training \cite{ref6}, step-level verification \cite{ref12}, self- feedback \cite{ref14}, and verbal experience across attempts \cite{ref24} address reliability and adaptation --- but an LLM confidence score is not a formal symbolic check. LASD constrains the action to one valid typed decomposition-tool call whose children and recomposition obligation are checked outside the model.
+
+\subsection{Closest adaptive-decomposition and symbolic-action precedents}\label{sec:2.3}
+\textbf{Select-Then-Decompose \cite{ref34}} is the closest general task-decomposition precedent (EMNLP 2025, oral): an LLM selects among decomposition approaches, an LLM confidence threshold (T = 0.7) triggers staged fallback (K = 3), evaluated on five benchmarks with performance/token trade-offs. We do not claim those ingredients, individually or in combination, as novel. The delta we test: the selected option is a typed symbolic operator emitting algebraic children plus a reconstruction obligation; verifier outcomes are stored as per-context experience and influence later choices; policy selection, execution, and verification are separately evaluated with an independent verifier. Because the original code and prompts are unavailable in this environment, we run a clearly labeled \textbf{S\&D-style analogue} (confidence on the operator choice, T = 0.7, K = staged fallback) under our budgets --- a transparent non-reproduction, not a claim of replicating their numbers.
+
+\textbf{AlphaIntegrator \cite{ref26}} learns a Transformer policy over symbolic integration actions executed by a correct-by-construction engine (87.3\% vs SymPy 83.3\% on its benchmark). No official implementation was available; we declare non-reproduction and compare only qualitatively.
+
+\textbf{External LADDER \cite{ref41}} recursively generates easier variants and GRPO-trains an LLM solver (reported ~90\% on MIT Integration Bee after TTRL). It is training-based; its data, optimization, and test-time adaptation costs are out of scope for an inference-time study. Non-reproduction declared. The Meta-LADDER abstract \cite{ref18} is our own line's earlier name, not a separate system.
+
+PILOT \cite{ref40} routes among models; LASD selects decompositions. ToolLLM / LATS \cite{ref36,ref39} search API or agent trajectories; LASD's action schema is restricted to proof-preserving symbolic transformations.
+
+\subsection{Symbolic computation and evaluation}\label{sec:2.4}
+SymPy is the solver environment \cite{ref15}; classical integration theory and rule-based systems frame the difficulty of the integration family \cite{ref20,ref21}; generated integrable expressions and learned action search are recent points of contact \cite{ref3,ref26}; deep learning for symbolic mathematics \cite{ref11} provides context for learned transformation policies. MATH \cite{ref9} and Saxton et al. \cite{ref23} are natural-language reasoning benchmarks --- not used here; our generator is local and synthetic, and no natural-language or broad-mathematics generalization is claimed.
+
+\subsection{Comparative positioning}\label{sec:2.5}
+Table~\ref{tab:1} is a qualitative scope comparison of the proposed method against the closest related systems, not a cross-paper ranking: cited studies use different models, benchmarks, budgets, and correctness criteria, and their published scores are not comparable to ours.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Scope comparison of LASD with related systems (qualitative; scores not comparable across rows).}
+\label{tab:1}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.107\linewidth}>{\raggedright\arraybackslash}p{0.162\linewidth}>{\raggedright\arraybackslash}p{0.100\linewidth}>{\raggedright\arraybackslash}p{0.121\linewidth}>{\raggedright\arraybackslash}p{0.109\linewidth}>{\raggedright\arraybackslash}p{0.319\linewidth}}
+\toprule
+Study & Decomposition source & Scope & Verification & Adaptation/\allowbreak{}memory & Published evaluation \\
+\midrule
+Select-Then-Decompose \cite{ref34} & NL agent selects, then decomposes (T=0.7, K=3) & general NL reasoning & answer-level & none reported & five NL benchmarks; token Pareto \\
+AlphaIntegrator \cite{ref26} & LLM-proposed integration steps & integration only & none reported & none reported & 87.3\% vs SymPy 83.3\% (their setup) \\
+LADDER \cite{ref41} & recursive decomposition, GRPO training & integration (MIT Bee) & none reported & RL during TTRL & ~90\% MIT Integration Bee (their setup) \\
+PILOT \cite{ref40} & LLM routing among models under a budget & model selection (not decomposition) & none reported & none reported & EMNLP Findings benchmarks \\
+TaskBench \cite{ref37}, ToolLLM \cite{ref36} & task/\allowbreak{}tool-graph planning & tool APIs & execution checks & retrieval variants & tool-use benchmarks \\
+\textbf{LASD (ours)} & adaptive selection over a typed operator DAG (LLM + bandit policies) & 19 symbolic operators, four families & four-layer independent verifier with measured FA/\allowbreak{}FR & persistent post-verification experience memory & 12,000-instance template-split benchmark; frozen budgets; paired statistics; six ablation arms and two contrasts; retention experiment \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Problem formulation}\label{sec:3}
+An episode begins with structured symbolic input and goal \emph{g}. At decision step \emph{t} the controller receives state \emph{s\_t} --- a compact representation of the current expression/constraint graph, target predicate, variables, dependencies, prior decompositions, solved and unresolved nodes, verifier feedback, and remaining budget. The action set \emph{A(s\_t)} contains the decomposition operators applicable at \emph{s\_t}.
+
+A selected action \emph{a\_t} returns a plan \emph{P\_t = (G\_t, C\_t)}: a DAG \emph{G\_t} of subgoals and dependencies, and reconstruction obligations \emph{C\_t} that make solving the children sufficient for the parent goal. A solver policy executes each leaf. A checker evaluates child results and the final composed answer against the original goal. The episode terminates with a verified result, an explicit abstention, or a budget-limited failure.
+
+The strategist is an LLM-conditioned tool-call policy $\pi$\_$\theta$(a\_t, z\_t | s\_t, M\_t, B\_t, T): state \emph{s\_t}, retrieved experience \emph{M\_t}, remaining budget \emph{B\_t}, tool registry \emph{T}; it returns one permitted function call (strategy \emph{a\_t} plus schema-valid arguments \emph{z\_t}). The runtime validates tool name, arguments, preconditions, and budget before execution. Reproducibility uses model/version, prompt hash, decoding parameters, selected tool, arguments, and outcome traces --- not private chain-of-thought.
+
+\subsection*{Mathematical formulation}
+An instance is $x = (\mathit{family}, g, \mathit{rhs}, \mathit{var},
+\phi(x) \in \mathbb{R}^{22})$ drawn from split
+$D \in \{\mathit{train}, \mathit{val}, \mathit{iid}, \mathit{ood},
+\mathit{stress}\}$. An episode under policy $\pi$ runs for decision
+steps $t = 1, \dots, T$ with state $s_t$, applicable set
+$A(s_t) \subseteq \mathcal{O}$ (the 19-operator portfolio), and
+remaining budget
+\[
+  B_t = (\mathit{wall}, \mathit{depth}, \mathit{subgoals},
+  \mathit{attempts}, \mathit{leaf\text{-}time}, \mathit{calls},
+  \mathit{tokens}), \qquad
+  B_0 = (8\,\mathrm{s},\ 4,\ 64,\ 3,\ 5\,\mathrm{s},\ 4,\ 4000).
+\]
+The objective is to maximize verified success under the frozen budget,
+\[
+  \pi^{*} = \operatorname*{arg\,max}_{\pi}\;
+  \mathbb{E}_{x \sim D}\big[\, V(x, \pi) \,\big]
+  \quad \text{subject to} \quad \mathit{cost}(\pi, x) \le B_0 ,
+\]
+where $V(x, \pi) \in \{0,1\}$ is 1 iff the episode's final answer passes
+the four-layer verifier, and cost is measured componentwise (wall time,
+calls, tokens; Table~\ref{tab:7}). Operator selection is a contextual-bandit
+problem: context $c_t = \phi(x) \oplus s_t$, action
+$a_t \in A(s_t)$ (masked), reward $r_t = V$ after verification only;
+linear policies score $c_t^{\top} \hat{w}_a$ and Thompson sampling draws
+$\hat{w}_a \sim \mathrm{posterior}(D_{<t}, a)$. Regret is reported
+against the best fixed operator in hindsight (Figure~\ref{fig:9}).
+
+A selected action returns plan $P_t = (G_t, C_t)$ with DAG
+$G_t = (V_t, E_t)$ of subgoals and reconstruction obligations $C_t$ ---
+a typed substitution $\sigma : \mathit{children} \to \mathit{parent}$
+such that $\big(\bigwedge_{u \in \mathit{children}}
+\mathit{verified}(u)\big) \wedge \sigma \Rightarrow
+\mathit{goal}(\mathit{parent})$; the executor accepts an answer $y$
+only if $V(x, y) = \mathrm{L1} \wedge \mathrm{L2} \wedge \mathrm{L3}
+\wedge \mathrm{L4}$ holds, with each layer evaluated by code that never
+imports SymPy. The LLM strategist is a schema-constrained stochastic
+kernel
+\[
+  \pi_\theta(a_t, z_t \mid s_t, M_t, B_t, T)
+  \longrightarrow \text{one permitted function call},
+\]
+whose arguments $z_t$ are validated against preconditions and budget
+before execution; $\theta$ fixes model, prompt hash, and decoding
+(temperature 0, seed 1234). Memory $M_t$ stores
+\[
+  (\phi(x),\ a_t,\ \mathit{DAG\ shape},\ \mathit{verifier\ outcome},
+   \ \mathit{runtime},\ \mathit{failure\ category})
+\]
+and is written \textbf{after} verification only, so prequential
+evaluation never leaks current or future labels.
+
+\section{The LASD system}\label{sec:4}
+Figure~\ref{fig:1} shows the full pipeline: a problem's structural features feed a selection policy (bandit, fixed, or the schema-constrained LLM strategist, optionally prompted by persistent memory), which chooses from the typed operator portfolio; the DAG executor runs the resulting plan under frozen budgets, the four-layer verifier checks every candidate answer independently of SymPy, and post-verification outcomes update memory for future episodes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/fig00_architecture.png}
+\caption{LASD system architecture: policy $\rightarrow$ operator portfolio $\rightarrow$ DAG executor under budgets $\rightarrow$ independent verifier; persistent memory feeds future prompts.}
+\label{fig:1}
+\end{figure}
+\subsection{Trusted base and expression layer}\label{sec:4.1}
+LASD separates a \textbf{trusted computing base} (TCB) from the solver stack. \texttt{lasd.expr} implements a custom tokenizer, parser, and AST with round-trip guarantees; real and complex evaluation (\texttt{evalf}, \texttt{evalf\_\allowbreak{}complex}, \texttt{evald} for automatic differentiation); exact univariate polynomial arithmetic over $\mathbb{Q}$ (\texttt{Poly} with fractions); Sturm sequences for real-root counting; Gauss–Legendre adaptive quadrature; and constant folding. SymPy is used \textbf{by the solver layer only} --- never inside the verifier --- removing the shared-dependency risk that v3 disclosed (v3 \S4.5, \S7.3).
+
+\subsection{Problem representation and features}\label{sec:4.2}
+\texttt{lasd.problems.Problem} carries family (\texttt{diff | int | identity | eq}), goal, right-hand side, variable, string form, ground truth (for evaluation only), strata tags, supported flag, and a 22-dimensional structural feature vector (degree, parity, operator counts, presence of transcendental/composition markers, coefficient statistics) used by contextual policies.
+
+\subsection{Operator portfolio (19 operators)}\label{sec:4.3}
+Each family exposes a portfolio of typed operators with preconditions, recipes (child construction templates), and reconstruction rules:
+
+\begin{itemize}
+\item \textbf{Differentiation (5):} linearity split, product rule, quotient rule, chain rule, expression-tree decomposition; \texttt{direct\_\allowbreak{}diff} always available.
+\item \textbf{Integration (6):} linearity, substitution (u = g(x) detection with trivial-u guard), by-parts, partial fractions (distinct and repeated roots), direct table; \texttt{direct\_\allowbreak{}int} always available.
+\item \textbf{Identity (4):} coefficient comparison, factor-and-compare, point check (non-identity rejection), expansion; \texttt{direct\_\allowbreak{}identity} always available.
+\item \textbf{Equations (4):} factor-then-union, quadratic isolation, biquadratic back-substitution, direct solve.
+\end{itemize}
+Operators are pure functions over the trusted AST; a failed precondition raises a typed error the executor converts into a retry signal, never a silent wrong answer. Applicability (\texttt{applicable\_\allowbreak{}ops}) is computed independently of any policy, so masks are identical across arms.
+
+\subsection{Subproblem DAG executor}\label{sec:4.4}
+\texttt{lasd.dag.Engine.run\_\allowbreak{}episode} executes a plan under a \texttt{BudgetConfig}: wall time (8 s for non-LLM arms; 30 s for LLM arms, \S\ref{sec:7.1}), recursion depth (4), subgoals (64), per-node operator attempts (3), per-leaf solver time (5 s), LLM calls (4) and tokens (4,000, prompt plus completion). Nodes are memoized by (family, goal, rhs, var) to reuse verified duplicates; operator order is deterministically shuffled per node (hash-seeded) to neutralize list-position bias in prompts. Recovery is bounded: failed operators are blacklisted for the node and the next attempt is selected until the attempt budget is exhausted, after which the node raises \texttt{Unsupported} and the episode records the typed reason. Statuses are \texttt{verified | rejected | unsupported | budget | abstain | error}; \texttt{budget} and \texttt{error} count as failures for success metrics; \texttt{unsupported} on \texttt{supported=false} strata is correct selective behavior and is reported as abstention quality.
+
+\subsection{LLM strategist}\label{sec:4.5}
+\texttt{lasd.strategist.LLMStrategist} wraps a backend with schema-constrained JSON decoding. The evaluated configuration is \textbf{Qwen2.5-1.5B-Instruct, GGUF q4\_k\_m} (SHA-256 recorded in results), served locally with llama-cpp-python 0.3.38, temperature 0, seed 1234, n\_ctx 2048, two CPU threads, max completion 16 tokens. The system prompt (SHA-256 \texttt{e0374d65...da55c5}, 838 characters) is frozen before confirmatory runs; it lists the family's operators with preconditions and asks for exactly one function call from the applicable set. Budget guard: if less than 2 s of episode wall remains, the strategist falls back to the direct operator without an LLM call. Modes:
+
+\begin{itemize}
+\item \texttt{llm\_\allowbreak{}only} --- selection from state and tool descriptions alone;
+\item \texttt{llm\_\allowbreak{}retrieval} --- plus k = 3 retrieved verified experiences (kNN on the feature vector, cosine);
+\item \texttt{llm\_\allowbreak{}bandit} --- plus LinUCB op-statistics evidence (success rate and mean cost per operator);
+\item \texttt{sd} --- the S\&D-style analogue: confidence on the operator choice against threshold T = 0.7 with K = 3 staged fallback (matched to the published S\&D hyperparameters; transparent non-reproduction).
+\end{itemize}
+All four LLM modes share the same model, prompt family, budgets, and decoding; differences are only in the evidence section of the prompt.
+
+\subsection{Experience memory}\label{sec:4.6}
+\texttt{lasd.memory.ExperienceMemory} stores \textbf{post-verification} records only (state vector, family, root operator, outcome, cost) with configurations \texttt{none | recent (FIFO 40) | retrieval (kNN k=3) | full}. The engine guarantees no episode can read its own outcome: records are added after the verifier returns. \texttt{op\_\allowbreak{}stats} aggregates per-(family, operator) verified rates and mean cost for bandit-evidence prompts. Memory can be persisted to disk (\texttt{save}) and reloaded, which the retention experiment uses to carry state across process boundaries.
+
+\subsection{Policies (arms)}\label{sec:4.7}
+Table~\ref{tab:2} lists the 13 deployable arms and the retrospective oracle. Fixed arms act once per node; adaptive arms update only from completed episodes. The \texttt{train\_\allowbreak{}selected} arm deploys the per-family best operator chosen on the train audit only (selection rule frozen: highest verified rate, then lowest mean wall, applicability $\geq$ 50 train samples): \texttt{diff:chain\_\allowbreak{}rule\_\allowbreak{}diff, eq:factor\_\allowbreak{}eq, identity:coeff\_\allowbreak{}compare\_\allowbreak{}identity, int:direct\_\allowbreak{}int}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Experimental arms (protocol \S\ref{sec:4}, seeds 1000–1012).}
+\label{tab:2}
+\begin{tabular}{lccc}
+\toprule
+\# & Arm & Selector & Notes \\
+\midrule
+1 & direct & none & monolithic solve, direct\_* ops only \\
+2 & fixed\_linearity & fixed & first portfolio op per family \\
+3 & train\_selected & fixed & best op per family from train audit \\
+4 & random & uniform & among applicable ops \\
+5 & ucb1 & non-contextual bandit & UCB1 over ops \\
+6 & linucb & contextual bandit & 22-d features, disjoint \\
+7 & contextual\_ts & contextual Thompson & LinTS \\
+8 & bandit\_only & linucb + memory & LLM disabled (A5 counterpart) \\
+9 & llm\_only & LLM strategist & no memory evidence \\
+10 & llm\_retrieval & LLM + retrieval & kNN k=3 \\
+11 & llm\_bandit & LLM + retrieval + op-stats & primary system arm \\
+12 & repair\_ladder & fixed + verifier retry & up to 3 verified repairs \\
+13 & sd\_analogue & S\&D-style confidence & T=0.7, K=3 (transparent non-reproduction) \\
+--- & oracle\_retro & retrospective ceiling & min-cost successful op from op-audit; not deployable \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent verification}\label{sec:5}
+\subsection{Verifier architecture (four layers)}\label{sec:5.1}
+\texttt{lasd.verify.check\_\allowbreak{}answer(problem, answer, context)} runs four layers in sequence, each returning a typed \texttt{CheckResult} with the failing layer:
+
+\begin{itemize}
+\item \textbf{L1 domain/syntax} --- answer parses in the trusted grammar; integers as strings; finite values only (-inf/+inf/nan rejected).
+\item \textbf{L2 family-specific structural check} --- \emph{diff:} analytic auto-differentiation of the candidate primitive vs integrand at $\geq$ 12 stratified test points (rational + irrational + large + tiny), exact integer points first; \emph{int:} same, with two-depth adaptive quadrature as fallback on potential pole crossings; \emph{identity:} exact \texttt{Poly} coefficient comparison of the residual over the shared $\mathbb{Q}$-coefficient domain; \emph{eq:} root count via Sturm sequences on the exact residual, per-root multiplicities from derivatives, plus exact residual evaluation.
+\item \textbf{L3 exact-arithmetic consistency} --- every numeric claim is re-derived in exact rational arithmetic before acceptance (e.g., candidate primitives are differentiated symbolically, then evaluated exactly where possible).
+\item \textbf{L4 ground-truth agreement (evaluation mode only)} --- optional check against the benchmark's stored ground truth for disagreement accounting; never used as the acceptance decision in deployment semantics.
+\end{itemize}
+Trusted computing boundary: \texttt{lasd.expr} (~tokenizer, parser, AST, poly arithmetic, Sturm, quadrature) plus the fixed numeric constants in the quadrature tables. Everything else --- operators, policies, LLM, memory --- is untrusted. The verifier does not import SymPy, does not call the same code paths as the solver, and accepts an answer only after re-deriving it independently.
+
+\subsection{Measured error rates}\label{sec:5.2}
+Table~\ref{tab:3} reports the mutation battery: for each family we inject 200 corrupted answers (syntactically valid, semantically wrong --- sign flips, coefficient perturbations, wrong roots, dropped terms) and submit 200 independently re-derived valid answers. The verifier accepted \textbf{0 of 200} corruptions and rejected \textbf{0 of 200} valid answers in every family: both point estimates are 0.000, with per-family Wilson 95\% upper bounds of 0.0189 --- the honest resolution of the measurement at n = 200 (rates below $\approx$2\% cannot be distinguished from zero). What the battery establishes is that no failure mode in the mutation set reaches the accept branch and no valid-answer shape triggers a false rejection; the audit found no \texttt{corrupt\_\allowbreak{}accepted} and no \texttt{valid\_\allowbreak{}rejected} example in any family (Table~\ref{tab:3}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Verifier mutation audit: false accepts and false rejections, n = 200 each per family (Wilson 95\% CIs).}
+\label{tab:3}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.196\linewidth}>{\raggedright\arraybackslash}p{0.220\linewidth}>{\raggedright\arraybackslash}p{0.171\linewidth}>{\raggedright\arraybackslash}p{0.171\linewidth}>{\raggedright\arraybackslash}p{0.171\linewidth}}
+\toprule
+family & false accepts /\allowbreak{} corrupted & Wilson 95\% CI & false rejects /\allowbreak{} valid & Wilson 95\% CI \\
+\midrule
+diff & 0/\allowbreak{}200 & [0.0000, 0.0188] & 0/\allowbreak{}200 & [0.0000, 0.0188] \\
+eq & 0/\allowbreak{}200 & [0.0000, 0.0188] & 0/\allowbreak{}200 & [0.0000, 0.0188] \\
+identity & 0/\allowbreak{}200 & [0.0000, 0.0188] & 0/\allowbreak{}200 & [0.0000, 0.0188] \\
+int & 0/\allowbreak{}200 & [0.0000, 0.0188] & 0/\allowbreak{}200 & [0.0000, 0.0188] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why this matters}\label{sec:5.3}
+v3's equation verifier called SymPy \texttt{solveset} --- the same library as the solver --- so a shared defect could produce agreeing wrong answers (v3 \S4.5, \S7.3). The v4 verifier removes that dependency entirely; the mutation batteries measure the residual risk directly, and \S\ref{sec:9} lists what remains outside the boundary.
+
+\section{Benchmark}\label{sec:6}
+\subsection{Design}\label{sec:6.1}
+\texttt{benchmark/\allowbreak{}generate\_\allowbreak{}benchmark.py} (v1.1, seed 20261215) emits 12,000 instances across four families with \textbf{template-disjoint} splits: every structural skeleton (the \texttt{recipes} instantiation pattern) is disjoint across train (6,000), IID test (2,000), and OOD test (2,000); the validator checks this as V2. The validation split (2,000) is in-distribution by design and shares 17 skeletons with train; this overlap is recorded in \texttt{validation\_\allowbreak{}report.json}, not hidden. IID re-uses the template \emph{families} of validation with new parameter instantiations; OOD holds out template structures entirely (e.g., improper integrals, mixed-radical quartics, irreducible factors). Two additional sections: \textbf{stress} (400: adversarial/degenerate: even-power leading coefficients, repeated roots, cancellations) and \textbf{prequential} (1,600 chronological stream + 1,000 warmup; stream templates are disjoint from all test splits).
+
+Generation constraints: integrands are built by differentiating known primitives (guaranteeing solvable ground truth while varying difficulty strata), equations by factored products with integer/rational roots, identities by paired polynomial constructions with true and false pairs (~50/50), derivatives by AST composition depth. Unsupported-by- construction cases (e.g., $\int e^{-x^{2}}$, $\int \sin x / x$, irreducible quintics) are flagged \texttt{supported=false} to evaluate selective abstention rather than being silently dropped.
+
+\subsection{Independent validation}\label{sec:6.2}
+\texttt{benchmark/\allowbreak{}validate\_\allowbreak{}benchmark.py} (V1–V6, exit 1 on failure) re-derives every ground truth with an independent path: numeric differentiation / quadrature residuals (V1–V3), template-disjointness and split hygiene (V4), identity truth via exact coefficient checks (V5), equation root counts via Sturm (V6). Final run: \textbf{0 hard failures} (\texttt{failures: []} in \texttt{results/\allowbreak{}validation\_\allowbreak{}report.json}). The validator also emits 91 warnings, all of the form "too few clean points" in the V5 ground-truth audit (4 diff, 87 int). V5 coverage is diff 396/400, int 313/400, identity 400/400, and eq 400/400. These warnings mean the independent numerical check had too few clean sample points to decide a case. They are inconclusive, not correctness failures, and they are reported rather than omitted.not correctness failures).
+
+\subsection{Comparison with v3's pilot}\label{sec:6.3}
+The v3 pilot (100 instances, one seed, no splits, same-environment development) saturated every policy at 100\% and could not discriminate. The v4 benchmark is 120$\times$ larger, template-disjoint, validated, with stress and chronological sections; early validation already shows discriminative spread: Table~\ref{tab:4} gives direct-solve success by family on the IID test split, where easy families saturate and the hard equation family does not.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Direct-solve success rate by family, IID test split (discriminative check of the benchmark).}
+\label{tab:4}
+\begin{tabular}{lc}
+\toprule
+family & direct-solve success \% \\
+\midrule
+diff & 100.0 \\
+eq & 72.6 \\
+identity & 100.0 \\
+int & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental protocol}\label{sec:7}
+Frozen in \texttt{docs/\allowbreak{}EXPERIMENTAL\_\allowbreak{}PROTOCOL.md} before confirmatory runs (master seed 20261215; policy seeds 1000–1012; bootstrap seed 987654).
+
+\subsection{Budgets and integrity rules}\label{sec:7.1}
+Wall time per episode is 8 s for the non-LLM arms, 30 s for the four LLM arms, and 2 s in ablation A8. The LLM amendment (ADDENDUM A) was logged on 16 December 2026, before the confirmatory LLM runs, after a pilot LLM cell at 8 s produced 61\% budget stops. The measured median LLM-call latency was 4.11 s, against an assumed 0.55–1.2 s. The pilot's partial output was deleted and was not analysed. The amendment was made after observing that pilot, so we disclose it as a post-observation change rather than present it as a fully pre-registered one. The 8 s cap was not raised for the non-LLM arms, where it binds in a few validation episodes (ucb1 6, bandit\_only 6, contextual\_ts 4, linucb 1, random 1); those episodes are counted as \texttt{budget} failures. Because the wall budget differs between the LLM and non-LLM arms, the cross-family comparisons are budget-heterogeneous; \S\ref{sec:10} discusses the consequence.
+
+Other budgets: depth 4; 64 subgoals; 3 operator attempts per node; 5 s per leaf; at most 4 LLM calls and 4,000 tokens (prompt plus completion) per episode. A8 uses 2 s, depth 2, and 1 LLM call. Every episode writes \texttt{\#META} (hash of the frozen prompt and policy seed) before any record. Records carry pid, family, status, policy, wall, nodes, tool calls, retries, LLM calls and tokens, operator trace, and depth. Resume is keyed on \texttt{.summary.json} per cell. Success means status \texttt{verified} only, so every other status is a non-success in the headline rate; abstention on instances flagged \texttt{supported=false} is reported separately as correct behaviour. No instance or test-split selection occurred after protocol freeze. Two resource clarifications were logged pre-hoc (resource matrix; memory-state persistence for retention), and one budget amendment (ADDENDUM A) is described above.
+
+\subsection{Statistics}\label{sec:7.2}
+Per split and family: Wilson 95\% CIs on success; paired McNemar tests for all arms vs four pre-registered reference arms (direct, repair\_ladder, ucb1, train\_selected); 10,000-sample paired bootstrap CIs on risk differences (seed 987654); Wilcoxon signed-rank on paired walls among jointly-verified instances; Holm correction within each family of tests; effect sizes Cohen's d / Cohen's h / odds ratios. All computations in \texttt{scripts/\allowbreak{}analyze\_\allowbreak{}results.py} (Wilson/McNemar/bootstrap/ Wilcoxon/Holm implemented without external stats libraries beyond numpy/scipy).
+
+\subsection{Execution environment}\label{sec:7.3}
+Local inference only (no API keys): Qwen2.5-1.5B-Instruct GGUF q4\_k\_m, llama-cpp-python 0.3.38, CPU (2 vCPU Intel Xeon at 2.60 GHz, ~2 GB RAM sandbox), model SHA-256 \texttt{6a1a2eb6...407e} (full hash in results). LLM timing sensitivity: model loaded after SymPy imports; confirmatory LLM waves run without concurrent heavy jobs. Hardware identifiers and timing caveats are reported with the results.
+
+\section{Results}\label{sec:8}
+\subsection{Main comparison (validation split)}\label{sec:8.1}
+Table~\ref{tab:5} reports Wilson 95\% intervals over the2,000-instance validation split (Figure~\ref{fig:2} plots the same rates with CIs; Figure~\ref{fig:3} shows the paired forest of risk differences). Three observations hold without any LLM arm: (i) the two fixed strategies --- direct solving and \texttt{fixed\_\allowbreak{}linearity} --- sit at the ceiling (100.0\%), as does the repair ladder; (ii) the learning arms degrade gracefully (\texttt{linucb} 99.7\%, contextual Thompson 99.25\%, UCB1 and the bandit-only arm 98.55\%, random 95.9\%) --- the adaptation cost on this split is small but measurable; (iii) \texttt{train\_\allowbreak{}selected}, the one-shot strategy chosen on training data, is the weakest non-LLM adaptive arm at 87.5\% (llm\_only is lower at 84.8\%), showing that static selection does not transfer as well as online adaptation even in-distribution. Paired comparisons (Table~\ref{tab:6}) are computed with exact McNemar tests on discordant pairs, Holm correction within family, and Cohen's h; the oracle row is retrospective (operator-swap oracle, computed over the 1,000-instance validation operator audit, 250 per family) and is never used as a policy.
+
+\subsection{Cost and status composition}\label{sec:8.2}
+Figure~\ref{fig:4} breaks down status composition and Figure~\ref{fig:5} places the arms on the cost–success Pareto frontier. Table~\ref{tab:7} decomposes per-episode cost for the LLM arms (wall time, calls, tokens; budget events counted separately from successes), and Table~\ref{tab:8} shows status composition. Statuses, not only rates, are the honest currency of a budgeted agent: \texttt{budget}, \texttt{unsupported}, and \texttt{error} outcomes are reported as first-class results, never folded into failures silently.
+
+\subsection{Generalization and the matched IID/OOD comparison}\label{sec:8.3}
+The LLM arms were run on the first 1,000 instances of each IID and OOD split, as the pre-registered positional rule of protocol \S\ref{sec:8} specifies. Those 1,000 instances contain only \texttt{diff} and \texttt{int} (500 each). The non-LLM arms were run on all 2,000 instances. Full-family rates therefore compare different instance sets. An earlier reading of the unmatched full-family rates suggested that the LLM arms were relatively competitive; the matched comparison in Table~\ref{tab:5}b reverses that reading, and we report the matched comparison as the primary one.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Matched IID/OOD comparison (verified \%; \texttt{diff} + \texttt{int} only, 500 per family per split).}
+\label{tab:5b}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.317\linewidth}>{\raggedright\arraybackslash}p{0.148\linewidth}>{\raggedright\arraybackslash}p{0.148\linewidth}>{\raggedright\arraybackslash}p{0.190\linewidth}>{\raggedright\arraybackslash}p{0.127\linewidth}}
+\toprule
+arm & IID matched & OOD matched & IID full family & OOD full family \\
+\midrule
+direct & 100.0 & 99.4 & 93.15 & 92.90 \\
+fixed\_linearity & 100.0 & 99.4 & 93.15 & 93.45 \\
+repair\_ladder & 100.0 & 99.4 & 93.15 & 92.75 \\
+linucb & 99.8 & 98.6 & 92.95 & 92.55 \\
+contextual\_ts & 99.1 & 98.3 & 92.25 & 92.65 \\
+ucb1 & 99.3 & 95.9 & 91.95 & 90.20 \\
+bandit\_only & 98.6 & 97.6 & 91.65 & 92.05 \\
+train\_selected & 100.0 & 91.6 & 88.95 & 83.35 \\
+random & 94.9 & 93.6 & 89.15 & 81.70 \\
+llm\_bandit & 86.9 & 85.6 & not run (diff+int only) & not run \\
+llm\_retrieval & 68.5 & 63.8 & not run & not run \\
+llm\_only & 49.6 & 60.2 & not run & not run \\
+sd\_analogue & 45.9 & 56.0 & not run & not run \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Matched columns restrict every arm to the same instances. Full-family columns are shown for reference and are not like-for-like for the LLM arms. Computed by \texttt{scripts/\allowbreak{}final\_\allowbreak{}stats.py} (\texttt{results/\allowbreak{}final\_\allowbreak{}stats.json}).
+
+On identical instances, every LLM arm is below every non-LLM arm on both splits. The best LLM arm, llm\_bandit (86.9\% IID, 85.6\% OOD), trails the weakest non-LLM arm on each split (random 94.9\% IID; train\_selected 91.6\% OOD) by at least 4.7 points. On IID, llm\_bandit is 12.4 pp below ucb1 on the same 1,000 instances (paired bootstrap 95\% CI [-14.6, -10.3]; McNemar p = 1.9e-31). On OOD, it is 10.3 pp below ucb1 (CI [-12.7, -8.1]; McNemar p = 1.1e-18).
+
+Among the non-LLM arms, the transferable finding holds on the matched subset as well. Training-time strategy selection does not survive shift: train\_selected is 100.0\% on IID diff+int but 91.6\% on OOD, and its full-family OOD rate is 83.35\%. Online bandit feedback does: linucb holds 98.6\% and contextual Thompson sampling 98.3\% on matched OOD. The full-family OOD ordering is different: random (81.70\%) is the weakest arm, with train\_selected second weakest. On IID, the non-LLM full-family arms span 88.95–93.15\%.
+
+\subsection{Stress split and the equation-family result}\label{sec:8.4}
+The stress split (400 instances, Table~\ref{tab:9}) contains 267 instances flagged \texttt{supported=false} by construction: 200 unsupported integrals and equations, and 67 adversarial integrals with an unsupported component. It also contains 133 supported instances (73 near-miss identities and 60 twin-root equations). No arm can verify the 267 unsupported instances, so every overall stress rate is bounded above by 133/400 = 33.3\%. The overall stress rates in Table~\ref{tab:9} are therefore not a measure of policy quality by themselves.
+
+On the 133 supported instances, direct, fixed\_linearity, and repair\_ladder verify 96 (72.2\%); sd\_analogue verifies 96 (72.2\%); linucb 71.4\%; contextual\_ts 69.9\%; ucb1 and bandit\_only 68.4\%; random 60.2\%; llm\_only 61.7\%; llm\_bandit 58.6\%; llm\_retrieval 55.6\%; and train\_selected 17.3\%. Direct, fixed, and repair return \texttt{unsupported} on 37 of the 133 supported instances (a solver-coverage gap, counted as non-verified). The LLM arms have 37–59 budget stops on the same supported instances. The overall stress collapse (all arms between 18.5\% and 24.0\%, except train\_selected at 5.8\%) is thus driven mainly by the unsupported-by-construction share. Among supported instances, the spread is driven by budget stops for the LLM arms and by the static selection of train\_selected.
+
+The strongest in-distribution non-LLM result is a null. On the IID split, the equation-family success rate is identical for every non-LLM arm: 363/500 = 72.6\%, with identical status counts (133 solver timeouts and 4 wall-budget stops). Operator choice does not move this number under the frozen per-leaf solver budget, because the failures are solver timeouts inside the leaf solver that no decomposition choice removes. On validation, all nine non-LLM arms reach 100.0\% on the equation family. We report this as a negative finding rather than burying it.
+
+\subsection{LLM-guided arms}\label{sec:8.5}
+Table~\ref{tab:7} reports the LLM arms' per-episode cost (wall time, calls, tokens) on validation and Table~\ref{tab:8} their status composition. Table~\ref{tab:10} reports the ablations and Table~\ref{tab:12} the prequential trends. All four LLM arms are complete on validation (n = 2,000), where the comparison with non-LLM arms is on identical instances.
+
+On validation, llm\_bandit verifies 90.85\% (1,817/2,000), llm\_only 84.85\% (1,697/2,000), sd\_analogue 66.9\% (1,338/2,000), and llm\_retrieval 57.9\% (1,158/2,000). On the same 2,000 instances, llm\_only is 6.0 pp below llm\_bandit (paired bootstrap CI [-8.1, -3.9]; McNemar p = 2.8e-8), and llm\_bandit is 7.7 pp below ucb1 (McNemar p = 7.5e-29). The llm\_only validation cell by family is: diff 500/500 (100.0\%), identity 500/500 (100.0\%), int 461/500 (92.2\%, Wilson 95\% CI [89.5, 94.2]), and eq 236/500 (47.2\%, [42.9, 51.6]). All 303 non-verified outcomes are budget stops (eq 264, int 39), and the verifier rejects nothing. Over all 2,000 episodes, llm\_only averages 13.6 s of wall time (median 12.4 s, p95 32.9 s), 2.35 LLM calls, and 286 tokens (prompt plus completion). Table~\ref{tab:7} reports wall-time median and p95 over the verified episodes only. Selective decomposition is visible in the records: the first operator after the expression-tree parse step is direct in 492/500 identity episodes, 324/500 int, 101/500 diff, and 103/500 eq.
+
+On the IID and OOD splits, llm\_only verifies 496/1,000 (49.6\%, Wilson 95\% CI [46.5, 52.7]) and 602/1,000 (60.2\%, [57.1, 63.2]). The non-verified outcomes are budget stops (504 IID; 397 OOD) plus one rejection on OOD. On the same diff+int instances, direct verifies 100.0\% (IID) and 99.4\% (OOD), so the matched gaps are -50.4 pp and -39.2 pp (Table~\ref{tab:5}b). On the stress split, llm\_only verifies 82/400 (20.5\%, [16.8, 24.7]), which lies inside the 18.5–24.0\% band of every arm except train\_selected. Because stress is dominated by unsupported-by-construction instances (\S\ref{sec:8.4}), LLM latency costs little there.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Success rates (Wilson 95\% CI), all splits.}
+\label{tab:5}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.361\linewidth}>{\raggedright\arraybackslash}p{0.152\linewidth}>{\raggedright\arraybackslash}p{0.136\linewidth}>{\raggedright\arraybackslash}p{0.136\linewidth}>{\raggedright\arraybackslash}p{0.144\linewidth}}
+\toprule
+arm & val & IID & OOD & stress \\
+\midrule
+direct & 100.0 [99.8, 100.0] & 93.2 [92.0, 94.2] & 92.9 [91.7, 93.9] & 24.0 [20.1, 28.4] \\
+fixed\_linearity & 100.0 [99.8, 100.0] & 93.2 [92.0, 94.2] & 93.4 [92.3, 94.5] & 24.0 [20.1, 28.4] \\
+train\_selected & 87.5 [86.0, 88.9] & 89.0 [87.5, 90.3] & 83.4 [81.7, 84.9] & 5.8 [3.9, 8.5] \\
+random & 95.9 [94.9, 96.7] & 89.2 [87.7, 90.4] & 81.7 [79.9, 83.3] & 20.0 [16.4, 24.2] \\
+ucb1 & 98.6 [97.9, 99.0] & 92.0 [90.7, 93.1] & 90.2 [88.8, 91.4] & 22.8 [18.9, 27.1] \\
+linucb & 99.7 [99.3, 99.9] & 93.0 [91.7, 94.0] & 92.6 [91.3, 93.6] & 23.8 [19.8, 28.2] \\
+contextual\_ts & 99.2 [98.8, 99.5] & 92.2 [91.0, 93.3] & 92.6 [91.4, 93.7] & 23.2 [19.4, 27.6] \\
+llm\_only & 84.8 [83.2, 86.4] & 49.6 [46.5, 52.7] & 60.2 [57.1, 63.2] & 20.5 [16.8, 24.7] \\
+llm\_retrieval & 57.9 [55.7, 60.0] & 68.5 [65.6, 71.3] & 63.8 [60.8, 66.7] & 18.5 [15.0, 22.6] \\
+llm\_bandit & 90.8 [89.5, 92.0] & 86.9 [84.7, 88.9] & 85.6 [83.3, 87.6] & 19.5 [15.9, 23.7] \\
+bandit\_only & 98.6 [97.9, 99.0] & 91.6 [90.4, 92.8] & 92.0 [90.8, 93.2] & 22.8 [18.9, 27.1] \\
+repair\_ladder & 100.0 [99.8, 100.0] & 93.2 [92.0, 94.2] & 92.8 [91.5, 93.8] & 24.0 [20.1, 28.4] \\
+sd\_analogue & 66.9 [64.8, 68.9] & 45.9 [42.8, 49.0] & 56.0 [52.9, 59.0] & 24.0 [20.1, 28.4] \\
+oracle\_retro & 100.0 [99.6, 100.0] & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cells are verified-success \% [Wilson 95\% CI]; n = 2000 (2000/1000 for LLM arms on IID/OOD), 400 (stress). Success = status \texttt{verified} only.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/fig02_success_by_family.png}
+\caption{Success rate by problem family (diff / int / identity / eq), per arm.}
+\label{fig:6}
+\end{figure}
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Paired comparisons vs reference arms (val).}
+\label{tab:6}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.360\linewidth}>{\raggedright\arraybackslash}p{0.080\linewidth}>{\raggedright\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.107\linewidth}>{\raggedright\arraybackslash}p{0.107\linewidth}>{\raggedright\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.067\linewidth}}
+\toprule
+comparison (val) & $\Delta$ pp & 95\% CI & McNemar p & Holm p & Cohen's h & n joint \\
+\midrule
+bandit\_only vs direct & -1.45 & [-2.00, -0.95] & 3.73e-09 & 8.94e-08 & -0.241 & 1971 \\
+bandit\_only vs repair\_ladder & -1.45 & [-2.00, -0.95] & 3.73e-09 & 8.94e-08 & -0.241 & 1971 \\
+bandit\_only vs train\_selected & +11.05 & [+9.60, +12.55] & 6.54e-53 & 2.29e-51 & 0.481 & 1736 \\
+bandit\_only vs ucb1 & +0.00 & [-0.40, +0.40] & 1 & 1 & 0.000 & 1963 \\
+contextual\_ts vs direct & -0.75 & [-1.15, -0.40] & 6.1e-05 & 0.00104 & -0.173 & 1985 \\
+contextual\_ts vs repair\_ladder & -0.75 & [-1.15, -0.40] & 6.1e-05 & 0.00104 & -0.173 & 1985 \\
+contextual\_ts vs train\_selected & +11.75 & [+10.30, +13.25] & 1.99e-61 & 8.38e-60 & 0.549 & 1742 \\
+contextual\_ts vs ucb1 & +0.70 & [+0.10, +1.35] & 0.0385 & 0.346 & 0.068 & 1958 \\
+fixed\_linearity vs direct & +0.00 & [+0.00, +0.00] & 1 & 1 & 0.000 & 2000 \\
+fixed\_linearity vs repair\_ladder & +0.00 & [+0.00, +0.00] & 1 & 1 & 0.000 & 2000 \\
+fixed\_linearity vs train\_selected & +12.50 & [+11.10, +13.95] & 1.11e-75 & 5.42e-74 & 0.723 & 1750 \\
+fixed\_linearity vs ucb1 & +1.45 & [+0.95, +2.00] & 3.73e-09 & 8.94e-08 & 0.241 & 1971 \\
+linucb vs direct & -0.30 & [-0.55, -0.10] & 0.0312 & 0.344 & -0.110 & 1994 \\
+linucb vs repair\_ladder & -0.30 & [-0.55, -0.10] & 0.0312 & 0.344 & -0.110 & 1994 \\
+linucb vs train\_selected & +12.20 & [+10.80, +13.65] & 2.88e-69 & 1.27e-67 & 0.613 & 1747 \\
+linucb vs ucb1 & +1.15 & [+0.65, +1.70] & 5.65e-06 & 0.000113 & 0.132 & 1969 \\
+llm\_bandit[A1\_no\_verify] vs direct & -46.40 & [-50.80, -42.00] & 2.9e-70 & 1.33e-68 & -1.499 & 268 \\
+llm\_bandit[A1\_no\_verify] vs repair\_ladder & -46.40 & [-50.80, -42.00] & 2.9e-70 & 1.33e-68 & -1.499 & 268 \\
+llm\_bandit[A1\_no\_verify] vs train\_selected & -29.40 & [-35.20, -23.40] & 2.92e-20 & 7.59e-19 & -0.649 & 209 \\
+llm\_bandit[A1\_no\_verify] vs ucb1 & -45.00 & [-49.60, -40.40] & 2.15e-60 & 8.59e-59 & -1.262 & 262 \\
+llm\_bandit[A2\_no\_repair] vs direct & -51.40 & [-55.80, -47.00] & 8.64e-78 & 4.4e-76 & -1.599 & 243 \\
+llm\_bandit[A2\_no\_repair] vs repair\_ladder & -51.40 & [-55.80, -47.00] & 8.64e-78 & 4.4e-76 & -1.599 & 243 \\
+llm\_bandit[A2\_no\_repair] vs train\_selected & -34.40 & [-40.60, -28.20] & 1.73e-23 & 4.84e-22 & -0.749 & 174 \\
+llm\_bandit[A2\_no\_repair] vs ucb1 & -50.00 & [-54.60, -45.40] & 1.17e-67 & 5.04e-66 & -1.362 & 237 \\
+llm\_bandit[A3\_no\_memory] vs direct & -3.40 & [-5.00, -2.00] & 1.53e-05 & 0.00029 & -0.371 & 483 \\
+llm\_bandit[A3\_no\_memory] vs repair\_ladder & -3.40 & [-5.00, -2.00] & 1.53e-05 & 0.00029 & -0.371 & 483 \\
+llm\_bandit[A3\_no\_memory] vs train\_selected & +13.60 & [+10.00, +17.40] & 1.4e-12 & 3.5e-11 & 0.479 & 400 \\
+llm\_bandit[A3\_no\_memory] vs ucb1 & -2.00 & [-4.00, -0.20] & 0.0639 & 0.511 & -0.134 & 476 \\
+llm\_bandit[A4\_no\_shuffle] vs direct & -91.60 & [-94.00, -89.00] & 2.69e-138 & 1.56e-136 & -2.553 & 42 \\
+llm\_bandit[A4\_no\_shuffle] vs repair\_ladder & -91.60 & [-94.00, -89.00] & 2.69e-138 & 1.56e-136 & -2.553 & 42 \\
+llm\_bandit[A4\_no\_shuffle] vs train\_selected & -74.60 & [-78.40, -70.60] & 4.63e-109 & 2.55e-107 & -1.704 & 40 \\
+llm\_bandit[A4\_no\_shuffle] vs ucb1 & -90.20 & [-93.00, -87.20] & 5.77e-128 & 3.23e-126 & -2.316 & 37 \\
+llm\_bandit[A7\_no\_memo] vs direct & -47.00 & [-51.40, -42.60] & 3.62e-71 & 1.74e-69 & -1.511 & 265 \\
+llm\_bandit[A7\_no\_memo] vs repair\_ladder & -47.00 & [-51.40, -42.60] & 3.62e-71 & 1.74e-69 & -1.511 & 265 \\
+llm\_bandit[A7\_no\_memo] vs train\_selected & -30.00 & [-35.80, -24.00] & 2.28e-20 & 6.17e-19 & -0.661 & 203 \\
+llm\_bandit[A7\_no\_memo] vs ucb1 & -45.60 & [-50.20, -41.00] & 2.89e-61 & 1.19e-59 & -1.274 & 259 \\
+llm\_bandit[A8\_tight\_budget] vs direct & +0.00 & [+0.00, +0.00] & 1 & 1 & 0.000 & 500 \\
+llm\_bandit[A8\_tight\_budget] vs repair\_ladder & +0.00 & [+0.00, +0.00] & 1 & 1 & 0.000 & 500 \\
+llm\_bandit[A8\_tight\_budget] vs train\_selected & +17.00 & [+13.80, +20.40] & 5.17e-26 & 1.6e-24 & 0.850 & 415 \\
+llm\_bandit[A8\_tight\_budget] vs ucb1 & +1.40 & [+0.40, +2.40] & 0.0156 & 0.203 & 0.237 & 493 \\
+llm\_bandit vs direct & -9.15 & [-10.45, -7.95] & 1.63e-55 & 6.2e-54 & -0.615 & 1817 \\
+llm\_bandit vs repair\_ladder & -9.15 & [-10.45, -7.95] & 1.63e-55 & 6.2e-54 & -0.615 & 1817 \\
+llm\_bandit vs train\_selected & +3.35 & [+1.35, +5.35] & 0.0012 & 0.0168 & 0.108 & 1575 \\
+llm\_bandit vs ucb1 & -7.70 & [-9.10, -6.35] & 7.52e-29 & 2.41e-27 & -0.373 & 1789 \\
+llm\_only vs direct & -15.15 & [-16.75, -13.65] & 1.23e-91 & 6.63e-90 & -0.800 & 1697 \\
+llm\_only vs repair\_ladder & -15.15 & [-16.75, -13.65] & 1.23e-91 & 6.63e-90 & -0.800 & 1697 \\
+llm\_only vs train\_selected & -2.65 & [-4.90, -0.40] & 0.0269 & 0.323 & -0.077 & 1447 \\
+llm\_only vs ucb1 & -13.70 & [-15.35, -12.05] & 3.35e-59 & 1.31e-57 & -0.558 & 1669 \\
+llm\_retrieval vs direct & -42.10 & [-44.25, -39.95] & 6.82e-254 & 4.36e-252 & -1.412 & 1158 \\
+llm\_retrieval vs repair\_ladder & -42.10 & [-44.25, -39.95] & 6.82e-254 & 4.36e-252 & -1.412 & 1158 \\
+llm\_retrieval vs train\_selected & -29.60 & [-32.45, -26.80] & 6.06e-81 & 3.15e-79 & -0.689 & 942 \\
+llm\_retrieval vs ucb1 & -40.65 & [-42.85, -38.45] & 4.86e-216 & 3.01e-214 & -1.171 & 1137 \\
+oracle\_retro vs direct & +0.00 & [+0.00, +0.00] & 1 & 1 & 0.000 & 1000 \\
+oracle\_retro vs repair\_ladder & +0.00 & [+0.00, +0.00] & 1 & 1 & 0.000 & 1000 \\
+oracle\_retro vs train\_selected & +12.70 & [+10.70, +14.70] & 1.18e-38 & 4e-37 & 0.729 & 873 \\
+oracle\_retro vs ucb1 & +1.20 & [+0.60, +1.90] & 0.000488 & 0.00732 & 0.220 & 988 \\
+random vs direct & -4.10 & [-5.00, -3.25] & 4.14e-25 & 1.24e-23 & -0.408 & 1918 \\
+random vs repair\_ladder & -4.10 & [-5.00, -3.25] & 4.14e-25 & 1.24e-23 & -0.408 & 1918 \\
+random vs train\_selected & +8.40 & [+7.00, +9.85] & 1.42e-30 & 4.7e-29 & 0.315 & 1717 \\
+random vs ucb1 & -2.65 & [-3.65, -1.65] & 2.88e-07 & 6.04e-06 & -0.166 & 1891 \\
+sd\_analogue vs direct & -33.10 & [-35.20, -31.00] & 1.05e-199 & 6.38e-198 & -1.226 & 1338 \\
+sd\_analogue vs repair\_ladder & -33.10 & [-35.20, -31.00] & 1.05e-199 & 6.38e-198 & -1.226 & 1338 \\
+sd\_analogue vs train\_selected & -20.60 & [-23.15, -18.05] & 2.11e-53 & 7.61e-52 & -0.503 & 1167 \\
+sd\_analogue vs ucb1 & -31.65 & [-33.85, -29.45] & 1.55e-160 & 9.16e-159 & -0.985 & 1313 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/fig01_success_rates.png}
+\caption{Verified success rates with Wilson 95\% CIs, all arms $\times$ splits (validation highlighted).}
+\label{fig:2}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/fig04_paired_forest.png}
+\caption{Paired risk differences vs the reference arm on validation (Cohen's h, exact McNemar).}
+\label{fig:3}
+\end{figure}
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Cost of LLM arms (val).}
+\label{tab:7}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.194\linewidth}>{\raggedright\arraybackslash}p{0.164\linewidth}>{\raggedright\arraybackslash}p{0.149\linewidth}>{\raggedright\arraybackslash}p{0.134\linewidth}>{\raggedright\arraybackslash}p{0.144\linewidth}>{\raggedright\arraybackslash}p{0.134\linewidth}}
+\toprule
+arm & median wall s (verified episodes) & p95 wall s (verified episodes) & mean wall s (all episodes) & mean LLM calls (all episodes) & mean tokens (all episodes) \\
+\midrule
+llm\_only & 10.318 & 17.706 & 13.62 & 2.35 & 286 \\
+llm\_retrieval & 13.314 & 29.492 & 25.27 & 1.95 & 402 \\
+llm\_bandit & 13.032 & 28.650 & 16.85 & 1.28 & 448 \\
+sd\_analogue & 17.125 & 18.543 & 24.56 & 1.35 & 409 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Wall-time median and p95 are over verified episodes only (the successes whose time the arm is credited for); the mean wall, calls, and tokens are over all test episodes.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Status composition (val).}
+\label{tab:8}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.210\linewidth}>{\raggedright\arraybackslash}p{0.056\linewidth}>{\raggedright\arraybackslash}p{0.112\linewidth}>{\raggedright\arraybackslash}p{0.112\linewidth}>{\raggedright\arraybackslash}p{0.084\linewidth}>{\raggedright\arraybackslash}p{0.154\linewidth}>{\raggedright\arraybackslash}p{0.098\linewidth}>{\raggedright\arraybackslash}p{0.070\linewidth}}
+\toprule
+arm & n & verified & rejected & budget & unsupported & abstain & error \\
+\midrule
+direct & 2000 & 2000 & 0 & 0 & 0 & 0 & 0 \\
+fixed\_linearity & 2000 & 2000 & 0 & 0 & 0 & 0 & 0 \\
+train\_selected & 2000 & 1750 & 0 & 250 & 0 & 0 & 0 \\
+random & 2000 & 1918 & 0 & 82 & 0 & 0 & 0 \\
+ucb1 & 2000 & 1971 & 0 & 29 & 0 & 0 & 0 \\
+linucb & 2000 & 1994 & 0 & 6 & 0 & 0 & 0 \\
+contextual\_ts & 2000 & 1985 & 0 & 15 & 0 & 0 & 0 \\
+llm\_only & 2000 & 1697 & 0 & 303 & 0 & 0 & 0 \\
+llm\_retrieval & 2000 & 1158 & 0 & 842 & 0 & 0 & 0 \\
+llm\_bandit & 2000 & 1817 & 0 & 183 & 0 & 0 & 0 \\
+bandit\_only & 2000 & 1971 & 0 & 29 & 0 & 0 & 0 \\
+repair\_ladder & 2000 & 2000 & 0 & 0 & 0 & 0 & 0 \\
+sd\_analogue & 2000 & 1338 & 0 & 662 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Counts over validation-split episode records.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/fig03_status_stack.png}
+\caption{Status composition (verified / rejected / unsupported / budget / error) per arm on validation.}
+\label{fig:4}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/fig05_cost_pareto.png}
+\caption{Cost–success Pareto frontier: verified success vs mean episode wall time.}
+\label{fig:5}
+\end{figure}
+\begin{table}[t]
+\centering
+\small
+\caption{Stress split (all arms). The overall rates are bounded above by 133/400 because 267 instances are unsupported; the supported-subset column (133 instances) is the comparable measure.}
+\label{tab:9}
+\begin{tabular}{lccc}
+\toprule
+arm & all 400: verified / n & all 400: verified \% [95\% CI] & supported subset (133): verified / n (\% [95\% CI]) \\
+\midrule
+direct & 96/400 & 24.0 [20.1, 28.4] & 96/133 (72.2 [64.0, 79.1]) \\
+fixed\_linearity & 96/400 & 24.0 [20.1, 28.4] & 96/133 (72.2 [64.0, 79.1]) \\
+train\_selected & 23/400 & 5.8 [3.9, 8.5] & 23/133 (17.3 [11.8, 24.6]) \\
+random & 80/400 & 20.0 [16.4, 24.2] & 80/133 (60.2 [51.7, 68.1]) \\
+ucb1 & 91/400 & 22.8 [18.9, 27.1] & 91/133 (68.4 [60.1, 75.7]) \\
+linucb & 95/400 & 23.8 [19.8, 28.2] & 95/133 (71.4 [63.2, 78.4]) \\
+contextual\_ts & 93/400 & 23.2 [19.4, 27.6] & 93/133 (69.9 [61.7, 77.1]) \\
+llm\_only & 82/400 & 20.5 [16.8, 24.7] & 82/133 (61.7 [53.2, 69.5]) \\
+llm\_retrieval & 74/400 & 18.5 [15.0, 22.6] & 74/133 (55.6 [47.2, 63.8]) \\
+llm\_bandit & 78/400 & 19.5 [15.9, 23.7] & 78/133 (58.6 [50.1, 66.7]) \\
+bandit\_only & 91/400 & 22.8 [18.9, 27.1] & 91/133 (68.4 [60.1, 75.7]) \\
+repair\_ladder & 96/400 & 24.0 [20.1, 28.4] & 96/133 (72.2 [64.0, 79.1]) \\
+sd\_analogue & 96/400 & 24.0 [20.1, 28.4] & 96/133 (72.2 [64.0, 79.1]) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/fig10_op_complementarity.png}
+\caption{Operator coverage (applicable n) vs per-operator success rate, validation audit.}
+\label{fig:7}
+\end{figure}
+\section{Discussion}\label{sec:9}
+This section interprets the experimental results as a whole: what the ablations attribute to each component, what the retention experiment says about persistent memory, how the policies generalize and adapt prequentially, and what threats remain (\S\ref{sec:9.1}–\S\ref{sec:9.3}).
+
+\subsection{Ablations and retention}\label{sec:9.1}
+Table~\ref{tab:10} reports the ablations. Following the pre-registered rule (protocol \S\ref{sec:3}: "val, n=500 (first 500)"), the ablation subset is the first 500 validation instances. Those 500 instances are all \texttt{diff} (the validation file is ordered in blocks of 500 by family: diff, int, identity, eq). The ablation evidence therefore characterizes the differentiation family and is not a validation-wide estimate. The main llm\_bandit arm succeeds on 71.4\% of this subset (357/500), compared with 90.85\% over all 2,000 validation instances. Each ablation arm runs on the identical 500 instances as the main arm, and its delta is paired against it.
+
+Six ablation arms are run. A1 disables the independent verifier. A2 removes the bounded repair ladder. A3 disables persistent memory writes. A4 removes the operator-order shuffle, which exposes position bias in selection. A7 disables DAG node memoization. A8 tightens the per-episode budget to 2 s, depth 2, and one LLM call. Two further contrasts compare existing validation cells over all 2,000 instances: A5 compares llm\_only with llm\_bandit (the evidence-section contrast), and A6 compares linucb with ucb1 (the contextual-feature contrast). A5 and A6 are contrasts, not ablation runs.
+
+On the 500-instance subset, removing the verifier (A1) lowers success to 53.6\% (-17.8 pp); removing the repair ladder (A2) lowers it to 48.6\% (-22.8 pp); removing node memoization (A7) lowers it to 53.0\% (-18.4 pp); and removing the operator-order shuffle (A4) lowers it to 8.4\% (-63.0 pp), the largest effect in the matrix. Two ablation arms score higher than the main arm. Disabling memory writes (A3) gives 96.6\% (+25.2 pp), and the tight budget (A8) gives 100.0\% (+28.6 pp). The A8 trace shows that all 500 episodes executed only the direct operator with zero LLM calls, so A8 is the direct baseline on this family, not a tightened LLM policy. On this subset, persistent memory and the 30 s LLM budget reduce success relative to the ablated variants under the reported budgets. Paired 95\% bootstrap intervals are in Table~\ref{tab:10}; an independent recomputation (\texttt{results/\allowbreak{}final\_\allowbreak{}stats.json}) reproduces every point estimate exactly and every interval endpoint within 0.2 pp. The contrasts are paired on identical validation instances: A5 is -6.0 pp (paired bootstrap CI [-8.1, -3.9]; McNemar p = 2.8e-8), and A6 is +1.15 pp (CI [0.7, 1.7]; McNemar p = 5.6e-6).
+
+Table~\ref{tab:11} reports the retention experiment. Four memory configurations (none, recent-only, retrieval, and full) run the same prequential stream. Each is probed on 500 seen and 500 unseen goals before and after the stream. The seen-probe change measures retention of what the stream taught. The unseen-probe change measures interference on goals the stream never covered. Table~\ref{tab:11} reports raw pre-to-post deltas and, alongside them, deltas relative to the no-memory control, which absorbs probe re-run noise (the control itself moves -0.8 pp on the seen probe). Relative to the control, the seen-probe changes are: recent-only -19.4 pp (raw -20.2 pp; 97.8\% to 77.6\%), retrieval -40.6 pp (raw -41.4 pp; 97.8\% to 56.4\%), and full memory +1.6 pp (raw +0.8 pp; 97.8\% to 98.6\%). Raw unseen-probe changes lie between -0.8 pp (recent-only) and +0.2 pp (the other three configurations). Each configuration was run once, on one seed, with one probe pass, and no confidence intervals were computed for the probe deltas. These results therefore describe this run and do not establish a general ranking of memory policies.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Ablations (n=500 val, paired vs main llm\_bandit).}
+\label{tab:10}
+\begin{tabular}{lccc}
+\toprule
+ablation & success \% (k/n) & main arm \% & $\Delta$ pp [95\% CI] \\
+\midrule
+A1\_no\_verify & 268/500 = 53.6 & 71.4 & -17.8 [-23.0, -12.6] \\
+A2\_no\_repair & 243/500 = 48.6 & 71.4 & -22.8 [-28.2, -17.4] \\
+A3\_no\_memory & 483/500 = 96.6 & 71.4 & +25.2 [+21.0, +29.4] \\
+A4\_no\_shuffle & 42/500 = 8.4 & 71.4 & -63.0 [-67.4, -58.6] \\
+A7\_no\_memo & 265/500 = 53.0 & 71.4 & -18.4 [-23.2, -13.4] \\
+A8\_tight\_budget & 500/500 = 100.0 & 71.4 & +28.6 [+24.6, +32.6] \\
+A5 llm-only contrast & 1697/2000 = 84.85 vs 1817/2000 = 90.85 & llm\_only vs llm\_bandit & -6.00 [-8.10, -3.85] (paired) \\
+A6 features contrast & 1994/2000 = 99.70 vs 1971/2000 = 98.55 & linucb vs ucb1 & +1.15 [+0.65, +1.70] (paired) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A1–A4, A7 and A8 are paired with the main \texttt{llm\_\allowbreak{}bandit} arm on the same 500 instances (the pre-registered first 500 validation instances, all \texttt{diff} family; main arm 357/500 here, 90.85\% over all 2,000 validation instances). Intervals use a seeded paired bootstrap (10,000 resamples). A5 (llm\_only vs llm\_bandit) and A6 (linucb vs ucb1) are contrasts between existing main-sweep cells on the same 2,000 validation instances, paired with the same bootstrap. A8 issued no LLM calls (all episodes executed \texttt{direct\_\allowbreak{}diff}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Retention experiment.}
+\label{tab:11}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.112\linewidth}>{\raggedright\arraybackslash}p{0.137\linewidth}>{\raggedright\arraybackslash}p{0.137\linewidth}>{\raggedright\arraybackslash}p{0.112\linewidth}>{\raggedright\arraybackslash}p{0.149\linewidth}>{\raggedright\arraybackslash}p{0.112\linewidth}>{\raggedright\arraybackslash}p{0.149\linewidth}}
+\toprule
+memory config & seen probe pre$\rightarrow$post & unseen probe pre$\rightarrow$post & retention $\Delta$ (seen post-pre) & interference $\Delta$ (unseen post-pre) & retention $\Delta$ vs none-control & interference $\Delta$ vs none-control \\
+\midrule
+none & 0.978$\rightarrow$0.970 & 0.994$\rightarrow$0.996 & -0.008 & +0.002 & +0.000 & +0.000 \\
+recent & 0.978$\rightarrow$0.776 & 0.994$\rightarrow$0.986 & -0.202 & -0.008 & -0.194 & -0.010 \\
+retrieval & 0.978$\rightarrow$0.564 & 0.994$\rightarrow$0.996 & -0.414 & +0.002 & -0.406 & +0.000 \\
+full & 0.978$\rightarrow$0.986 & 0.994$\rightarrow$0.996 & +0.008 & +0.002 & +0.016 & +0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Probe success is the fraction of verified episodes on the 1000-instance revisit probe (500 previously seen train instances, 500 unseen), run before and after the 1600-episode prequential stream (1000 warm-up train episodes). Retention $\Delta$ and interference $\Delta$ follow protocol \S\ref{sec:7} (post minus pre on each probe half). The \texttt{none} row is the no-memory control: its nonzero $\Delta$ is probe re-run noise, and the last two columns subtract it from each config.
+
+\subsection{Generalization and prequential adaptation}\label{sec:9.2}
+Table~\ref{tab:12} summarizes the prequential stream block by block for the adaptive arms. Figure~\ref{fig:8} tracks block-wise learning curves and Figure~\ref{fig:9} the cumulative regret against the best fixed operator in hindsight.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Prequential block-wise summary (adaptive arms).}
+\label{tab:12}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.247\linewidth}>{\raggedright\arraybackslash}p{0.152\linewidth}>{\raggedright\arraybackslash}p{0.228\linewidth}>{\raggedright\arraybackslash}p{0.152\linewidth}>{\raggedright\arraybackslash}p{0.152\linewidth}}
+\toprule
+arm & test episodes & warm-up instances (unique, excluded) & verified (test) & \% verified (test) \\
+\midrule
+ucb1 & 1600 & 1000 & 1533 & 95.8 \\
+linucb & 1600 & 1000 & 1550 & 96.9 \\
+contextual\_ts & 1600 & 1000 & 1549 & 96.8 \\
+bandit\_only & 1600 & 1000 & 1532 & 95.8 \\
+llm\_only & 800 & 400 & 401 & 50.1 \\
+llm\_retrieval & 800 & 400 & 396 & 49.5 \\
+llm\_bandit & 800 & 400 & 605 & 75.6 \\
+sd\_analogue & 800 & 400 & 531 & 66.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Prequential success counts test-phase episodes only. \texttt{llm\_\allowbreak{}only} has 900 raw warm-up lines for 400 unique warm-up instances: the first, interrupted attempt (preserved as a part file and merged by \texttt{run\_\allowbreak{}sweeps.py}) and the resumed run both wrote warm-up lines, and only unique instances are counted. Block-wise curves and regret: Figures~\ref{fig:8}–\ref{fig:9}.
+
+On the prequential stream, the non-LLM adaptive arms verify 95.8–96.9\% of their 1,600 test episodes, after a 1,000-episode warm-up. The LLM-based arms, run with a 400-episode warm-up and 800 test episodes for cost reasons, verify 75.6\% (llm\_bandit), 66.4\% (sd\_analogue), 50.1\% (llm\_only) and 49.5\% (llm\_retrieval). The gap between llm\_bandit and the best non-LLM arm (linucb, 96.9\%) is 21.3 pp. The arms do not share a stream length or warm-up size, so the comparison is descriptive, not a matched test. We report it as a negative result for the LLM policies under this stream.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/fig06_learning_curves.png}
+\caption{Prequential block-wise verified success (learning curves) for adaptive arms.}
+\label{fig:8}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{figures/fig07_cumulative_regret.png}
+\caption{Cumulative regret vs the best fixed operator in hindsight.}
+\label{fig:9}
+\end{figure}
+\subsection{Threats to validity}\label{sec:9.3}
+\begin{itemize}
+\item \textbf{Construct validity.} "Verified" means independent re-derivation at the stated tolerance, not formal proof; L4 ground-truth agreement is measurement-only.
+\item \textbf{Internal validity.} Template-disjoint splits prevent template leakage; seeds frozen; prompt hashed pre-run; policy seeds paired across arms; op-order shuffle neutralizes position bias (A4 tests it).
+\item \textbf{External validity.} One synthetic symbolic domain (four families), one local 1.5B model, one hardware setting; no claims beyond this scope.
+\item \textbf{Comparison validity.} The S\&D-style analogue is not the original system; AlphaIntegrator and LADDER are non-reproduced (declared); no cross-paper score comparisons.
+\item \textbf{Selection effects.} Reference arms are pre-registered; ablations are paired on the same 500 instances; the oracle is labeled non-deployable.
+\end{itemize}
+\section{Limitations}\label{sec:10}
+\begin{enumerate}
+\item \textbf{Verifier scope.} Independent $\neq$ complete: the four layers cover the four families' answer shapes; unsupported answer types are rejected as \texttt{unsupported}, not silently accepted. Residual risk is quantified by the mutation batteries (\S\ref{sec:5.2}), not assumed zero. The verifier audit reports zero false accepts and zero false rejects in 200 cases per family; the Wilson 95\% upper bound is 1.9\% per family, not zero.
+\item \textbf{Model scale.} The evaluated strategist is a 1.5B local model (Qwen2.5-1.5B-Instruct, q4\_k\_m). We did not report a separate tool-call compliance rate. Format failures appear only as status counts (for example, \texttt{unsupported: unparseable answer} on the stress split). Conclusions about LLM-guided selection are bounded by this model's capability.
+\item \textbf{Domain.} Four synthetic symbolic families; no natural-language parsing, no theorem proving, no cross-domain transfer claims.
+\item \textbf{Budgets.} The wall budget differs by arm family: 8 s for non-LLM arms and 30 s for LLM arms (\S\ref{sec:7.1}). The 8 s cap binds for a few non-LLM validation episodes (ucb1 6, bandit\_only 6, contextual\_ts 4, linucb 1, random 1), which are counted as budget failures. Absolute costs are hardware-specific (2 vCPU, ~2 GB RAM) and are reported as such.
+\item \textbf{Matched subset.} The LLM arms cover only the diff and int families of the IID and OOD splits, as the protocol's positional rule specifies. Cross-arm comparisons on those splits must therefore use the matched values of Table~\ref{tab:5}b. The full-family IID and OOD rates of the LLM arms are not comparable with the non-LLM rates.
+\item \textbf{Ablation scope.} The six ablation arms and the first-500 subset are all \texttt{diff} instances. They characterize that family only.
+\item \textbf{Non-reproduced systems.} S\&D-style analogue, AlphaIntegrator, and LADDER comparisons are qualitative or analogous, never numeric head-to-heads with their published scores. The analogue runs at T = 0.7 with staged fallback, as in the S\&D default, and is not the original system.
+\item \textbf{Reward engineering.} $\lambda$ = 0.01 time penalty is an engineering default (v3 \S3), frozen before confirmatory runs, not tuned.
+\item \textbf{Solver timeouts inside a finalizer.} In two cells (\texttt{llm\_\allowbreak{}bandit} stress and \texttt{llm\_\allowbreak{}retrieval} validation), one leaf-solver timeout was raised inside a model finalizer and logged as "Exception ignored" rather than converted to a \texttt{budget} status. The affected episode may therefore be misclassified, at most once per cell (0.25\% of the stress cell and 0.05\% of the validation cell). The timer defect was fixed in \texttt{src/\allowbreak{}lasd/\allowbreak{}operators.py} (commit 7a7f789) before the later cells ran. The two cells were not rerun; the bound is stated here rather than assumed away.
+\item \textbf{Single run for the retention experiment.} The retention experiment is one seed, one probe pass, with no confidence intervals (\S\ref{sec:9.1}).
+\item \textbf{Quantitative context from related systems, and why those numbers could not be replicated here.} For orientation only (not comparable evaluations): S\&D \cite{ref34} reports performance/token Pareto results on five natural-language benchmarks; AlphaIntegrator \cite{ref26} reports 87.3\% integration accuracy vs SymPy 83.3\%; external LADDER \cite{ref41} reports $\approx$90\% on the MIT Integration Bee after TTRL. None of these figures can be reproduced on the LASD benchmark, and ours cannot be read against theirs, because every relevant axis differs: different models (their frontier or RL-tuned setups vs our frozen 1.5B local model), different data (natural-language task suites or competition integrals vs template-generated symbolic expressions with template-disjoint splits), different budgets (open-ended compute vs the frozen wall and 4-call budgets of \S\ref{sec:7.1}), and different correctness criteria (execution checks or exact match vs four-layer verified re-derivation). Two of the three systems also cannot be re-run at all: AlphaIntegrator releases no code, and LADDER's GRPO training pipeline is not specified for our environment; S\&D's selection stage targets natural-language decomposition rather than typed symbolic operators. An honest replication would require re-implementing three systems from prose under conditions we cannot control, so we declare non-reproduction and restrict all cross-system statements to the qualitative scope comparison of Table~\ref{tab:1}.
+\item \textbf{Why the results look the way they do.} The observed pattern (near-ceiling in-distribution rates for direct and fixed strategies, small adaptation costs, online bandits that hold under shift while static selection degrades, an operator-independent equation family, and a stress split capped by unsupported-by-construction instances) follows from the design rather than from chance. The families are template-generated, so direct methods saturate in-distribution. Equation failures are dominated by per-leaf solver timeouts under the frozen budget (133 on IID, identical across arms), which no operator choice can remove. Static selection receives no shift feedback while bandit policies keep updating. The stress split is capped at 133/400 supported instances by construction. These explanations are bounded to this benchmark, this 1.5B model, and this hardware regime. The results are a map of where adaptation helps (robustness under shift) and where it cannot (budget walls, solver-limited families, unverifiable instances), not a universal ranking of decomposition strategies.
+\end{enumerate}
+\section{Conclusions and future directions}\label{sec:11}
+\textbf{Conclusions.} We presented LASD, a complete LLM-guided adaptive symbolic decomposition system. It combines a schema-constrained function-calling strategist over a typed 19-operator portfolio, a DAG executor with frozen budgets and bounded recovery, a four-layer verifier on a non-SymPy trusted base with directly measured false-accept and false-reject rates, and persistent memory updated only after verification. On the 12,000-instance template-split benchmark, four findings stand out.
+
+First, the LLM-guided policies do not beat the non-LLM adaptive policies under our budgets. On identical instances (diff and int only), every LLM arm is below every non-LLM arm on IID and OOD. The best LLM arm, llm\_bandit, reaches 86.9\% and 85.6\%, against 94.9\% and 91.6\% for the weakest non-LLM arms (\S\ref{sec:8.3}, Table~\ref{tab:5}b). This is a negative result for the 1.5B local strategist in this setting. It also reverses the reading that the unmatched full-family rates would suggest.
+
+Second, adaptation buys robustness rather than a higher ceiling. Direct and fixed strategies reach 100.0\% on validation. Online bandit policies hold about 92.6\% on the full OOD family (LinUCB and contextual Thompson sampling), while static training-time selection drops to 83.35\% (\S\ref{sec:8.1}, \S\ref{sec:8.3}).
+
+Third, two results bound the claims. The equation-family rate is operator-independent at 72.6\% IID for all nine non-LLM arms (\S\ref{sec:8.4}). The stress split is capped by its 267 unsupported-by-construction instances, so no method in this study can exceed 33.3\% overall there.
+
+Losses are stated plainly. Among the non-LLM arms, train\_selected is the weakest adaptive arm on validation (87.5\%) and has the lowest full-family IID rate (89.0\%). On OOD, random (81.70\%) is weakest among the non-LLM arms, and train\_selected (83.35\%) is second weakest. Negative and null results are part of the contribution.
+
+Beyond the headline numbers, the contribution is an executable and fully instrumented system: a schema-constrained strategist, a typed operator portfolio, a budgeted DAG executor, an independent verifier with measured false-accept and false-reject rates, and post-verification memory. These come with a 12,000-instance template-split benchmark, thirteen deployable arms under frozen budgets, paired statistics, six ablation arms and two contrasts, and a retention experiment. Code, prompts (hashed), seeds, and raw per-episode logs are released for reproduction. Every claim above is tied to a table, a figure, or an audit in those artifacts. Every reported count was re-derived from the raw records before this version (\S\ref{sec:14}). Where the evidence is negative or null (operator independence, stress collapse, static-selection fragility, and the LLM deficit on matched instances), it is reported as such rather than reframed. The scope is bounded to one synthetic symbolic domain, one local 1.5B model, and one hardware regime, as detailed in \S\ref{sec:10}. The ablation matrix (Table~\ref{tab:10}) and the retention experiment (Table~\ref{tab:11}) isolate components under the paired protocol of \S\ref{sec:7.2}, with the diff-family scope stated in \S\ref{sec:9.1}. \S\ref{sec:8.5} compares the three LLM strategist variants on identical instances.
+
+\textbf{Future directions.} Six extensions follow directly from the limitations of \S\ref{sec:10}: (i) scaling the local strategist (larger open-weight models, distilled planners) to test whether the schema-constrained call interface preserves its low overhead at higher capacity; (ii) learned decomposition beyond the four families --- transferring the verifier-first architecture to ordinary algebra, ODEs, and theorem-proving goals with the same measured-error discipline; (iii) theory: characterizing when operator choice \emph{can} matter, given the operator-independence null of \S\ref{sec:8.4}, including budget-aware decomposition complexity bounds; (iv) stronger adaptation under non-stationarity --- change-point-aware policies and memory consolidation for lifelong streams, evaluated prequentially as in \S\ref{sec:9}; (v) verification beyond exact symbolic answers, extending the trusted base with proof-carrying and type-directed checks for numeric and geometric goals while keeping false-accept measurement as the admission bar; and (vi) a cross-model replication of this frozen protocol on larger strategists and different hardware regimes, to separate model capability from policy effects. All six reuse the released benchmark, harness, and verifier so that each extension remains falsifiable under the frozen protocol.
+
+\section{Data, code, and reproducibility}\label{sec:12}
+All artifacts ship with the submission: \texttt{src/\allowbreak{}lasd/\allowbreak{}} (system), \texttt{benchmark/\allowbreak{}} (generator + validator + six JSONL splits + manifest with hashes), \texttt{scripts/\allowbreak{}} (harnesses, audits, analysis, figures), \texttt{results/\allowbreak{}} (raw per-episode records with \#META provenance, summaries, audit JSONs), \texttt{tables/\allowbreak{}}, \texttt{figures/\allowbreak{}} ($\geq$10 programmatic PNGs), \texttt{docs/\allowbreak{}} (protocol, methodology, ledger, audits), \texttt{references/\allowbreak{}} (verified audit + DGRSDT materials). Seeds: master 20261215, policies 1000–1012, bootstrap 987654. Prompt SHA-256 recorded in \texttt{results/\allowbreak{}prompt\_\allowbreak{}hash.txt}. Model file hash recorded in results. Environment: Python 3.13, SymPy 1.14, llama-cpp-python 0.3.38.
+
+\section{Declarations}\label{sec:13}
+\textbf{Authors.} AbdElKader Seif El Islem Rahmani (1,2,3)$^{*}$, Yasser Yahiaoui (2,3), Abdelghani Bouziane (2), Djelloul Bouchiha (2,3), Ikram Amina Rahmani (1,2,3). (1) Laboratory of Mathematics, Statistics and Computer Science for Scientific Research, University of Naama, Naama, Algeria. (2) EEDIS Laboratory, Djillali Liabes University, Sidi Bel Abbès, Algeria. (3) Computer Science Department, University of Naama Salhi Ahmed, Naama, Algeria.
+
+\emph{Corresponding author(s). E-mail(s):} rahmani.abdelkaderseifelislem@cuniv-naama.dz; \emph{Contributing authors:} yahiaoui@cuniv-naama.dz; bouziane@cuniv-naama.dz; bouchiha@cuniv-naama.dz; rahmani.ikramamina@cuniv-naama.dz
+
+\textbf{Funding.} The authors did not receive any funding for this work.
+
+\textbf{Competing interests.} The authors declare that they have no competing interests.
+
+\textbf{Ethics approval and consent to participate.} Not applicable.
+
+\textbf{Consent for publication.} Not applicable.
+
+\textbf{Data availability.} The benchmark, evaluation logs, and analysis artifacts generated during this study are publicly available in the GitHub repository \url{https://github.com/RAHAMNIabdelkaderseifelislem/lasd}, which is fixed at the commit recorded in the submission package.
+
+\textbf{Materials availability.} Not applicable.
+
+\textbf{Code availability.} The source code of LASD and the experimental scripts is publicly available in the same GitHub repository: \url{https://github.com/RAHAMNIabdelkaderseifelislem/lasd}.
+
+\textbf{Use of generative AI.} Generative AI tools were used for language correction only (grammar, spelling, and wording).
+
+\textbf{Author contributions.} A.S.E. Rahmani carried out the full development and writing of the project, including the conceptualization, the implementation of the framework, the experimental design, and the writing of the manuscript. I.A. Rahmani assisted in running and analysing the experiments. Y. Yahiaoui, A. Bouziane and D. Bouchiha provided valuable guidance and supervision throughout the project. All authors read and approved the final manuscript.
+
+\section{Reproducibility checklist}\label{sec:14}
+[x] Protocol frozen before runs (one disclosed amendment, ADDENDUM A; \S\ref{sec:7.1}); [x] every reported count re-derived from raw records (\texttt{scripts/\allowbreak{}final\_\allowbreak{}verify.py}, \texttt{scripts/\allowbreak{}final\_\allowbreak{}stats.py}); [x] seeds recorded; [x] prompt hash; [x] model hash; [x] benchmark hashes + independent validation; [x] per-episode raw records with provenance; [x] pre-registered reference arms and ablations; [x] Holm-corrected paired statistics; [x] verifier error rates measured; [x] failures/negative results reported as-is; [x] environment recorded (Intel Xeon @ 2.60 GHz, 2.0 GB RAM, Linux 6.1, Python 3.13, SymPy 1.14, llama-cpp-python 0.3.38); [x] declaration fields completed (authors, affiliations, funding, competing interests, AI-use disclosure).
+
+\textbf{A.1 Operator selection (masked, schema-constrained).}
+
+\textbf{A.2 Decomposition into a DAG with reconstruction obligations.}
+
+\textbf{A.3 Leaf solving with bounded recovery.}
+
+\textbf{A.4 Four-layer verification.}
+
+\textbf{A.5 Post-verification memory update.}
+
+\textbf{B.1 System prompt (verbatim; 838 characters; SHA-256 e0374d65$\ldots$da55c5, full hash in the trace).}
+
+"You are the strategy selector of a symbolic-math decomposition agent. You do not solve problems; you choose exactly one decomposition tool for the current node. Match the tool precondition to the structure of the goal. When a decomposition precondition matches the structure, prefer it over direct solving, because children are smaller and independently verified. Use direct only when no decomposition precondition matches. Examples: sum -> linearity; product of non-constant factors -> product\_rule (diff) ; composition F(g(x)) -> chain\_rule; poly*(sin|cos|exp) or ln factor -> parts\_int; proper rational with several denominators -> partial\_fractions\_int; h(u)*u' pattern -> substitution\_int; even-power equation -> substitution\_eq; polynomial splits into distinct factors -> factor\_eq. Reply with a single JSON object and nothing else."
+
+\textbf{B.2 User prompt fields, in order.}
+
+\textbf{B.3 Operator table with preconditions (as sent in the prompt).}
+
+\textbf{B.4 Output schema and decoding.} The model must reply with a single JSON object \texttt{{"operator": ..., "args": {...}, "confidence": ...}} and nothing else. Decoding is frozen: temperature 0, seed 1234, at most 16 completion tokens, context 2,048, two CPU threads, Qwen2.5 1.5B-Instruct q4\_k\_m. Schema-constrained decoding rejects malformed JSON; an out-of-set operator falls back to the arm's default action (no retry loop). The system prompt above is hashed before each confirmatory wave; the hash is recorded in the trace.
+
+Status definitions live in \S\ref{sec:2.5}; per-arm headline rates in Table~\ref{tab:5}; paired comparisons in Table~\ref{tab:6}; cost in Table~\ref{tab:7}; full ablation results in Table~\ref{tab:10}.
+
+The best non-LLM arm is compared on each family. The count column gives how many non-LLM arms reach 100.0\% on that family.
+
+All 303 non-verified outcomes are budget stops (eq 264, int 39), and the verifier rejects nothing. Cost over all 2,000 episodes: mean wall 13.6 s (median 12.4 s), 2.35 LLM calls, and 286 tokens (prompt plus completion) per episode.
+
+The matched column is the comparison on the same diff+int instances, and the full-family column is shown for reference.
+
+The full-family IID and OOD gaps (-43.5 pp and -33.2 pp against the best full-family non-LLM arm) mix instance sets and are shown only for completeness. The matched gaps are the primary comparison.
+
+\textbf{D.2 Template scheme.} Train/validation/IID/OOD instances carry template ids \texttt{{split}:{family}:{template}}; stress instances carry unique per-instance ids (\texttt{uns\_\allowbreak{}int\_\allowbreak{}*}, \texttt{uns\_\allowbreak{}eq\_\allowbreak{}*}, \texttt{adv\_\allowbreak{}near\_\allowbreak{}*}, \texttt{adv\_\allowbreak{}twin\_\allowbreak{}*}, \texttt{adv\_\allowbreak{}mix\_\allowbreak{}*}). Structural skeletons never straddle train/IID/OOD, and parameter-level instance hashes are unique across train/validation/IID/OOD/prequential (enforced at generation, re-verified by \texttt{benchmark/\allowbreak{}validate\_\allowbreak{}benchmark.py}). The validation split's 17 templates are: \texttt{val:diff:d\_\allowbreak{}poly\_\allowbreak{}sum}, \texttt{val:diff:d\_\allowbreak{}poly\_\allowbreak{}prod}, \texttt{val:diff:d\_\allowbreak{}chain\_\allowbreak{}sin}, \texttt{val:diff:d\_\allowbreak{}sum\_\allowbreak{}mixed}, \texttt{val:diff:d\_\allowbreak{}prod\_\allowbreak{}poly\_\allowbreak{}trig}, \texttt{val:int:i\_\allowbreak{}poly\_\allowbreak{}sum}, \texttt{val:int:i\_\allowbreak{}poly\_\allowbreak{}exp}, \texttt{val:int:i\_\allowbreak{}pf\_\allowbreak{}distinct}, \texttt{val:int:i\_\allowbreak{}sub\_\allowbreak{}fgf}, \texttt{val:int:i\_\allowbreak{}sum\_\allowbreak{}mixed}, \texttt{val:eq:eq\_\allowbreak{}quad\_\allowbreak{}irr}, \texttt{val:eq:eq\_\allowbreak{}int\_\allowbreak{}roots}, \texttt{val:eq:eq\_\allowbreak{}cubic\_\allowbreak{}rational}, \texttt{val:identity:id\_\allowbreak{}eq\_\allowbreak{}rearranged}, \texttt{val:identity:id\_\allowbreak{}neq\_\allowbreak{}coeff}, \texttt{val:identity:id\_\allowbreak{}pow\_\allowbreak{}identity}, \texttt{val:identity:id\_\allowbreak{}rat\_\allowbreak{}equal}.
+
+\textbf{D.3 Strata tags.} The generator tags every instance with structural strata used for reporting (frequencies over all six splits): \texttt{poly} 6,267; \texttt{equal} 2,124; \texttt{rational} 2,979; \texttt{unequal} 1,236; \texttt{highdeg} 1,221; \texttt{mixed} 1,210; \texttt{factored} 1,161; \texttt{sum} 970; \texttt{integer-roots} 950; \texttt{chain} 919; \texttt{repeated} 882; \texttt{trig} 750; \texttt{near-miss} 734; \texttt{prod} 1,479; \texttt{exp} 686; \texttt{pf} 655; \texttt{cubic} 609; \texttt{log} 459; \texttt{irrational-roots} 455; \texttt{hard-direct} 428; \texttt{power} 363; \texttt{nested-chain} 330; \texttt{improper-ish} 335; \texttt{parts} 285; \texttt{subst} 285; \texttt{prod3} 283; \texttt{even} 272; \texttt{substitution} 272; \texttt{improper} 220; \texttt{twin-roots} 234; \texttt{degree} 246; \texttt{factorable} 485; \texttt{ood} 2,377; \texttt{unsupported} 200; \texttt{adversarial} 200; \texttt{unsupported-component} 67; \texttt{mixed-powers} 162; \texttt{large-coeff} 174; \texttt{quotient} 173; \texttt{complex-roots} 109; \texttt{sum-products} 83; \texttt{binomial} 55; \texttt{nested} 10.
+
+\textbf{D.4 Unsupported and adversarial construction (stress split).} The stress split is 400 instances drawn with seed \texttt{20261215:stress}:
+
+\textbf{D.5 Independent validation.} All six splits pass \texttt{benchmark/\allowbreak{}validate\_\allowbreak{}benchmark.py} with 0 hard failures across its checks (91 V5 tolerance warnings, \S\ref{sec:6.2}) (ground-truth re-derivation, family/stratum balance, hash uniqueness, skeleton disjointness, size manifest, and split-label consistency).
+

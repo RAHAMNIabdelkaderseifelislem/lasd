@@ -25,11 +25,11 @@ def main():
     new_src, n1 = re.subn(
         r"(\\begin\{abstract\}\n).*?(\n\\end\{abstract\})",
         lambda m: m.group(1) + body + m.group(2), src, count=1, flags=re.S)
-    new_src, n2 = re.subn(
-        r"(\\begin\{keywords\}\n).*?(\n\\end\{keywords\})",
-        lambda m: m.group(1) + kw + m.group(2), new_src, count=1, flags=re.S)
-    if n1 != 1 or n2 != 1:
-        print(f"markers not found: abstract={n1} keywords={n2}")
+    # JAIR kit: do not include keywords or CCS concepts. Keywords are not
+    # written to main.tex; abstract.txt keeps them for other outputs only.
+    n2 = 1
+    if n1 != 1:
+        print(f"abstract marker not found: abstract={n1}")
         return 1
     if new_src != src:
         open(MAIN, "w", encoding="utf-8").write(new_src)

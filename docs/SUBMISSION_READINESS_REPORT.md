@@ -57,3 +57,12 @@ Earlier build claims ("33 pp", "JAIR PASS" from the 30 Dec 01:30 pass) are super
 4. Human read-through of the full v5 PDF (G11).
 5. Optional: rerun the two cells with swallowed solver timeouts (`llm_bandit__stress`, `llm_retrieval__val`). Not required for the reported claims, which disclose them as bounded (`docs/RESEARCH_TASK_LEDGER.md`, 29–30 Dec entries).
 6. Rotate the GitHub personal access token. It was typed inline in shell commands during the session and should be treated as exposed.
+
+## JAIR-format submission package (30 Dec 2026)
+
+- Source: `latex/main.tex` (+ `body.tex`, `appendix.tex`, `references.bib`), using the JAIR AuthorKit `jair.cls` and `acmart.cls`, byte-identical to the kit.
+- Standalone package: `jair_submission/` (compiles from scratch to `main.pdf`, 35 pages, 0 errors, 0 undefined references). Public copy: `LASD_MANUSCRIPT_v5_JAIR.pdf`.
+- Changes for kit compliance: keywords block removed (the kit says not to include keywords or CCS concepts). Abstract synced from `latex/abstract.txt`.
+- Kept, with reasons: the `blx@opt@pre` shim in `main.tex`. The unmodified kit sample fails on this installation with `halid undefined`, so the shim is needed to compile. It does not change rendering. `\setlength{\emergencystretch}{3em}` is a line-breaking parameter, not a style command. Removing it raises overfull boxes from 3 to 18 (max 36 pt).
+- Needs editor or author values, not set here: `\acmVolume{83}`, `\acmArticle{1}`, `\acmMonth{12}`, `\acmYear{2026}` (the header reads "Vol. 83, Article 1, December 2026", an assumption); `\acmDOI{10.1613/jair.1.xxxxx}` (JAIR assigns the DOI at acceptance); `\JAIRAE{To be assigned}`; `\received` dates (absent).
+- Not verified: page layout by eye. No rasterizer is installed here, so layout was checked through the text layer and build logs only.

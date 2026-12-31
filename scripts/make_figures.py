@@ -1,10 +1,11 @@
-# NOTE (manuscript figure numbering): the TEXT numbers figures by first
-# appearance, which differs from these filenames:
-#   text Fig1=fig00_architecture, Fig2=fig09, Fig3=fig01, Fig4=fig04,
-#   Fig5=fig03, Fig6=fig05, Fig7=fig02, Fig8=fig10, Fig9=fig11,
-#   Fig10=fig08, Fig11=fig12, Fig12=fig06, Fig13=fig07.
-# Captions live in docs/templates/manuscript_v4_draft*.md — do not
-# renumber one without the other.
+# NOTE (manuscript figure numbering, checked against jair_submission/body.tex
+# on 30 Dec 2026): LaTeX numbers figures by first appearance, so the printed
+# numbers are: Fig1=fig00_architecture (scripts/make_architecture_figure.py),
+# Fig2=fig02_success_by_family, Fig3=fig01_success_rates, Fig4=fig04_paired_forest,
+# Fig5=fig03_status_stack, Fig6=fig05_cost_pareto, Fig7=fig10_op_complementarity,
+# Fig8=fig06_learning_curves, Fig9=fig07_cumulative_regret.
+# fig08, fig09, fig11, fig12 are generated here but are not in the manuscript.
+# Captions live in jair_submission/body.tex; change both together.
 #!/usr/bin/env python3
 """Programmatic figures for the LASD manuscript (>= 10).
 
@@ -126,20 +127,20 @@ def fig02_success_by_family(cells):
     arms = [a for a in ARMS_ORDER if "val" in cells.get(a, {})]
     if not arms:
         print("fig02: no cells"); return
-    fig, ax = plt.subplots(figsize=(8.5, 3.6))
-    w = 0.18
-    x = np.arange(len(fams))
-    for j, arm in enumerate(arms):
-        rates = []
-        for fam in fams:
+    # small multiples: one panel per family, arms on the x-axis (no overlapping bars or legend)
+    fig, axes = plt.subplots(1, len(fams), figsize=(9.5, 3.8), sharey=True)
+    for k, fam in enumerate(fams):
+        ax = axes[k]
+        for j, arm in enumerate(arms):
             recs = [r for r in cells[arm]["val"] if r.get("family") == fam]
-            rates.append(success_rate(recs)[0])
-        ax.bar(x + (j - len(arms) / 2) * w + w / 2, rates, w,
-               label=arm, color=COLORS[j % 20])
-    ax.set_xticks(x); ax.set_xticklabels(fams)
-    ax.set_ylabel("verified-success rate"); ax.set_ylim(0, 1.05)
-    ax.set_title("Per-family success on val")
-    ax.legend(ncol=4, frameon=False)
+            rate = success_rate(recs)[0]
+            ax.bar(j, rate, 0.8, color=COLORS[j % 20])
+        ax.set_xticks(range(len(arms)))
+        ax.set_xticklabels(arms, rotation=90, fontsize=6)
+        ax.set_title(fam, fontsize=9)
+        ax.set_ylim(0, 1.05)
+    axes[0].set_ylabel("verified-success rate")
+    fig.suptitle("Per-family verified success on validation (per arm)", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGS, "fig02_success_by_family.png"))
     plt.close(fig)
@@ -219,22 +220,50 @@ def fig04_paired_forest():
 
 
 def fig05_cost_pareto(cells):
+    """Manuscript Figure 6. x = median wall time over verified validation
+    episodes (log scale; the same statistic as Table 7), y = verified-success
+    rate on validation. The nine non-LLM arms sit at 0.02-0.03 s, so their
+    labels are listed in a column with leader lines instead of being placed
+    on the points."""
     arms = [a for a in ARMS_ORDER if "val" in cells.get(a, {})]
     if not arms:
         print("fig05: no cells"); return
-    fig, ax = plt.subplots(figsize=(5.6, 4.0))
-    for i, arm in enumerate(arms):
+    pts = {}
+    for arm in arms:
         recs = cells[arm]["val"]
         p, _, _ = success_rate(recs)
-        walls = [r.get("wall_s", 0.0) for r in recs
-                 if r.get("status") == "verified"]
-        mw = float(np.median(walls)) if walls else float("nan")
-        ax.scatter(mw, p, s=42, color=COLORS[i % 20], zorder=3)
-        ax.annotate(arm, (mw, p), textcoords="offset points",
-                    xytext=(5, 3), fontsize=7)
-    ax.set_xlabel("median wall time on verified instances (s)")
-    ax.set_ylabel("verified-success rate (val)")
-    ax.set_title("Success–cost Pareto view")
+        walls = [float(r["wall_s"]) for r in recs
+                 if r.get("status") == "verified" and r.get("wall_s") not in (None, "")]
+        pts[arm] = (float(np.median(walls)), 100.0 * p)
+    llm = [a for a in arms if a.startswith("llm_") or a == "sd_analogue"]
+    non = [a for a in arms if a not in llm]
+    fig, ax = plt.subplots(figsize=(6.6, 4.4))
+    ax.set_xscale("log")
+    for i, arm in enumerate(llm):
+        x, y = pts[arm]
+        ax.scatter(x, y, s=46, color=COLORS[(i + 12) % 20], zorder=3)
+        ax.annotate(arm, (x, y), textcoords="offset points", xytext=(6, 4), fontsize=8)
+    # non-LLM arms: group identical rounded success rates, one label row per group
+    groups = {}
+    for arm in non:
+        groups.setdefault(round(pts[arm][1], 2), []).append(arm)
+    rows = sorted(groups.items(), key=lambda kv: -kv[0])
+    label_x = 0.075
+    for j, (y, members) in enumerate(rows):
+        x = float(np.median([pts[a][0] for a in members]))
+        ly = 102.2 - 3.6 * j
+        ax.scatter([pts[a][0] for a in members], [y] * len(members), s=46,
+                   color=[COLORS[arms.index(a) % 20] for a in members], zorder=3)
+        ax.plot([x, label_x], [y, ly], color="0.6", lw=0.6, zorder=2)
+        ax.text(label_x * 1.06, ly, ", ".join(members) + f"  ({y:.2f}%)",
+                fontsize=7.5, va="center")
+    ax.set_xlim(0.012, 60)
+    ax.set_ylim(55, 104)
+    ax.set_xticks([0.01, 0.1, 1, 10])
+    ax.set_xticklabels(["0.01", "0.1", "1", "10"])
+    ax.set_xlabel("median wall time over verified validation episodes (s, log scale)")
+    ax.set_ylabel("verified-success rate, validation (%)")
+    ax.set_title("Success–cost view (validation split)")
     fig.tight_layout()
     fig.savefig(os.path.join(FIGS, "fig05_cost_pareto.png"))
     plt.close(fig)
@@ -310,8 +339,8 @@ def fig07_cumulative_regret():
                           for r in recs])
         ax.plot(loss / np.arange(1, len(loss) + 1), label=arm, lw=1.4)
     ax.set_xlabel("instances seen (chronological)")
-    ax.set_ylabel("cumulative 0-1 regret / t")
-    ax.set_title("Prequential cumulative regret (lower is better)")
+    ax.set_ylabel("cumulative 0-1 loss / t")
+    ax.set_title("Prequential cumulative 0-1 loss (1 - verified; lower is better)")
     ax.legend(ncol=3, frameon=False)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGS, "fig07_cumulative_regret.png"))
@@ -407,21 +436,25 @@ def fig10_op_complementarity():
     fams = sorted(A.get("families", {}))
     if not fams:
         print("fig10: no families"); return
-    fig, axes = plt.subplots(1, len(fams), figsize=(3.1 * len(fams), 3.0),
-                             sharey=True)
-    if len(fams) == 1:
-        axes = [axes]
+    # 2x2 layout with staggered label offsets so operator names do not collide
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.6), sharey=True)
+    axes = list(axes.ravel())
     for ax, fam in zip(axes, fams):
         per = A["families"][fam].get("per_op", {})
-        for op, st in per.items():
-            ax.scatter(st["n"], st["rate"], s=36)
-            ax.annotate(op.replace("_", "\n"), (st["n"], st["rate"]),
-                        fontsize=5.5, textcoords="offset points",
-                        xytext=(3, 3))
-        ax.set_title(fam)
-        ax.set_xlabel("applicable samples (n)")
-        ax.set_ylim(0.5, 1.05)
+        for i, (op, st) in enumerate(sorted(per.items(), key=lambda t: t[1]["n"])):
+            ax.scatter(st["n"], st["rate"], s=30)
+            dy = 6 if (i % 2 == 0 or st["rate"] < 0.6) else -14
+            label = op.replace("_", " ")
+            if len(label) > 14:
+                label = label.replace(" ", "\n", 1)
+            ax.annotate(label, (st["n"], st["rate"]),
+                        fontsize=6, textcoords="offset points",
+                        xytext=(4, dy), ha="left")
+        ax.set_title(fam, fontsize=9)
+        ax.set_xlabel("applicable samples (n)", fontsize=8)
+        ax.set_ylim(0.45, 1.12)
     axes[0].set_ylabel("op success rate")
+    axes[2].set_ylabel("op success rate")
     fig.suptitle("Operator coverage vs success (val audit)", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGS, "fig10_op_complementarity.png"))

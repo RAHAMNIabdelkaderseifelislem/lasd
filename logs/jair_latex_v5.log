@@ -15,65 +15,985 @@ Document Class: amsart 2020/05/29 v2.20.6
 For additional information on amsmath, use the `?' option.
 (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg)) (/home/user/.TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/totpages/totpages.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/everyshi/everyshi.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/environ/environ.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/trimspaces/trimspaces.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/user/.TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/url/url.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/home/user/.TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperxmp/hyperxmp.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/ifmtarg/ifmtarg.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/ifthen.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/oberdiek/ifdraft.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/iftex/ifluatex.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/home/user/.TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/user/.TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/ncctools/manyfoot.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/ncctools/nccfoots.sty)) (/home/user/.TinyTeX/texmf-dist/tex/generic/pdftex/glyphtounicode.tex) (/home/user/.TinyTeX/texmf-dist/tex/latex/cmap/cmap.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty<<t1.cmap>>) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/libertine.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/iftex/ifxetex.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/textcomp.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/fontaxes/fontaxes.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/figureversions/figureversions.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/LinLibertine_I.tex)) (/home/user/.TinyTeX/texmf-dist/tex/latex/inconsolata/zi4.sty `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/newtxmath.sty `newtxmath' v1.754, 2024/09/22 Math macros based originally on txfonts (msharpe) (/home/user/.TinyTeX/texmf-dist/tex/latex/oberdiek/centernot.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/kastrup/binhex.tex)
 amsthm NOT loaded
-) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption-ams-smf.sto))) (/home/user/.TinyTeX/texmf-dist/tex/latex/float/float.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/comment/comment.sty Excluding comment 'comment') Excluding comment 'CCSXML' (/home/user/.TinyTeX/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty) Special comment 'acks' (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxLibertineT-TLF.fd)) (/home/user/.TinyTeX/texmf-dist/tex/latex/textcase/textcase.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/xifthen/xifthen.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/calc.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/xspace.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/verbatim.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense-english.ldf))) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-dm.def) (./acmdatamodel.dbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-compat.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.def) (./acmauthoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear-comp.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/standard.bbx))) (/home/user/.TinyTeX/texmf-dist/tex/latex/xpatch/xpatch.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/l3packages/xparse/xparse.sty))) (./acmauthoryear.cbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/cbx/authoryear-comp.cbx)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/array.sty) Include comment 'screenonly' Excluding comment 'printonly' Include comment 'anonsuppress' (/home/user/.TinyTeX/texmf-dist/tex/latex/ccicons/ccicons.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.cfg)) (./main.aux) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/omlnxlmi.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxexa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmsntxsy.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmxntxexx.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/OT1LinuxLibertineT-TLF.fd)<<ot1.cmap>> (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxmia.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsym.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsyc.fd) (./main.out) (./main.out) (/home/user/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption-ams-smf.sto))) (/home/user/.TinyTeX/texmf-dist/tex/latex/float/float.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/comment/comment.sty Excluding comment 'comment') Excluding comment 'CCSXML' (/home/user/.TinyTeX/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty) Special comment 'acks' (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxLibertineT-TLF.fd)) (/home/user/.TinyTeX/texmf-dist/tex/latex/textcase/textcase.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/xifthen/xifthen.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/calc.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/xspace.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/verbatim.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense-english.ldf))) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-dm.def) (./acmdatamodel.dbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-compat.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.def) (./acmauthoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear-comp.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/standard.bbx))) (/home/user/.TinyTeX/texmf-dist/tex/latex/xpatch/xpatch.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/l3packages/xparse/xparse.sty))) (./acmauthoryear.cbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/cbx/authoryear-comp.cbx)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/placeins/placeins.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/array.sty) Include comment 'screenonly' Excluding comment 'printonly' Include comment 'anonsuppress' (/home/user/.TinyTeX/texmf-dist/tex/latex/ccicons/ccicons.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.cfg))
+No file main.aux.
+(/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/omlnxlmi.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxexa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmsntxsy.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmxntxexx.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/OT1LinuxLibertineT-TLF.fd)<<ot1.cmap>> (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxmia.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsym.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsyc.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
-(/home/user/.TinyTeX/texmf-dist/tex/latex/upquote/upquote.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/ltcaption.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/american.lbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx)) (./main.bbl) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxLibertineT-TLF.fd) [1.1{/home/user/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_afusau.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_ncsllp.enc} </home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/images/doclicense-CC-by-88x31.pdf>] (./body.tex (/home/user/.TinyTeX/texmf-dist/tex/latex/inconsolata/t1zi4.fd) [2.2{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_7grukw.enc}] [3.3{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc}]
-Overfull \hbox (3.16748pt too wide) in paragraph at lines 53--53
+(/home/user/.TinyTeX/texmf-dist/tex/latex/upquote/upquote.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/ltcaption.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/american.lbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx))
+No file main.bbl.
+(/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxLibertineT-TLF.fd)
+
+LaTeX Warning: Reference `sec:5.2' on page 1 undefined on input line 122.
+
+[1.1{/home/user/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_afusau.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_ncsllp.enc} </home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/images/doclicense-CC-by-88x31.pdf>]
+
+LaTeX Warning: Reference `TotPages' on page 2 undefined on input line 122.
+
+(./body.tex
+
+LaTeX Warning: Citation 'ref34' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref26' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref41' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref2' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref10' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref13' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref19' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref29' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref7' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref16' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref22' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref35' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref36' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref37' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref38' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref39' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref17' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'ref18' on page 2 undefined on input line 6.
+
+[2.2{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_7grukw.enc}] (/home/user/.TinyTeX/texmf-dist/tex/latex/inconsolata/t1zi4.fd)
+
+LaTeX Warning: Reference `sec:5.2' on page 3 undefined on input line 12.
+
+
+LaTeX Warning: Reference `sec:5.3' on page 3 undefined on input line 12.
+
+
+LaTeX Warning: Reference `sec:5.1' on page 3 undefined on input line 12.
+
+
+LaTeX Warning: Reference `sec:8' on page 3 undefined on input line 14.
+
+
+LaTeX Warning: Reference `sec:8.3' on page 3 undefined on input line 14.
+
+
+LaTeX Warning: Reference `sec:8.6' on page 3 undefined on input line 15.
+
+
+LaTeX Warning: Reference `sec:2' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:3' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:4' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:5' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:6' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:7' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:8' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:9' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:10' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:11' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:12' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:13' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:14' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Reference `sec:16' on page 3 undefined on input line 19.
+
+
+LaTeX Warning: Citation 'ref19' on page 3 undefined on input line 23.
+
+
+LaTeX Warning: Citation 'ref10' on page 3 undefined on input line 23.
+
+
+LaTeX Warning: Citation 'ref29' on page 3 undefined on input line 23.
+
+
+LaTeX Warning: Citation 'ref4' on page 3 undefined on input line 23.
+
+
+LaTeX Warning: Citation 'ref2' on page 3 undefined on input line 23.
+
+
+LaTeX Warning: Citation 'ref1' on page 3 undefined on input line 23.
+
+
+LaTeX Warning: Citation 'ref13' on page 3 undefined on input line 23.
+
+
+LaTeX Warning: Citation 'ref25' on page 3 undefined on input line 23.
+
+
+LaTeX Warning: Citation 'ref40' on page 3 undefined on input line 23.
+
+[3.3{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc}]
+
+LaTeX Warning: Citation 'ref28' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref27' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref33' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref32' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref31' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref39' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref30' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref8' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref5' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref35' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref36' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref38' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref37' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref6' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref12' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref14' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref24' on page 4 undefined on input line 26.
+
+
+LaTeX Warning: Citation 'ref34' on page 4 undefined on input line 29.
+
+
+LaTeX Warning: Citation 'ref26' on page 4 undefined on input line 31.
+
+
+LaTeX Warning: Citation 'ref41' on page 4 undefined on input line 33.
+
+
+LaTeX Warning: Citation 'ref18' on page 4 undefined on input line 33.
+
+
+LaTeX Warning: Citation 'ref40' on page 4 undefined on input line 35.
+
+
+LaTeX Warning: Citation 'ref36' on page 4 undefined on input line 35.
+
+
+LaTeX Warning: Citation 'ref39' on page 4 undefined on input line 35.
+
+
+LaTeX Warning: Citation 'ref15' on page 4 undefined on input line 38.
+
+
+LaTeX Warning: Citation 'ref20' on page 4 undefined on input line 38.
+
+
+LaTeX Warning: Citation 'ref21' on page 4 undefined on input line 38.
+
+
+LaTeX Warning: Citation 'ref3' on page 4 undefined on input line 38.
+
+
+LaTeX Warning: Citation 'ref26' on page 4 undefined on input line 38.
+
+
+LaTeX Warning: Citation 'ref11' on page 4 undefined on input line 38.
+
+
+LaTeX Warning: Citation 'ref9' on page 4 undefined on input line 38.
+
+
+LaTeX Warning: Citation 'ref23' on page 4 undefined on input line 38.
+
+
+Underfull \vbox (badness 2698) has occurred while \output is active [4.4]
+
+LaTeX Warning: Reference `tab:1' on page 5 undefined on input line 41.
+
+
+LaTeX Warning: Citation 'ref34' on page 5 undefined on input line 53.
+
+
+LaTeX Warning: Citation 'ref26' on page 5 undefined on input line 54.
+
+
+Overfull \hbox (3.16748pt too wide) in paragraph at lines 54--54
 []|\T1/LinuxLibertineT-TLF/m/n/8 (-20) AlphaIntegrator 
-[4.4] [5.5{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_kijugd.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}]
 
-Class acmart Warning: A possible image without description on input line 130.
-
-[6.6 <./figures/fig00_architecture.png>] [7.7] [8.8] [9.9] [10.10] [11.11] [12.12]
-
-Class acmart Warning: A possible image without description on input line 346.
-
-[13.13] [14.14] [15.15]
-
-Class acmart Warning: A possible image without description on input line 434.
+LaTeX Warning: Citation 'ref41' on page 5 undefined on input line 55.
 
 
-Class acmart Warning: A possible image without description on input line 440.
+LaTeX Warning: Citation 'ref40' on page 5 undefined on input line 56.
 
 
-Class acmart Warning: A possible image without description on input line 495.
+LaTeX Warning: Citation 'ref37' on page 5 undefined on input line 57.
 
 
-Class acmart Warning: A possible image without description on input line 501.
+LaTeX Warning: Citation 'ref36' on page 5 undefined on input line 57.
+
+[5.5]
+
+LaTeX Warning: Reference `sec:7.1' on page 6 undefined on input line 83.
 
 
-Class acmart Warning: A possible image without description on input line 533.
+LaTeX Warning: Reference `tab:7' on page 6 undefined on input line 91.
 
-[16.16] [17.17 <./figures/fig02_success_by_family.png> <./figures/fig01_success_rates.png>] [18.18 <./figures/fig04_paired_forest.png>] [19.19 <./figures/fig03_status_stack.png> <./figures/fig05_cost_pareto.png>] [20.20 <./figures/fig10_op_complementarity.png>]
 
-Class acmart Warning: A possible image without description on input line 623.
+LaTeX Warning: Reference `sec:4.7' on page 6 undefined on input line 93.
 
-[21.21]
 
-Class acmart Warning: A possible image without description on input line 629.
+LaTeX Warning: Reference `fig:9' on page 6 undefined on input line 95.
 
-[22.22 <./figures/fig06_learning_curves.png> <./figures/fig07_cumulative_regret.png>]
+
+LaTeX Warning: Reference `fig:1' on page 6 undefined on input line 122.
+
+
+Class acmart Warning: A possible image without description on input line 129.
+
+
+LaTeX Warning: Reference `sec:5.1' on page 6 undefined on input line 131.
+
+[6.6{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_kijugd.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}]
+
+LaTeX Warning: Reference `sec:7.1' on page 7 undefined on input line 148.
+
+[7.7 <./figures/fig00_architecture.png>]
+
+LaTeX Warning: Reference `tab:2' on page 8 undefined on input line 166.
+
+
+LaTeX Warning: Reference `sec:4' on page 8 undefined on input line 171.
+
+
+LaTeX Warning: Reference `sec:4' on page 8 undefined on input line 171.
+
+
+Overfull \hbox (17.64333pt too wide) in paragraph at lines 173--193
+ [][] 
+[8.8]
+
+LaTeX Warning: Reference `tab:3' on page 9 undefined on input line 208.
+
+
+LaTeX Warning: Reference `sec:5.3' on page 9 undefined on input line 208.
+
+
+LaTeX Warning: Reference `tab:3' on page 9 undefined on input line 208.
+
+
+Underfull \vbox (badness 1910) has occurred while \output is active [9.9]
+
+LaTeX Warning: Reference `sec:5.3' on page 10 undefined on input line 229.
+
+
+LaTeX Warning: Reference `tab:52' on page 10 undefined on input line 234.
+
+
+LaTeX Warning: Reference `tab:52' on page 10 undefined on input line 234.
+
+
+LaTeX Warning: Reference `tab:52' on page 10 undefined on input line 236.
+
+[10.10]
+Underfull \vbox (badness 10000) has occurred while \output is active [11.11]
+
+LaTeX Warning: Reference `sec:10' on page 12 undefined on input line 284.
+
+
+LaTeX Warning: Reference `tab:5' on page 12 undefined on input line 296.
+
+
+LaTeX Warning: Reference `fig:2' on page 12 undefined on input line 296.
+
+
+LaTeX Warning: Reference `fig:3' on page 12 undefined on input line 296.
+
+
+LaTeX Warning: Reference `tab:6' on page 12 undefined on input line 296.
+
+[12.12]
+
+LaTeX Warning: Reference `fig:4' on page 13 undefined on input line 299.
+
+
+LaTeX Warning: Reference `fig:5' on page 13 undefined on input line 299.
+
+
+LaTeX Warning: Reference `tab:7' on page 13 undefined on input line 299.
+
+
+LaTeX Warning: Reference `tab:8' on page 13 undefined on input line 299.
+
+
+LaTeX Warning: Reference `sec:8' on page 13 undefined on input line 302.
+
+
+LaTeX Warning: Reference `tab:5b' on page 13 undefined on input line 302.
+
+[13.13]
+
+LaTeX Warning: Reference `tab:9' on page 14 undefined on input line 338.
+
+
+LaTeX Warning: Reference `tab:9' on page 14 undefined on input line 338.
+
+
+LaTeX Warning: Reference `tab:7' on page 14 undefined on input line 345.
+
+
+LaTeX Warning: Reference `tab:8' on page 14 undefined on input line 345.
+
+
+LaTeX Warning: Reference `tab:10' on page 14 undefined on input line 345.
+
+
+LaTeX Warning: Reference `tab:12' on page 14 undefined on input line 345.
+
+
+LaTeX Warning: Reference `tab:7' on page 14 undefined on input line 347.
+
+[14.14]
+
+LaTeX Warning: Reference `tab:5b' on page 15 undefined on input line 349.
+
+
+LaTeX Warning: Reference `sec:8.4' on page 15 undefined on input line 349.
+
+
+Class acmart Warning: A possible image without description on input line 386.
+
+[15.15 <./figures/fig02_success_by_family.png>] [16.16] [17.17]
+
+Class acmart Warning: A possible image without description on input line 474.
+
+
+Class acmart Warning: A possible image without description on input line 480.
+
+
+Class acmart Warning: A possible image without description on input line 535.
+
+
+Class acmart Warning: A possible image without description on input line 541.
+
+
+Class acmart Warning: A possible image without description on input line 573.
+
+[18.18 <./figures/fig01_success_rates.png>]
+Underfull \vbox (badness 1661) has occurred while \output is active [19.19 <./figures/fig04_paired_forest.png>] [20.20 <./figures/fig03_status_stack.png>]
+
+LaTeX Warning: Reference `sec:8.3' on page 21 undefined on input line 602.
+
+
+LaTeX Warning: Reference `sec:8.6' on page 21 undefined on input line 602.
+
+[21.21 <./figures/fig05_cost_pareto.png>] [22.22 <./figures/fig10_op_complementarity.png>]
+
+LaTeX Warning: Reference `sec:9.1' on page 23 undefined on input line 604.
+
+
+LaTeX Warning: Reference `sec:9.3' on page 23 undefined on input line 604.
+
+
+LaTeX Warning: Reference `tab:10' on page 23 undefined on input line 607.
+
+
+LaTeX Warning: Reference `sec:3' on page 23 undefined on input line 607.
+
+
+LaTeX Warning: Reference `sec:7.1' on page 23 undefined on input line 609.
+
+
+LaTeX Warning: Reference `tab:7' on page 23 undefined on input line 609.
+
+
+LaTeX Warning: Reference `tab:10' on page 23 undefined on input line 611.
+
+
+LaTeX Warning: Reference `tab:11' on page 23 undefined on input line 613.
+
+
+LaTeX Warning: Reference `tab:11' on page 23 undefined on input line 613.
+
+
 Underfull \vbox (badness 4927) has occurred while \output is active [23.23]
-Underfull \vbox (badness 4927) has occurred while \output is active [24.24] [25.25]
-Underfull \vbox (badness 10000) has occurred while \output is active [26.26]
-Underfull \hbox (badness 1028) in paragraph at lines 727--728
+
+LaTeX Warning: Reference `sec:7' on page 24 undefined on input line 656.
+
+
+LaTeX Warning: Reference `tab:12' on page 24 undefined on input line 659.
+
+
+LaTeX Warning: Reference `fig:8' on page 24 undefined on input line 659.
+
+
+LaTeX Warning: Reference `fig:9' on page 24 undefined on input line 659.
+
+
+LaTeX Warning: Reference `fig:8' on page 24 undefined on input line 683.
+
+
+LaTeX Warning: Reference `fig:9' on page 24 undefined on input line 683.
+
+[24.24]
+
+Class acmart Warning: A possible image without description on input line 692.
+
+
+Class acmart Warning: A possible image without description on input line 698.
+
+
+LaTeX Warning: Reference `sec:5.2' on page 25 undefined on input line 709.
+
+
+LaTeX Warning: Reference `sec:5.2' on page 25 undefined on input line 709.
+
+[25.25 <./figures/fig06_learning_curves.png>]
+
+LaTeX Warning: Reference `sec:7.1' on page 26 undefined on input line 712.
+
+
+LaTeX Warning: Reference `tab:5b' on page 26 undefined on input line 713.
+
+
+LaTeX Warning: Reference `sec:3' on page 26 undefined on input line 716.
+
+
+Underfull \vbox (badness 1881) has occurred while \output is active [26.26 <./figures/fig07_cumulative_regret.png>]
+
+LaTeX Warning: Reference `sec:9.1' on page 27 undefined on input line 718.
+
+
+LaTeX Warning: Citation 'ref34' on page 27 undefined on input line 719.
+
+
+LaTeX Warning: Citation 'ref26' on page 27 undefined on input line 719.
+
+
+LaTeX Warning: Citation 'ref41' on page 27 undefined on input line 719.
+
+
+LaTeX Warning: Reference `sec:7.1' on page 27 undefined on input line 719.
+
+
+LaTeX Warning: Reference `tab:1' on page 27 undefined on input line 719.
+
+
+LaTeX Warning: Reference `sec:5.2' on page 27 undefined on input line 723.
+
+
+LaTeX Warning: Reference `sec:8.3' on page 27 undefined on input line 725.
+
+
+LaTeX Warning: Reference `tab:5b' on page 27 undefined on input line 725.
+
+
+Underfull \vbox (badness 4927) has occurred while \output is active [27.27]
+
+LaTeX Warning: Reference `sec:8.1' on page 28 undefined on input line 727.
+
+
+LaTeX Warning: Reference `sec:8.3' on page 28 undefined on input line 727.
+
+
+LaTeX Warning: Reference `sec:8.4' on page 28 undefined on input line 729.
+
+
+LaTeX Warning: Reference `sec:14' on page 28 undefined on input line 733.
+
+
+LaTeX Warning: Reference `sec:10' on page 28 undefined on input line 733.
+
+
+LaTeX Warning: Reference `tab:10' on page 28 undefined on input line 733.
+
+
+LaTeX Warning: Reference `tab:11' on page 28 undefined on input line 733.
+
+
+LaTeX Warning: Reference `sec:7.2' on page 28 undefined on input line 733.
+
+
+LaTeX Warning: Reference `sec:9.1' on page 28 undefined on input line 733.
+
+
+LaTeX Warning: Reference `sec:8.5' on page 28 undefined on input line 733.
+
+
+LaTeX Warning: Reference `sec:10' on page 28 undefined on input line 735.
+
+
+LaTeX Warning: Reference `sec:8.4' on page 28 undefined on input line 735.
+
+
+LaTeX Warning: Reference `sec:9' on page 28 undefined on input line 735.
+
+
+Underfull \vbox (badness 4927) has occurred while \output is active [28.28]
+
+LaTeX Warning: Reference `sec:7.1' on page 29 undefined on input line 764.
+
+
+LaTeX Warning: Reference `sec:5.2' on page 29 undefined on input line 764.
+
+[29.29]
+
+LaTeX Warning: Reference `sec:4.4' on page 30 undefined on input line 786.
+
+
+LaTeX Warning: Reference `tab:5' on page 30 undefined on input line 786.
+
+
+LaTeX Warning: Reference `tab:6' on page 30 undefined on input line 786.
+
+
+LaTeX Warning: Reference `tab:7' on page 30 undefined on input line 786.
+
+
+LaTeX Warning: Reference `tab:10' on page 30 undefined on input line 786.
+
+
+Underfull \hbox (badness 1028) in paragraph at lines 796--797
 \T1/zi4/m/n/10 *\T1/LinuxLibertineT-TLF/m/n/10 (+20) ). Struc-tural skele-tons never strad-dle train/IID/OOD, and parameter-level in-stance hashes are unique
 
-Underfull \hbox (badness 10000) in paragraph at lines 727--728
+Underfull \hbox (badness 10000) in paragraph at lines 796--797
 \T1/zi4/m/n/10 val:diff:d_chain_sin\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:diff:d_sum_mixed\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:diff:d_prod_poly_trig\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:int:i_poly_sum\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
 
-Underfull \hbox (badness 10000) in paragraph at lines 727--728
+Underfull \hbox (badness 10000) in paragraph at lines 796--797
 \T1/zi4/m/n/10 quad_irr\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:eq:eq_int_roots\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:eq:eq_cubic_rational\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:identity:id_eq_rearranged\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
-) [27.27]
-Underfull \hbox (badness 1881) in paragraph at lines 127--127
-[][]\T1/LinuxLibertineT-TLF/m/n/8 (+20) A. Meurer, C. P. Smith, M. Pa-procki, et al.. 2017. ^^P  SymPy: sym-bolic com-put-ing in Python.^^Q \T1/LinuxLibertineT-TLF/m/it/8 (+20) PeerJ Com-puter Sci-ence, 3, e103.
-[28.28] (./appendix.tex [29.29]) [30.30] [31.31] [32.32] [33.33]
-Underfull \vbox (badness 3009) has occurred while \output is active [34.34]
+
+Underfull \vbox (badness 10000) has occurred while \output is active [30.30]
+
+LaTeX Warning: Reference `sec:6.2' on page 31 undefined on input line 802.
+
+)
+
+LaTeX Warning: Empty bibliography on input line 126.
+
+(./appendix.tex
+
+LaTeX Warning: Reference `sec:B' on page 31 undefined on input line 8.
+
+
+LaTeX Warning: Reference `sec:4.4' on page 31 undefined on input line 22.
+
+
+LaTeX Warning: Reference `sec:5.1' on page 31 undefined on input line 26.
+
+[31.31]
+
+LaTeX Warning: Reference `tab:B1' on page 32 undefined on input line 43.
+
+[32.32]
+
+LaTeX Warning: Reference `sec:3' on page 33 undefined on input line 197.
+
+
+LaTeX Warning: Reference `sec:3' on page 33 undefined on input line 197.
+
+
+Overfull \hbox (48.27827pt too wide) in paragraph at lines 199--213
+ [][] 
+[33.33] [34.34] [35.35] [36.36] [37.37]
+
+LaTeX Warning: Reference `sec:7' on page 38 undefined on input line 282.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Verified-success
+
+Underfull \hbox (badness 5161) in paragraph at lines 297--297
+\OML/nxlmi/m/it/8 n$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) all test episodes in
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Headline mea-sure.
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+\T1/zi4/m/n/8 budget\T1/LinuxLibertineT-TLF/m/n/8 (+20) , \T1/zi4/m/n/8 error\T1/LinuxLibertineT-TLF/m/n/8 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+\T1/zi4/m/n/8 rejected\T1/LinuxLibertineT-TLF/m/n/8 (+20) , and
+
+Underfull \hbox (badness 3746) in paragraph at lines 297--297
+\T1/zi4/m/n/8 unsupported \T1/LinuxLibertineT-TLF/m/n/8 (+20) count
+
+LaTeX Warning: Reference `tab:8' on page 38 undefined on input line 297.
+
+
+Underfull \hbox (badness 4001) in paragraph at lines 297--297
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) H1, H2, H5: adap-
+
+Underfull \hbox (badness 4726) in paragraph at lines 297--297
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) tive or LLM arms
+
+Underfull \hbox (badness 1400) in paragraph at lines 297--297
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cost than ref-er-ence
+
+LaTeX Warning: Reference `tab:5' on page 38 undefined on input line 297.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--298
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Validation:
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) llm_bandit 90.85%,
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) llm_only 84.85%;
+
+Underfull \hbox (badness 1783) in paragraph at lines 298--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) 10,000 paired boot-strap
+
+Underfull \hbox (badness 3000) in paragraph at lines 298--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) re-sam-ples, seed 987654
+
+Underfull \hbox (badness 2384) in paragraph at lines 298--298
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Compares arms on
+
+LaTeX Warning: Reference `sec:8.3' on page 38 undefined on input line 298.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 298--299
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) IID llm_bandit
+
+Underfull \hbox (badness 10000) in paragraph at lines 298--299
+\LMS/ntxsy/m/n/8 ^^@$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) ucb1 $\LMS/ntxsy/m/n/8 ^^@\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 12\OML/nxlmi/m/it/8 :\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 4$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) pp
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Two-sided bi-no-mial
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) test on dis-cor-dant
+
+Underfull \hbox (badness 5711) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) counts $\OML/nxlmi/m/it/8 b[]$\T1/LinuxLibertineT-TLF/m/n/8 (+20) , $\OML/nxlmi/m/it/8 b[]$\T1/LinuxLibertineT-TLF/m/n/8 (+20) ; Holm
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) within each fam-ily
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) (\T1/zi4/m/n/8 analyze_results.py\T1/LinuxLibertineT-TLF/m/n/8 (+20) :
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) suc-cess dif-fer-ences
+
+LaTeX Warning: Reference `sec:8.3' on page 38 undefined on input line 299.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--300
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) IID llm_bandit vs
+
+Underfull \hbox (badness 2865) in paragraph at lines 300--300
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Cohen's $\OML/nxlmi/m/it/8 h$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) and
+
+Underfull \hbox (badness 6978) in paragraph at lines 300--300
+[]|$\OML/nxlmi/m/it/8 h \U/ntxmia/m/it/8 = \OT1/LinuxLibertineT-TLF/m/n/8 (+20) 2 [] [] \LMS/ntxsy/m/n/8 ^^@
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 2 [] []$\T1/LinuxLibertineT-TLF/m/n/8 (+20) ; odds
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ra-tio with Haldane--
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) Anscombe $\LMS/ntxsy/m/n/8 Ï\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 0\OML/nxlmi/m/it/8 :\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 5$
+
+LaTeX Warning: Reference `tab:6' on page 38 undefined on input line 300.
+
+
+Underfull \hbox (badness 3849) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) wall time over
+
+Underfull \hbox (badness 6808) in paragraph at lines 301--301
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Median and 95th per-
+
+Underfull \hbox (badness 2237) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) centile of \T1/zi4/m/n/8 wall_s \T1/LinuxLibertineT-TLF/m/n/8 (+20) over
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ver-i-fied test episodes
+
+LaTeX Warning: Reference `fig:5' on page 38 undefined on input line 301.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Wall dis-tri-bu-tion;
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Protocol Ÿ6 sec-
+
+Underfull \hbox (badness 5519) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ondary met-ric; H1
+
+LaTeX Warning: Reference `tab:7' on page 38 undefined on input line 301.
+
+
+Underfull \hbox (badness 1661) in paragraph at lines 301--302
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) me-dian 10.3 s, p95
+
+Underfull \hbox (badness 5490) in paragraph at lines 302--302
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) and LLM calls
+
+Underfull \hbox (badness 10000) in paragraph at lines 302--302
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Mean \T1/zi4/m/n/8 wall_s \T1/LinuxLibertineT-TLF/m/n/8 (+20) and
+
+Underfull \hbox (badness 2253) in paragraph at lines 302--302
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Cost in-clud-ing fail-
+
+LaTeX Warning: Reference `tab:7' on page 38 undefined on input line 302.
+
+
+Underfull \hbox (badness 2103) in paragraph at lines 302--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Validation llm_only
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Verifier false-
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) accept and
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Corrupted and
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) valid cases per
+
+Underfull \hbox (badness 2884) in paragraph at lines 303--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) H3: FA near 0 on
+
+LaTeX Warning: Reference `tab:3' on page 38 undefined on input line 303.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) High-precision
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) con-fir-ma-tion
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) (direct-solver
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Separates ver-i-fied
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Confirmed, un-
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) de-ter-mined, and
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) seed-dependent
+
+Underfull \hbox (badness 1354) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Post hoc (added in
+
+LaTeX Warning: Reference `sec:5.2' on page 38 undefined on input line 304.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) 4,957 of 6,828 ac-
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cepted con-firmed;
+
+Underfull \hbox (badness 1810) in paragraph at lines 304--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) 18 of 7,020 cor-rect
+
+Underfull \hbox (badness 6284) in paragraph at lines 305--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Ablation dif-fer-
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Paired $\U/ntxmia/m/it/8 ^^A$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) pp = suc-
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cess(ablation) $\LMS/ntxsy/m/n/8 ^^@$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) suc-
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cess(llm_bandit) on
+
+Underfull \hbox (badness 1762) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) the first 500 val-i-da-tion
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) diff in-stances; paired
+
+Underfull \hbox (badness 5260) in paragraph at lines 305--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Isolates com-po-nent
+
+LaTeX Warning: Reference `sec:9.1' on page 38 undefined on input line 305.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) H4 (pro-to-col Ÿ1):
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) mem-ory im-proves
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) re-ten-tion over
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) memory-free vari-
+
+LaTeX Warning: Reference `sec:9.1' on page 38 undefined on input line 306.
+
+
+Underfull \hbox (badness 3713) in paragraph at lines 306--307
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Full seen $\LMS/ntxsy/m/n/8 Ï\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 0\OML/nxlmi/m/it/8 :\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 8$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) pp;
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Prequential
+
+Underfull \hbox (badness 3482) in paragraph at lines 307--307
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cu-mu-la-tive 0--1
+
+Underfull \hbox (badness 1394) in paragraph at lines 307--307
+[]|$[][] \U/ntxmia/m/it/8 = \OT1/LinuxLibertineT-TLF/m/n/8 (+20) 1 \LMS/ntxsy/m/n/8 ^^@ [][]$\T1/LinuxLibertineT-TLF/m/n/8 (+20) ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) run-ning mean over
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+\OML/nxlmi/m/it/8 t$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) (\T1/zi4/m/n/8 make_figures.py\T1/LinuxLibertineT-TLF/m/n/8 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Online adap-ta-tion
+
+LaTeX Warning: Reference `fig:9' on page 38 undefined on input line 307.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--308
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) no nu-meric re-sult
+
+Underfull \hbox (badness 2875) in paragraph at lines 308--308
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Post hoc se-lec-
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Rule match and root
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) agree-ment from
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) recorded root op-er-a-
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) chosen-root suc-cess
+
+Underfull \hbox (badness 1590) in paragraph at lines 308--308
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Explains the strate-
+
+LaTeX Warning: Reference `tab:8.5' on page 38 undefined on input line 308.
+
+
+LaTeX Warning: Reference `sec:8.6' on page 38 undefined on input line 308.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 309--309
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Bandit re-ward
+
+Underfull \hbox (badness 10000) in paragraph at lines 309--309
+[]|$\OML/nxlmi/m/it/8 r \U/ntxmia/m/it/8 = \LMS/ntxsy/m/n/8 ¹\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 2\OML/nxlmi/m/it/8 V \LMS/ntxsy/m/n/8 ^^@ \OT1/LinuxLibertineT-TLF/m/n/8 (+20) 1\LMS/ntxsy/m/n/8 º ^^@
+
+Underfull \hbox (badness 1158) in paragraph at lines 309--309
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) up-dated per episode in
+
+Underfull \hbox (badness 7925) in paragraph at lines 309--309
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) and ver-i-fied out-
+[38.38])
+Underfull \vbox (badness 1158) has occurred while \output is active [39.39]
+
+LaTeX Warning: Reference `sec:7.3' on page 40 undefined on input line 173.
+
+
+LaTeX Warning: Reference `sec:7.2' on page 40 undefined on input line 175.
+
+
+LaTeX Warning: Reference `sec:7.1' on page 40 undefined on input line 183.
+
+
+LaTeX Warning: Reference `sec:7.2' on page 40 undefined on input line 187.
+
+
+Underfull \vbox (badness 1052) has occurred while \output is active [40.40]
+
+LaTeX Warning: Reference `sec:6' on page 41 undefined on input line 207.
+
+
+LaTeX Warning: Reference `sec:6.1' on page 41 undefined on input line 209.
+
 
 Class acmart Warning: Some images may lack descriptions.
 
-[35.35] (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-pdfdoc.def) (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-utf8.def) [36.35] (./main.aux)
+[41.41] (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-pdfdoc.def) (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-utf8.def) [42.41] (./main.aux)
+
+LaTeX Warning: There were undefined references.
+
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
@@ -86,42 +1006,13 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 (rerunfilecheck)                or use package `bookmark'.
 
 
-Package biblatex Warning: Please rerun LaTeX.
-(biblatex)                Page breaks have changed.
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                main
+(biblatex)                and rerun LaTeX afterwards.
 
  )
-(see the transcript file for additional information)
-pdfTeX warning (dest): name{table.caption.21} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.17} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.14} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.16} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.7} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.12} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.9} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.23} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{page.36} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.6.3} has been referenced but does not exist, replaced by a fixed one
-
-</home/user/.TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathRM.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txexs.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsym.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsys.pfb>
-Output written on main.pdf (36 pages, 2001397 bytes).
+(see the transcript file for additional information)</home/user/.TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI5.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathRM.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txexs.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsym.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsys.pfb>
+Output written on main.pdf (42 pages, 2201578 bytes).
 Transcript written on main.log.
 == biber main
 INFO - This is Biber 2.24
@@ -132,8 +1023,8 @@ INFO - Processing section 0
 INFO - Looking for bibtex file 'references.bib' for section 0
 INFO - LaTeX decoding ...
 INFO - Found BibTeX data source 'references.bib'
-INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
 INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
 INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'en-US'
 INFO - No sort tailoring available for locale 'en-US'
 INFO - Writing 'main.bbl' with encoding 'UTF-8'
@@ -155,67 +1046,351 @@ Document Class: amsart 2020/05/29 v2.20.6
 For additional information on amsmath, use the `?' option.
 (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg)) (/home/user/.TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/totpages/totpages.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/everyshi/everyshi.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/environ/environ.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/trimspaces/trimspaces.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/user/.TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/url/url.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/home/user/.TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperxmp/hyperxmp.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/ifmtarg/ifmtarg.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/ifthen.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/oberdiek/ifdraft.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/iftex/ifluatex.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/home/user/.TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/user/.TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/ncctools/manyfoot.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/ncctools/nccfoots.sty)) (/home/user/.TinyTeX/texmf-dist/tex/generic/pdftex/glyphtounicode.tex) (/home/user/.TinyTeX/texmf-dist/tex/latex/cmap/cmap.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty<<t1.cmap>>) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/libertine.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/iftex/ifxetex.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/textcomp.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/fontaxes/fontaxes.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/figureversions/figureversions.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/LinLibertine_I.tex)) (/home/user/.TinyTeX/texmf-dist/tex/latex/inconsolata/zi4.sty `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/newtxmath.sty `newtxmath' v1.754, 2024/09/22 Math macros based originally on txfonts (msharpe) (/home/user/.TinyTeX/texmf-dist/tex/latex/oberdiek/centernot.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/kastrup/binhex.tex)
 amsthm NOT loaded
-) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption-ams-smf.sto))) (/home/user/.TinyTeX/texmf-dist/tex/latex/float/float.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/comment/comment.sty Excluding comment 'comment') Excluding comment 'CCSXML' (/home/user/.TinyTeX/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty) Special comment 'acks' (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxLibertineT-TLF.fd)) (/home/user/.TinyTeX/texmf-dist/tex/latex/textcase/textcase.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/xifthen/xifthen.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/calc.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/xspace.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/verbatim.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense-english.ldf))) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-dm.def) (./acmdatamodel.dbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-compat.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.def) (./acmauthoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear-comp.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/standard.bbx))) (/home/user/.TinyTeX/texmf-dist/tex/latex/xpatch/xpatch.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/l3packages/xparse/xparse.sty))) (./acmauthoryear.cbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/cbx/authoryear-comp.cbx)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/array.sty) Include comment 'screenonly' Excluding comment 'printonly' Include comment 'anonsuppress' (/home/user/.TinyTeX/texmf-dist/tex/latex/ccicons/ccicons.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.cfg)) (./main.aux) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/omlnxlmi.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxexa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmsntxsy.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmxntxexx.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/OT1LinuxLibertineT-TLF.fd)<<ot1.cmap>> (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxmia.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsym.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsyc.fd) (./main.out) (./main.out) (/home/user/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption-ams-smf.sto))) (/home/user/.TinyTeX/texmf-dist/tex/latex/float/float.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/comment/comment.sty Excluding comment 'comment') Excluding comment 'CCSXML' (/home/user/.TinyTeX/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty) Special comment 'acks' (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxLibertineT-TLF.fd)) (/home/user/.TinyTeX/texmf-dist/tex/latex/textcase/textcase.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/xifthen/xifthen.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/calc.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/xspace.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/verbatim.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense-english.ldf))) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-dm.def) (./acmdatamodel.dbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-compat.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.def) (./acmauthoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear-comp.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/standard.bbx))) (/home/user/.TinyTeX/texmf-dist/tex/latex/xpatch/xpatch.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/l3packages/xparse/xparse.sty))) (./acmauthoryear.cbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/cbx/authoryear-comp.cbx)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/placeins/placeins.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/array.sty) Include comment 'screenonly' Excluding comment 'printonly' Include comment 'anonsuppress' (/home/user/.TinyTeX/texmf-dist/tex/latex/ccicons/ccicons.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.cfg)) (./main.aux) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/omlnxlmi.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxexa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmsntxsy.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmxntxexx.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/OT1LinuxLibertineT-TLF.fd)<<ot1.cmap>> (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxmia.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsym.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsyc.fd) (./main.out) (./main.out) (/home/user/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
-(/home/user/.TinyTeX/texmf-dist/tex/latex/upquote/upquote.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/ltcaption.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/american.lbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx)) (./main.bbl) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxLibertineT-TLF.fd) [1.1{/home/user/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_afusau.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_ncsllp.enc} </home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/images/doclicense-CC-by-88x31.pdf>] (./body.tex (/home/user/.TinyTeX/texmf-dist/tex/latex/inconsolata/t1zi4.fd) [2.2{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_7grukw.enc}] [3.3{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc}]
-Overfull \hbox (3.16748pt too wide) in paragraph at lines 53--53
+(/home/user/.TinyTeX/texmf-dist/tex/latex/upquote/upquote.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/ltcaption.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/american.lbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx)) (./main.bbl) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxLibertineT-TLF.fd) [1.1{/home/user/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_afusau.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_ncsllp.enc} </home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/images/doclicense-CC-by-88x31.pdf>] (./body.tex [2.2{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_7grukw.enc}] (/home/user/.TinyTeX/texmf-dist/tex/latex/inconsolata/t1zi4.fd)
+Underfull \vbox (badness 10000) has occurred while \output is active [3.3{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc}] [4.4]
+Overfull \hbox (3.16748pt too wide) in paragraph at lines 54--54
 []|\T1/LinuxLibertineT-TLF/m/n/8 (-20) AlphaIntegrator 
-[4.4] [5.5{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_kijugd.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}]
+[5.5]
 
-Class acmart Warning: A possible image without description on input line 130.
+Class acmart Warning: A possible image without description on input line 129.
 
-[6.6 <./figures/fig00_architecture.png>] [7.7] [8.8] [9.9] [10.10] [11.11] [12.12]
+[6.6{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_kijugd.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}] [7.7 <./figures/fig00_architecture.png>]
+Underfull \vbox (badness 4328) has occurred while \output is active [8.8]
+Overfull \hbox (17.64333pt too wide) in paragraph at lines 173--193
+ [][] 
+[9.9] [10.10] [11.11] [12.12] [13.13] [14.14]
 
-Class acmart Warning: A possible image without description on input line 346.
+Class acmart Warning: A possible image without description on input line 386.
 
-[13.13] [14.14] [15.15]
+[15.15] [16.16] [17.17]
 
-Class acmart Warning: A possible image without description on input line 434.
-
-
-Class acmart Warning: A possible image without description on input line 440.
-
-
-Class acmart Warning: A possible image without description on input line 495.
+Class acmart Warning: A possible image without description on input line 474.
 
 
-Class acmart Warning: A possible image without description on input line 501.
+Class acmart Warning: A possible image without description on input line 480.
 
 
-Class acmart Warning: A possible image without description on input line 533.
+Class acmart Warning: A possible image without description on input line 535.
 
-[16.16] [17.17 <./figures/fig02_success_by_family.png> <./figures/fig01_success_rates.png>] [18.18 <./figures/fig04_paired_forest.png>] [19.19 <./figures/fig03_status_stack.png> <./figures/fig05_cost_pareto.png>] [20.20 <./figures/fig10_op_complementarity.png>]
 
-Class acmart Warning: A possible image without description on input line 623.
+Class acmart Warning: A possible image without description on input line 541.
 
-[21.21]
 
-Class acmart Warning: A possible image without description on input line 629.
+Class acmart Warning: A possible image without description on input line 573.
 
-[22.22 <./figures/fig06_learning_curves.png> <./figures/fig07_cumulative_regret.png>]
-Underfull \vbox (badness 4927) has occurred while \output is active [23.23]
-Underfull \vbox (badness 4927) has occurred while \output is active [24.24] [25.25]
-Underfull \vbox (badness 10000) has occurred while \output is active [26.26]
-Underfull \hbox (badness 1028) in paragraph at lines 727--728
+[18.18] [19.19 <./figures/fig02_success_by_family.png> <./figures/fig01_success_rates.png>]
+Underfull \vbox (badness 1661) has occurred while \output is active [20.20 <./figures/fig04_paired_forest.png>] [21.21 <./figures/fig03_status_stack.png> <./figures/fig05_cost_pareto.png>] [22.22] [23.23 <./figures/fig10_op_complementarity.png>] [24.24]
+
+Class acmart Warning: A possible image without description on input line 692.
+
+
+Class acmart Warning: A possible image without description on input line 698.
+
+[25.25 <./figures/fig06_learning_curves.png>] [26.26 <./figures/fig07_cumulative_regret.png>] [27.27]
+Underfull \vbox (badness 10000) has occurred while \output is active [28.28]
+Underfull \vbox (badness 10000) has occurred while \output is active [29.29]
+Underfull \hbox (badness 1028) in paragraph at lines 796--797
 \T1/zi4/m/n/10 *\T1/LinuxLibertineT-TLF/m/n/10 (+20) ). Struc-tural skele-tons never strad-dle train/IID/OOD, and parameter-level in-stance hashes are unique
 
-Underfull \hbox (badness 10000) in paragraph at lines 727--728
+Underfull \hbox (badness 10000) in paragraph at lines 796--797
 \T1/zi4/m/n/10 val:diff:d_chain_sin\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:diff:d_sum_mixed\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:diff:d_prod_poly_trig\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:int:i_poly_sum\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
 
-Underfull \hbox (badness 10000) in paragraph at lines 727--728
+Underfull \hbox (badness 10000) in paragraph at lines 796--797
 \T1/zi4/m/n/10 quad_irr\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:eq:eq_int_roots\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:eq:eq_cubic_rational\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:identity:id_eq_rearranged\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
-) [27.27]
+
+Underfull \vbox (badness 10000) has occurred while \output is active [30.30])
 Underfull \hbox (badness 1881) in paragraph at lines 127--127
 [][]\T1/LinuxLibertineT-TLF/m/n/8 (+20) A. Meurer, C. P. Smith, M. Pa-procki, et al.. 2017. ^^P  SymPy: sym-bolic com-put-ing in Python.^^Q \T1/LinuxLibertineT-TLF/m/it/8 (+20) PeerJ Com-puter Sci-ence, 3, e103.
-[28.28] (./appendix.tex [29.29]) [30.30] [31.31] [32.32] [33.33]
-Underfull \vbox (badness 3009) has occurred while \output is active [34.34]
+[31.31] (./appendix.tex
+Underfull \vbox (badness 10000) has occurred while \output is active [32.32] [33.33] [34.34]
+Overfull \hbox (48.27827pt too wide) in paragraph at lines 199--213
+ [][] 
+[35.35] [36.36] [37.37] [38.38] [39.39]
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Verified-success
+
+Underfull \hbox (badness 5161) in paragraph at lines 297--297
+\OML/nxlmi/m/it/8 n$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) all test episodes in
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Headline mea-sure.
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+\T1/zi4/m/n/8 budget\T1/LinuxLibertineT-TLF/m/n/8 (+20) , \T1/zi4/m/n/8 error\T1/LinuxLibertineT-TLF/m/n/8 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+\T1/zi4/m/n/8 rejected\T1/LinuxLibertineT-TLF/m/n/8 (+20) , and
+
+Underfull \hbox (badness 3746) in paragraph at lines 297--297
+\T1/zi4/m/n/8 unsupported \T1/LinuxLibertineT-TLF/m/n/8 (+20) count
+
+Underfull \hbox (badness 4001) in paragraph at lines 297--297
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) H1, H2, H5: adap-
+
+Underfull \hbox (badness 4726) in paragraph at lines 297--297
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) tive or LLM arms
+
+Underfull \hbox (badness 1400) in paragraph at lines 297--297
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cost than ref-er-ence
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--298
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Validation:
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) llm_bandit 90.85%,
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) llm_only 84.85%;
+
+Underfull \hbox (badness 1783) in paragraph at lines 298--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) 10,000 paired boot-strap
+
+Underfull \hbox (badness 3000) in paragraph at lines 298--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) re-sam-ples, seed 987654
+
+Underfull \hbox (badness 2384) in paragraph at lines 298--298
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Compares arms on
+
+Underfull \hbox (badness 10000) in paragraph at lines 298--299
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) IID llm_bandit
+
+Underfull \hbox (badness 10000) in paragraph at lines 298--299
+\LMS/ntxsy/m/n/8 ^^@$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) ucb1 $\LMS/ntxsy/m/n/8 ^^@\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 12\OML/nxlmi/m/it/8 :\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 4$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) pp
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Two-sided bi-no-mial
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) test on dis-cor-dant
+
+Underfull \hbox (badness 5711) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) counts $\OML/nxlmi/m/it/8 b[]$\T1/LinuxLibertineT-TLF/m/n/8 (+20) , $\OML/nxlmi/m/it/8 b[]$\T1/LinuxLibertineT-TLF/m/n/8 (+20) ; Holm
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) within each fam-ily
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) (\T1/zi4/m/n/8 analyze_results.py\T1/LinuxLibertineT-TLF/m/n/8 (+20) :
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) suc-cess dif-fer-ences
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--300
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) IID llm_bandit vs
+
+Underfull \hbox (badness 2865) in paragraph at lines 300--300
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Cohen's $\OML/nxlmi/m/it/8 h$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) and
+
+Underfull \hbox (badness 6978) in paragraph at lines 300--300
+[]|$\OML/nxlmi/m/it/8 h \U/ntxmia/m/it/8 = \OT1/LinuxLibertineT-TLF/m/n/8 (+20) 2 [] [] \LMS/ntxsy/m/n/8 ^^@
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 2 [] []$\T1/LinuxLibertineT-TLF/m/n/8 (+20) ; odds
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ra-tio with Haldane--
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) Anscombe $\LMS/ntxsy/m/n/8 Ï\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 0\OML/nxlmi/m/it/8 :\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 5$
+
+Underfull \hbox (badness 3849) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) wall time over
+
+Underfull \hbox (badness 6808) in paragraph at lines 301--301
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Median and 95th per-
+
+Underfull \hbox (badness 2237) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) centile of \T1/zi4/m/n/8 wall_s \T1/LinuxLibertineT-TLF/m/n/8 (+20) over
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ver-i-fied test episodes
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Wall dis-tri-bu-tion;
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Protocol Ÿ6 sec-
+
+Underfull \hbox (badness 5519) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ondary met-ric; H1
+
+Underfull \hbox (badness 1661) in paragraph at lines 301--302
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) me-dian 10.3 s, p95
+
+Underfull \hbox (badness 5490) in paragraph at lines 302--302
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) and LLM calls
+
+Underfull \hbox (badness 10000) in paragraph at lines 302--302
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Mean \T1/zi4/m/n/8 wall_s \T1/LinuxLibertineT-TLF/m/n/8 (+20) and
+
+Underfull \hbox (badness 2253) in paragraph at lines 302--302
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Cost in-clud-ing fail-
+
+Underfull \hbox (badness 2103) in paragraph at lines 302--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Validation llm_only
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Verifier false-
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) accept and
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Corrupted and
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) valid cases per
+
+Underfull \hbox (badness 2884) in paragraph at lines 303--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) H3: FA near 0 on
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) High-precision
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) con-fir-ma-tion
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) (direct-solver
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Separates ver-i-fied
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Confirmed, un-
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) de-ter-mined, and
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) seed-dependent
+
+Underfull \hbox (badness 1354) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Post hoc (added in
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) 4,957 of 6,828 ac-
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cepted con-firmed;
+
+Underfull \hbox (badness 1810) in paragraph at lines 304--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) 18 of 7,020 cor-rect
+
+Underfull \hbox (badness 6284) in paragraph at lines 305--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Ablation dif-fer-
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Paired $\U/ntxmia/m/it/8 ^^A$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) pp = suc-
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cess(ablation) $\LMS/ntxsy/m/n/8 ^^@$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) suc-
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cess(llm_bandit) on
+
+Underfull \hbox (badness 1762) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) the first 500 val-i-da-tion
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) diff in-stances; paired
+
+Underfull \hbox (badness 5260) in paragraph at lines 305--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Isolates com-po-nent
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) H4 (pro-to-col Ÿ1):
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) mem-ory im-proves
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) re-ten-tion over
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) memory-free vari-
+
+Underfull \hbox (badness 3713) in paragraph at lines 306--307
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Full seen $\LMS/ntxsy/m/n/8 Ï\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 0\OML/nxlmi/m/it/8 :\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 8$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) pp;
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Prequential
+
+Underfull \hbox (badness 3482) in paragraph at lines 307--307
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cu-mu-la-tive 0--1
+
+Underfull \hbox (badness 1394) in paragraph at lines 307--307
+[]|$[][] \U/ntxmia/m/it/8 = \OT1/LinuxLibertineT-TLF/m/n/8 (+20) 1 \LMS/ntxsy/m/n/8 ^^@ [][]$\T1/LinuxLibertineT-TLF/m/n/8 (+20) ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) run-ning mean over
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+\OML/nxlmi/m/it/8 t$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) (\T1/zi4/m/n/8 make_figures.py\T1/LinuxLibertineT-TLF/m/n/8 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Online adap-ta-tion
+
+Underfull \hbox (badness 2875) in paragraph at lines 308--308
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Post hoc se-lec-
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Rule match and root
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) agree-ment from
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) recorded root op-er-a-
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) chosen-root suc-cess
+
+Underfull \hbox (badness 1590) in paragraph at lines 308--308
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Explains the strate-
+
+Underfull \hbox (badness 10000) in paragraph at lines 309--309
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Bandit re-ward
+
+Underfull \hbox (badness 10000) in paragraph at lines 309--309
+[]|$\OML/nxlmi/m/it/8 r \U/ntxmia/m/it/8 = \LMS/ntxsy/m/n/8 ¹\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 2\OML/nxlmi/m/it/8 V \LMS/ntxsy/m/n/8 ^^@ \OT1/LinuxLibertineT-TLF/m/n/8 (+20) 1\LMS/ntxsy/m/n/8 º ^^@
+
+Underfull \hbox (badness 1158) in paragraph at lines 309--309
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) up-dated per episode in
+
+Underfull \hbox (badness 7925) in paragraph at lines 309--309
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) and ver-i-fied out-
+[40.40])
+Underfull \vbox (badness 1158) has occurred while \output is active (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-pdfdoc.def) (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-utf8.def) [41.41]
+Underfull \vbox (badness 1052) has occurred while \output is active [42.42]
 
 Class acmart Warning: Some images may lack descriptions.
 
-(/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-pdfdoc.def) (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-utf8.def) [35.35] (./main.aux) )
-(see the transcript file for additional information)</home/user/.TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathRM.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txexs.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsym.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsys.pfb>
-Output written on main.pdf (35 pages, 2000250 bytes).
+[43.43]
+
+LaTeX Warning: Hook 'shipout/lastpage' executed on wrong page (41 not 43).
+               Rerun to correct this.
+
+(./main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package biblatex Warning: Please rerun LaTeX.
+(biblatex)                Page breaks have changed.
+
+ )
+(see the transcript file for additional information)
+pdfTeX warning (dest): name{table.caption.26} has been referenced but does not exist, replaced by a fixed one
+
+</home/user/.TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI5.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathRM.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txexs.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsym.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsys.pfb>
+Output written on main.pdf (43 pages, 2226477 bytes).
 Transcript written on main.log.
 == pdflatex
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
@@ -234,65 +1409,330 @@ Document Class: amsart 2020/05/29 v2.20.6
 For additional information on amsmath, use the `?' option.
 (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg)) (/home/user/.TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/totpages/totpages.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/everyshi/everyshi.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/environ/environ.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/trimspaces/trimspaces.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/user/.TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/url/url.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/home/user/.TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/home/user/.TinyTeX/texmf-dist/tex/latex/hyperxmp/hyperxmp.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/ifmtarg/ifmtarg.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/ifthen.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/oberdiek/ifdraft.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/iftex/ifluatex.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/home/user/.TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/user/.TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/ncctools/manyfoot.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/ncctools/nccfoots.sty)) (/home/user/.TinyTeX/texmf-dist/tex/generic/pdftex/glyphtounicode.tex) (/home/user/.TinyTeX/texmf-dist/tex/latex/cmap/cmap.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty<<t1.cmap>>) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/libertine.sty (/home/user/.TinyTeX/texmf-dist/tex/generic/iftex/ifxetex.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/textcomp.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/fontaxes/fontaxes.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/figureversions/figureversions.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/LinLibertine_I.tex)) (/home/user/.TinyTeX/texmf-dist/tex/latex/inconsolata/zi4.sty `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/newtxmath.sty `newtxmath' v1.754, 2024/09/22 Math macros based originally on txfonts (msharpe) (/home/user/.TinyTeX/texmf-dist/tex/latex/oberdiek/centernot.sty) (/home/user/.TinyTeX/texmf-dist/tex/generic/kastrup/binhex.tex)
 amsthm NOT loaded
-) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption-ams-smf.sto))) (/home/user/.TinyTeX/texmf-dist/tex/latex/float/float.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/comment/comment.sty Excluding comment 'comment') Excluding comment 'CCSXML' (/home/user/.TinyTeX/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty) Special comment 'acks' (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxLibertineT-TLF.fd)) (/home/user/.TinyTeX/texmf-dist/tex/latex/textcase/textcase.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/xifthen/xifthen.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/calc.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/xspace.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/verbatim.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense-english.ldf))) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-dm.def) (./acmdatamodel.dbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-compat.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.def) (./acmauthoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear-comp.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/standard.bbx))) (/home/user/.TinyTeX/texmf-dist/tex/latex/xpatch/xpatch.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/l3packages/xparse/xparse.sty))) (./acmauthoryear.cbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/cbx/authoryear-comp.cbx)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/array.sty) Include comment 'screenonly' Excluding comment 'printonly' Include comment 'anonsuppress' (/home/user/.TinyTeX/texmf-dist/tex/latex/ccicons/ccicons.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.cfg)) (./main.aux) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/omlnxlmi.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxexa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmsntxsy.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmxntxexx.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/OT1LinuxLibertineT-TLF.fd)<<ot1.cmap>> (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxmia.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsym.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsyc.fd) (./main.out) (./main.out) (/home/user/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/caption-ams-smf.sto))) (/home/user/.TinyTeX/texmf-dist/tex/latex/float/float.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/comment/comment.sty Excluding comment 'comment') Excluding comment 'CCSXML' (/home/user/.TinyTeX/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty) Special comment 'acks' (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxLibertineT-TLF.fd)) (/home/user/.TinyTeX/texmf-dist/tex/latex/textcase/textcase.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/xifthen/xifthen.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/calc.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/xspace.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/verbatim.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/doclicense-english.ldf))) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/logreq/logreq.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-dm.def) (./acmdatamodel.dbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-compat.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.def) (./acmauthoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear-comp.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/authoryear.bbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/bbx/standard.bbx))) (/home/user/.TinyTeX/texmf-dist/tex/latex/xpatch/xpatch.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)) (/home/user/.TinyTeX/texmf-dist/tex/latex/l3packages/xparse/xparse.sty))) (./acmauthoryear.cbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/cbx/authoryear-comp.cbx)) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/biblatex.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty)) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/placeins/placeins.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/tools/array.sty) Include comment 'screenonly' Excluding comment 'printonly' Include comment 'anonsuppress' (/home/user/.TinyTeX/texmf-dist/tex/latex/ccicons/ccicons.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.def) (/home/user/.TinyTeX/texmf-dist/tex/latex/csquotes/csquotes.cfg)) (./main.aux) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/omlnxlmi.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxexa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmsntxsy.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/lmxntxexx.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/OT1LinuxLibertineT-TLF.fd)<<ot1.cmap>> (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxmia.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsym.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/newtx/untxsyc.fd) (./main.out) (./main.out) (/home/user/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/user/.TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
-(/home/user/.TinyTeX/texmf-dist/tex/latex/upquote/upquote.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/ltcaption.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/american.lbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx)) (./main.bbl) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxLibertineT-TLF.fd) [1.1{/home/user/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_afusau.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_ncsllp.enc} </home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/images/doclicense-CC-by-88x31.pdf>] (./body.tex (/home/user/.TinyTeX/texmf-dist/tex/latex/inconsolata/t1zi4.fd) [2.2{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_7grukw.enc}] [3.3{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc}]
-Overfull \hbox (3.16748pt too wide) in paragraph at lines 53--53
+(/home/user/.TinyTeX/texmf-dist/tex/latex/upquote/upquote.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/caption/ltcaption.sty) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/american.lbx (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx) (/home/user/.TinyTeX/texmf-dist/tex/latex/biblatex/lbx/english.lbx)) (./main.bbl) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/T1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxBiolinumT-TLF.fd) (/home/user/.TinyTeX/texmf-dist/tex/latex/libertine/TS1LinuxLibertineT-TLF.fd) [1.1{/home/user/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_afusau.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_naooyc.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_ncsllp.enc} </home/user/.TinyTeX/texmf-dist/tex/latex/doclicense/images/doclicense-CC-by-88x31.pdf>] (./body.tex [2.2{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_7grukw.enc}] (/home/user/.TinyTeX/texmf-dist/tex/latex/inconsolata/t1zi4.fd)
+Underfull \vbox (badness 10000) has occurred while \output is active [3.3{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc}] [4.4]
+Overfull \hbox (3.16748pt too wide) in paragraph at lines 54--54
 []|\T1/LinuxLibertineT-TLF/m/n/8 (-20) AlphaIntegrator 
-[4.4] [5.5{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_kijugd.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}]
+[5.5]
 
-Class acmart Warning: A possible image without description on input line 130.
+Class acmart Warning: A possible image without description on input line 129.
 
-[6.6 <./figures/fig00_architecture.png>] [7.7] [8.8] [9.9] [10.10] [11.11] [12.12]
+[6.6{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_kijugd.enc}{/home/user/.TinyTeX/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}] [7.7 <./figures/fig00_architecture.png>]
+Underfull \vbox (badness 4328) has occurred while \output is active [8.8]
+Overfull \hbox (17.64333pt too wide) in paragraph at lines 173--193
+ [][] 
+[9.9] [10.10] [11.11] [12.12] [13.13] [14.14]
 
-Class acmart Warning: A possible image without description on input line 346.
+Class acmart Warning: A possible image without description on input line 386.
 
-[13.13] [14.14] [15.15]
+[15.15] [16.16] [17.17]
 
-Class acmart Warning: A possible image without description on input line 434.
-
-
-Class acmart Warning: A possible image without description on input line 440.
-
-
-Class acmart Warning: A possible image without description on input line 495.
+Class acmart Warning: A possible image without description on input line 474.
 
 
-Class acmart Warning: A possible image without description on input line 501.
+Class acmart Warning: A possible image without description on input line 480.
 
 
-Class acmart Warning: A possible image without description on input line 533.
+Class acmart Warning: A possible image without description on input line 535.
 
-[16.16] [17.17 <./figures/fig02_success_by_family.png> <./figures/fig01_success_rates.png>] [18.18 <./figures/fig04_paired_forest.png>] [19.19 <./figures/fig03_status_stack.png> <./figures/fig05_cost_pareto.png>] [20.20 <./figures/fig10_op_complementarity.png>]
 
-Class acmart Warning: A possible image without description on input line 623.
+Class acmart Warning: A possible image without description on input line 541.
 
-[21.21]
 
-Class acmart Warning: A possible image without description on input line 629.
+Class acmart Warning: A possible image without description on input line 573.
 
-[22.22 <./figures/fig06_learning_curves.png> <./figures/fig07_cumulative_regret.png>]
-Underfull \vbox (badness 4927) has occurred while \output is active [23.23]
-Underfull \vbox (badness 4927) has occurred while \output is active [24.24] [25.25]
-Underfull \vbox (badness 10000) has occurred while \output is active [26.26]
-Underfull \hbox (badness 1028) in paragraph at lines 727--728
+[18.18] [19.19 <./figures/fig02_success_by_family.png> <./figures/fig01_success_rates.png>]
+Underfull \vbox (badness 1661) has occurred while \output is active [20.20 <./figures/fig04_paired_forest.png>] [21.21 <./figures/fig03_status_stack.png> <./figures/fig05_cost_pareto.png>] [22.22] [23.23 <./figures/fig10_op_complementarity.png>] [24.24]
+
+Class acmart Warning: A possible image without description on input line 692.
+
+
+Class acmart Warning: A possible image without description on input line 698.
+
+[25.25 <./figures/fig06_learning_curves.png>] [26.26 <./figures/fig07_cumulative_regret.png>] [27.27]
+Underfull \vbox (badness 10000) has occurred while \output is active [28.28]
+Underfull \vbox (badness 10000) has occurred while \output is active [29.29]
+Underfull \hbox (badness 1028) in paragraph at lines 796--797
 \T1/zi4/m/n/10 *\T1/LinuxLibertineT-TLF/m/n/10 (+20) ). Struc-tural skele-tons never strad-dle train/IID/OOD, and parameter-level in-stance hashes are unique
 
-Underfull \hbox (badness 10000) in paragraph at lines 727--728
+Underfull \hbox (badness 10000) in paragraph at lines 796--797
 \T1/zi4/m/n/10 val:diff:d_chain_sin\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:diff:d_sum_mixed\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:diff:d_prod_poly_trig\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:int:i_poly_sum\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
 
-Underfull \hbox (badness 10000) in paragraph at lines 727--728
+Underfull \hbox (badness 10000) in paragraph at lines 796--797
 \T1/zi4/m/n/10 quad_irr\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:eq:eq_int_roots\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:eq:eq_cubic_rational\T1/LinuxLibertineT-TLF/m/n/10 (+20) , \T1/zi4/m/n/10 val:identity:id_eq_rearranged\T1/LinuxLibertineT-TLF/m/n/10 (+20) ,
-) [27.27]
+
+Underfull \vbox (badness 10000) has occurred while \output is active [30.30])
 Underfull \hbox (badness 1881) in paragraph at lines 127--127
 [][]\T1/LinuxLibertineT-TLF/m/n/8 (+20) A. Meurer, C. P. Smith, M. Pa-procki, et al.. 2017. ^^P  SymPy: sym-bolic com-put-ing in Python.^^Q \T1/LinuxLibertineT-TLF/m/it/8 (+20) PeerJ Com-puter Sci-ence, 3, e103.
-[28.28] (./appendix.tex [29.29]) [30.30] [31.31] [32.32] [33.33]
-Underfull \vbox (badness 3009) has occurred while \output is active [34.34]
+[31.31] (./appendix.tex
+Underfull \vbox (badness 10000) has occurred while \output is active [32.32] [33.33] [34.34]
+Overfull \hbox (48.27827pt too wide) in paragraph at lines 199--213
+ [][] 
+[35.35] [36.36] [37.37] [38.38] [39.39]
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Verified-success
+
+Underfull \hbox (badness 5161) in paragraph at lines 297--297
+\OML/nxlmi/m/it/8 n$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) all test episodes in
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Headline mea-sure.
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+\T1/zi4/m/n/8 budget\T1/LinuxLibertineT-TLF/m/n/8 (+20) , \T1/zi4/m/n/8 error\T1/LinuxLibertineT-TLF/m/n/8 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+\T1/zi4/m/n/8 rejected\T1/LinuxLibertineT-TLF/m/n/8 (+20) , and
+
+Underfull \hbox (badness 3746) in paragraph at lines 297--297
+\T1/zi4/m/n/8 unsupported \T1/LinuxLibertineT-TLF/m/n/8 (+20) count
+
+Underfull \hbox (badness 4001) in paragraph at lines 297--297
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) H1, H2, H5: adap-
+
+Underfull \hbox (badness 4726) in paragraph at lines 297--297
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) tive or LLM arms
+
+Underfull \hbox (badness 1400) in paragraph at lines 297--297
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cost than ref-er-ence
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--298
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Validation:
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) llm_bandit 90.85%,
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) llm_only 84.85%;
+
+Underfull \hbox (badness 1783) in paragraph at lines 298--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) 10,000 paired boot-strap
+
+Underfull \hbox (badness 3000) in paragraph at lines 298--298
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) re-sam-ples, seed 987654
+
+Underfull \hbox (badness 2384) in paragraph at lines 298--298
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Compares arms on
+
+Underfull \hbox (badness 10000) in paragraph at lines 298--299
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) IID llm_bandit
+
+Underfull \hbox (badness 10000) in paragraph at lines 298--299
+\LMS/ntxsy/m/n/8 ^^@$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) ucb1 $\LMS/ntxsy/m/n/8 ^^@\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 12\OML/nxlmi/m/it/8 :\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 4$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) pp
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Two-sided bi-no-mial
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) test on dis-cor-dant
+
+Underfull \hbox (badness 5711) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) counts $\OML/nxlmi/m/it/8 b[]$\T1/LinuxLibertineT-TLF/m/n/8 (+20) , $\OML/nxlmi/m/it/8 b[]$\T1/LinuxLibertineT-TLF/m/n/8 (+20) ; Holm
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) within each fam-ily
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) (\T1/zi4/m/n/8 analyze_results.py\T1/LinuxLibertineT-TLF/m/n/8 (+20) :
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) suc-cess dif-fer-ences
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--300
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) IID llm_bandit vs
+
+Underfull \hbox (badness 2865) in paragraph at lines 300--300
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Cohen's $\OML/nxlmi/m/it/8 h$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) and
+
+Underfull \hbox (badness 6978) in paragraph at lines 300--300
+[]|$\OML/nxlmi/m/it/8 h \U/ntxmia/m/it/8 = \OT1/LinuxLibertineT-TLF/m/n/8 (+20) 2 [] [] \LMS/ntxsy/m/n/8 ^^@
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 2 [] []$\T1/LinuxLibertineT-TLF/m/n/8 (+20) ; odds
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ra-tio with Haldane--
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) Anscombe $\LMS/ntxsy/m/n/8 Ï\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 0\OML/nxlmi/m/it/8 :\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 5$
+
+Underfull \hbox (badness 3849) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) wall time over
+
+Underfull \hbox (badness 6808) in paragraph at lines 301--301
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Median and 95th per-
+
+Underfull \hbox (badness 2237) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) centile of \T1/zi4/m/n/8 wall_s \T1/LinuxLibertineT-TLF/m/n/8 (+20) over
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ver-i-fied test episodes
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Wall dis-tri-bu-tion;
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Protocol Ÿ6 sec-
+
+Underfull \hbox (badness 5519) in paragraph at lines 301--301
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) ondary met-ric; H1
+
+Underfull \hbox (badness 1661) in paragraph at lines 301--302
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) me-dian 10.3 s, p95
+
+Underfull \hbox (badness 5490) in paragraph at lines 302--302
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) and LLM calls
+
+Underfull \hbox (badness 10000) in paragraph at lines 302--302
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Mean \T1/zi4/m/n/8 wall_s \T1/LinuxLibertineT-TLF/m/n/8 (+20) and
+
+Underfull \hbox (badness 2253) in paragraph at lines 302--302
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Cost in-clud-ing fail-
+
+Underfull \hbox (badness 2103) in paragraph at lines 302--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Validation llm_only
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Verifier false-
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) accept and
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Corrupted and
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) valid cases per
+
+Underfull \hbox (badness 2884) in paragraph at lines 303--303
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) H3: FA near 0 on
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) High-precision
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) con-fir-ma-tion
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) (direct-solver
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Separates ver-i-fied
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Confirmed, un-
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) de-ter-mined, and
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--304
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) seed-dependent
+
+Underfull \hbox (badness 1354) in paragraph at lines 304--304
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Post hoc (added in
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) 4,957 of 6,828 ac-
+
+Underfull \hbox (badness 10000) in paragraph at lines 304--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cepted con-firmed;
+
+Underfull \hbox (badness 1810) in paragraph at lines 304--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) 18 of 7,020 cor-rect
+
+Underfull \hbox (badness 6284) in paragraph at lines 305--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Ablation dif-fer-
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Paired $\U/ntxmia/m/it/8 ^^A$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) pp = suc-
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cess(ablation) $\LMS/ntxsy/m/n/8 ^^@$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) suc-
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cess(llm_bandit) on
+
+Underfull \hbox (badness 1762) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) the first 500 val-i-da-tion
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) diff in-stances; paired
+
+Underfull \hbox (badness 5260) in paragraph at lines 305--305
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Isolates com-po-nent
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) H4 (pro-to-col Ÿ1):
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) mem-ory im-proves
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) re-ten-tion over
+
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) memory-free vari-
+
+Underfull \hbox (badness 3713) in paragraph at lines 306--307
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Full seen $\LMS/ntxsy/m/n/8 Ï\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 0\OML/nxlmi/m/it/8 :\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 8$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) pp;
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Prequential
+
+Underfull \hbox (badness 3482) in paragraph at lines 307--307
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) cu-mu-la-tive 0--1
+
+Underfull \hbox (badness 1394) in paragraph at lines 307--307
+[]|$[][] \U/ntxmia/m/it/8 = \OT1/LinuxLibertineT-TLF/m/n/8 (+20) 1 \LMS/ntxsy/m/n/8 ^^@ [][]$\T1/LinuxLibertineT-TLF/m/n/8 (+20) ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) run-ning mean over
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+\OML/nxlmi/m/it/8 t$ \T1/LinuxLibertineT-TLF/m/n/8 (+20) (\T1/zi4/m/n/8 make_figures.py\T1/LinuxLibertineT-TLF/m/n/8 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Online adap-ta-tion
+
+Underfull \hbox (badness 2875) in paragraph at lines 308--308
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Post hoc se-lec-
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Rule match and root
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) agree-ment from
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) recorded root op-er-a-
+
+Underfull \hbox (badness 10000) in paragraph at lines 308--308
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) chosen-root suc-cess
+
+Underfull \hbox (badness 1590) in paragraph at lines 308--308
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Explains the strate-
+
+Underfull \hbox (badness 10000) in paragraph at lines 309--309
+[]|\T1/LinuxLibertineT-TLF/m/n/8 (+20) Bandit re-ward
+
+Underfull \hbox (badness 10000) in paragraph at lines 309--309
+[]|$\OML/nxlmi/m/it/8 r \U/ntxmia/m/it/8 = \LMS/ntxsy/m/n/8 ¹\OT1/LinuxLibertineT-TLF/m/n/8 (+20) 2\OML/nxlmi/m/it/8 V \LMS/ntxsy/m/n/8 ^^@ \OT1/LinuxLibertineT-TLF/m/n/8 (+20) 1\LMS/ntxsy/m/n/8 º ^^@
+
+Underfull \hbox (badness 1158) in paragraph at lines 309--309
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) up-dated per episode in
+
+Underfull \hbox (badness 7925) in paragraph at lines 309--309
+\T1/LinuxLibertineT-TLF/m/n/8 (+20) and ver-i-fied out-
+[40.40])
+Underfull \vbox (badness 1158) has occurred while \output is active [41.41]
+Underfull \vbox (badness 1052) has occurred while \output is active [42.42]
 
 Class acmart Warning: Some images may lack descriptions.
 
-(/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-pdfdoc.def) (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-utf8.def) [35.35] (./main.aux) )
-(see the transcript file for additional information)</home/user/.TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathRM.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txexs.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsym.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsys.pfb>
-Output written on main.pdf (35 pages, 2000250 bytes).
+(/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-pdfdoc.def) (/home/user/.TinyTeX/texmf-dist/tex/generic/stringenc/se-utf8.def) [43.43] (./main.aux) )
+(see the transcript file for additional information)</home/user/.TinyTeX/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI5.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/LibertineMathRM.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinBiolinumTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txexs.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsym.pfb></home/user/.TinyTeX/texmf-dist/fonts/type1/public/newtx/txsys.pfb>
+Output written on main.pdf (43 pages, 2226432 bytes).
 Transcript written on main.log.

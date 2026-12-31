@@ -37,6 +37,7 @@
 
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{placeins}
 \usepackage{array}
 \usepackage{graphicx}
 
@@ -45,8 +46,7 @@
 \setlength{\emergencystretch}{3em}
 
 %% ------------------------------------------------------------------ title
-\title[LLM-Guided Adaptive Symbolic Decomposition]{LASD: LLM-Guided
-Adaptive Symbolic Problem Decomposition with Verifier-Backed Tool Use}
+\title[LASD: LLM Strategist Decomposition]{LASD: A Budgeted Decomposition Architecture with an LLM Strategist and Independent Verification: Typed State, Reconstruction Plans, and a Symbolic-Calculus Evaluation}
 
 %% ----------------------------------------------------------------- authors
 \author{AbdElKader Seif El Islem Rahmani}
@@ -115,7 +115,7 @@ Adaptive Symbolic Problem Decomposition with Verifier-Backed Tool Use}
 \begin{document}
 
 \begin{abstract}
-Reasoning agents often face a strategic choice before any solver runs: decompose the problem or solve it monolithically. We present LASD, an agent in which a local LLM strategist reads a typed symbolic state, compares a portfolio of 19 decomposition operators, and commits to one through a schema-constrained function call. The selected operator builds a subproblem DAG with explicit reconstruction obligations, solvers execute the leaves, and an independent four-layer verifier, which shares no code with SymPy, checks child answers and the recomposed result before any outcome is written to experience memory. We evaluate the system on a new 12,000-instance template-split benchmark (6,000 train, 2,000 validation, 2,000 IID test, 2,000 OOD test, plus a 400-instance stress split and a 1,600-instance prequential stream). Ground truth was re-validated independently with zero hard failures; the 91 tolerance warnings are reported in full. Thirteen deployable arms, including a Select-Then-Decompose-style analogue, bandit controls, verifier-guided repair, and three LLM strategist variants, are compared under frozen budgets with paired statistics. Six ablation arms, two paired contrasts on the full validation split, and a retention experiment complete the evaluation. The verifier produced zero false accepts in 200 corrupted answers and zero false rejects in 200 valid answers per family (Wilson 95\% upper bounds 1.9\%). The main findings are negative for the LLM policies under our budgets. On identical instances, every LLM arm trails every non-LLM arm on both IID and OOD splits (best LLM 86.9\% and 85.6\%; weakest non-LLM 94.9\% and 91.6\%). Among non-LLM arms, online bandit feedback holds under distribution shift (about 92.6\% on the full OOD family for LinUCB and contextual Thompson sampling), while training-time static selection does not (83.35\%). The equation family is operator-independent (72.6\% IID for all nine non-LLM arms), and the stress split is capped by its unsupported-by-construction share (267 of 400 instances). Code, benchmark, prompts (hashed), seeds, and raw results are released for reproduction.
+Symbolic-math decomposition agents must choose a strategy before any solver runs: decompose the problem or solve it monolithically. We present LASD, a decomposition architecture designed to be domain-independent and instantiated here for symbolic calculus, in which a local LLM strategist (the object of study) reads a typed symbolic state, compares a portfolio of 19 decomposition operators, and commits to one through a schema-constrained function call. The selected operator builds a subproblem DAG with explicit reconstruction obligations, solvers execute the leaves, and an independent four-layer verifier, which does not use SymPy and shares only the expression parser with the solver, checks child answers and the recomposed result; each episode's outcome is then written to experience memory with its verifier status, and bandit learners update from the verifier's verdict, while memory records every episode with its status. We evaluate the system on a new 12,000-instance template-split benchmark (6,000 train, 2,000 validation, 2,000 IID test, 2,000 OOD test, plus a 400-instance stress split and a 1,600-instance prequential stream). Ground truth was re-validated independently with zero hard failures; the 91 tolerance warnings are reported in full. Thirteen deployable arms, including a Select-Then-Decompose-style analogue, bandit controls, verifier-guided repair, and three LLM strategist variants, are compared under frozen budgets with paired statistics. Six ablation arms, two paired contrasts on the full validation split, and a retention experiment complete the evaluation. On a mutation audit of 200 corrupted and 200 valid answers per family, the verifier produced zero false accepts and zero false rejects at one audit seed per instance (Wilson 95\% upper bounds 1.9\%). A later audit of 7,020 direct-solver answers found 18 correct answers that the verifier rejected at its audit seed, and its leaf check is seed-dependent on these instances. No accepted answer was high-precision wrong, but 1,871 accepted answers could not be high-precision confirmed (\S\ref{sec:5.2}). The main findings are negative for the LLM policies under our budgets. On identical instances, every LLM arm trails every non-LLM arm on both IID and OOD splits (best LLM 86.9\% and 85.6\%; weakest non-LLM 94.9\% and 91.6\%). On the full OOD family, direct solving reaches 92.90\% and fixed\_linearity 93.45\%, while LinUCB and contextual Thompson sampling reach 92.55\% and 92.65\%, and train\_selected 83.35\%. The equation family is operator-independent (72.6\% IID for all nine non-LLM arms), and the stress split is capped by its unsupported-by-construction share (267 of 400 instances). Because the strategist is the object of study, we report where it did not help and add a post hoc analysis of its selections. Code, benchmark, prompts (hashed), seeds, and raw results will be released upon acceptance.
 \end{abstract}
 
 
@@ -155,13 +155,13 @@ Does this paper make theoretical contributions?
 Does this paper include computational experiments? [yes]
 
 \begin{enumerate}
-    \item All source code required for conducting experiments is included in an online appendix or will be made publicly available upon publication of the paper. The online appendix follows best practices for source code readability and documentation as well as for long-term accessibility.
+    \item All source code required for conducting experiments is included in an online appendix or will be made publicly available upon acceptance of the paper. The online appendix follows best practices for source code readability and documentation as well as for long-term accessibility.
     [yes --- released upon acceptance, see Declarations]
     \item The source code comes with a license that allows free usage for reproducibility purposes.
     [yes]
     \item The source code comes with a license that allows free usage for research purposes in general.
     [yes]
-    \item Raw, unaggregated data from all experiments is included in an online appendix or will be made publicly available upon publication of the paper. The online appendix follows best practices for long-term accessibility.
+    \item Raw, unaggregated data from all experiments is included in an online appendix or will be made publicly available upon acceptance of the paper. The online appendix follows best practices for long-term accessibility.
     [yes --- per-episode records with provenance, released upon acceptance]
     \item The unaggregated data comes with a license that allows free usage for reproducibility purposes.
     [yes]
@@ -193,7 +193,7 @@ benchmark generator or similar software artifact)?
 [yes]
 
 \begin{enumerate}
-    \item All newly introduced data sets are included in an online appendix or will be made publicly available upon publication of the paper. The online appendix follows best practices for long-term accessibility with a license that allows free usage for research purposes.
+    \item All newly introduced data sets are included in an online appendix or will be made publicly available upon acceptance of the paper. The online appendix follows best practices for long-term accessibility with a license that allows free usage for research purposes.
     [yes --- benchmark generator + six JSONL splits + manifest with hashes]
     \item The newly introduced data set comes with a license that allows free usage for reproducibility purposes.
     [yes]
@@ -208,11 +208,5 @@ benchmark generator or similar software artifact)?
     \item All methods used for preprocessing, augmenting, batching or splitting data sets (e.g., in the context of hold-out or cross-validation) are described in detail.
     [yes --- template-disjoint splits; \S\ref{sec:6.1}]
 \end{enumerate}
-
-\subsection*{Explanations on any of the answers above (optional):}
-All artifacts (code, benchmark, prompts with SHA-256, seeds, raw
-per-episode logs, analysis scripts) ship with the submission and will be
-released in a public GitHub repository upon acceptance (Declarations,
-\S\ref{sec:13}).
 
 \end{document}

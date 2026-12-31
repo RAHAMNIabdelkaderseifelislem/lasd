@@ -1,9 +1,11 @@
+\FloatBarrier
 \section{Appendix}\label{sec:16}
+\FloatBarrier
 \subsection{Algorithms}\label{sec:A}
 \begin{enumerate}
 \item Parse the node state: family, goal, right-hand side, variable, depth, and the 22-dimensional feature vector $\phi$(x).
 \item Compute the applicable set A(s) by evaluating every operator precondition of the family (masking). If A(s) is empty, the node is reported \texttt{unsupported} and the episode takes the abstain path.
-\item Choose an action from A(s) according to the arm: the LLM arms decode one JSON object from the frozen prompt (Appendix B); the bandit arms score A(s) with UCB1, LinUCB, or contextual Thompson sampling; fixed arms use their frozen operator; \texttt{repair\_\allowbreak{}ladder} follows the deterministic family ladder.
+\item Choose an action from A(s) according to the arm: the LLM arms decode one JSON object from the frozen prompt (\S\ref{sec:B}); the bandit arms score A(s) with UCB1, LinUCB, or contextual Thompson sampling; fixed arms use their frozen operator; \texttt{repair\_\allowbreak{}ladder} follows the deterministic family ladder.
 \item Validate the returned operator against A(s) and the argument schema. An invalid call falls back to the arm's default action and never crashes the episode.
 \item Record prompt hash, token counts, and decision latency in the per-episode trace.
 \end{enumerate}
@@ -16,33 +18,34 @@
 \begin{enumerate}
 \item Execute leaves in dependency order in the solver layer (SymPy recipes). The verifier never calls this layer.
 \item Each leaf gets at most three attempts. The \texttt{repair\_\allowbreak{}ladder} arm replaces a failed attempt with the family's deterministic operator ladder; other arms retry only within the remaining budget.
-\item Episode budgets: wall 8 s for non-LLM arms, 30 s for the LLM arms (ADDENDUM A), and 2 s in ablation A8; leaf time 5 s; at most four solver calls; at most 4,000 tokens (prompt plus completion) per episode.
-\item Emit status $\in$ {verified, rejected, unsupported, budget, abstain, error} (\S\ref{sec:2.5}); \texttt{budget} and \texttt{error} count as failures for success metrics and \texttt{unsupported} is scored separately.
+\item Episode budgets: wall 8 s for non-LLM arms, 30 s for the LLM arms (ADDENDUM A), and 2 s in ablation A8; leaf time 5 s; at most four solver calls; no token budget is enforced.
+\item Emit status $\in$ {verified, rejected, unsupported, budget, abstain, error} (\S\ref{sec:4.4}); \texttt{budget} and \texttt{error} count as failures for success metrics and \texttt{unsupported} is scored separately.
 \end{enumerate}
 \begin{enumerate}
-\item L1 domain/syntax --- parse the candidate answer in the trusted grammar; reject non-finite values (-$\infty$, +$\infty$, NaN).
-\item L2 family-specific structural check (\S\ref{sec:5.1}): \emph{diff} --- analytic auto-differentiation of the candidate primitive against the integrand at $\geq$ 12 stratified points; \emph{int} --- the same with two-depth adaptive quadrature as fallback at potential pole crossings; \emph{identity} --- exact \texttt{Poly} coefficient comparison of the residual; \emph{eq} --- Sturm root count with per-root multiplicities from derivatives plus exact residual evaluation.
-\item L3 exact-arithmetic consistency --- every numeric claim is re-derived in exact rational arithmetic before acceptance.
-\item L4 ground-truth agreement --- evaluation mode only, for disagreement accounting; never part of the deployment decision.
+\item L1 plan check --- the chosen operator belongs to the node's family, its precondition holds, and its recipe is a known kind; answers that do not parse are rejected.
+\item L2 leaf check (\S\ref{sec:5.1}) --- \emph{diff}: double-precision automatic differentiation of the candidate against the integrand at sampled points; \emph{int}: the same derivative test plus an adaptive Gauss--Legendre cross-check on intervals where both sides are defined; \emph{identity}: exact \texttt{Poly} coefficient comparison or an exact cross-multiplied numerator, with numeric sampling as a fallback; \emph{eq}: exact residual polynomial, multiplicity-sum check, and numeric residual and derivative tests at each claimed root. Sturm sequences are not used.
+\item L3 reconstruction check --- the same leaf checker applied to the answer assembled from the child answers. It is not an independent exact re-derivation.
+\item L4 root check --- the same checker applied to the final answer under an independent sample seed; its verdict sets the status. Benchmark ground truth is not used.
 \item All layers run in \texttt{lasd.expr} / \texttt{lasd.verify}, which import no SymPy. Any failure rejects the answer and records the failing layer and reason.
 \end{enumerate}
 \begin{enumerate}
 \item Only after the verifier returns: append the record ($\phi$(x), selected operator, DAG shape, verifier outcome, wall time, failure category) to the experience memory.
-\item Update per-operator statistics (n, verified rate, mean cost) that feed bandit priors and the verified-statistics section of LLM prompts.
+\item Update the bandit learners (UCB1, LinUCB, Thompson sampling) from the episode verdict. Per-operator statistics (n, verified rate, mean cost) are computed by \texttt{op\_stats}, but no reported arm passes them to a prompt.
 \item Prequential rule: the record for instance t is written after t is scored and may influence only t + 1 onward. No gold label, test label, or current-case verifier outcome is available when selecting that case's operator.
-\item Retrieval arms attach the three most similar verified records (structure | operator | outcome | cost) to the next prompt.
+\item Retrieval arms attach the three most similar past records, of any outcome (structure | operator | outcome | cost), to the next prompt.
 \end{enumerate}
+\FloatBarrier
 \subsection{Prompt schema and frozen decoding}\label{sec:B}
 \begin{enumerate}
 \item \texttt{TASK FAMILY} and \texttt{GOAL} (plus \texttt{RIGHT-HAND SIDE} for identity and equation families).
 \item \texttt{VARIABLE} and \texttt{DEPTH} of the current node.
 \item \texttt{STRUCTURE} --- the feature vector rendered as key=value pairs (is\_sum, n\_terms, is\_product, n\_factors, degree, node\_count, has\_trig, has\_ln, $\ldots$; the 22 keys of $\phi$(x)).
-\item \texttt{APPLICABLE TOOLS (name: precondition)} --- exactly the operators in A(s), each with its precondition text (Table B1).
+\item \texttt{APPLICABLE TOOLS (name: precondition)} --- exactly the operators in A(s), each with its precondition text (Table~\ref{tab:B1}).
 \item \texttt{ALREADY TRIED AND FAILED HERE} --- present only after a failed attempt in the current node.
 \item \texttt{REMAINING WALL BUDGET} in seconds.
-\item \texttt{VERIFIED STATISTICS FOR THIS FAMILY} --- per-operator verified rate, n, and mean cost (llm\_bandit mode only).
+\item \texttt{VERIFIED STATISTICS FOR THIS FAMILY} --- defined in the prompt code but never populated in the reported runs.
 \item \texttt{STATISTICAL SUGGESTION (contextual bandit)} --- one-line suggestion from the LinUCB policy (llm\_bandit mode only).
-\item \texttt{EVIDENCE FROM PAST VERIFIED EPISODES} --- up to three retrieved records as structure | ops | outcome | cost (llm\_retrieval mode only).
+\item \texttt{EVIDENCE FROM PAST VERIFIED EPISODES} --- the header as sent (it does not mean the records are verified); up to three retrieved records of any outcome as structure | ops | outcome | cost (llm\_retrieval and llm\_bandit modes).
 \end{enumerate}
 \begin{table}[t]
 \centering
@@ -77,6 +80,7 @@ substitution\_eq & eq & all odd-power coefficients vanish and degree >= 4 \\
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \subsection{Tables}\label{sec:C}
 \begin{table}[t]
 \centering
@@ -196,14 +200,14 @@ sd\_analogue & --- & 15.6 & 100.0 & 0.0 & 24.0 \\
 \toprule
 id & what changes & primary contrast \\
 \midrule
-A1 & verifier disabled (accept first solver output) & A1 vs full system \\
+A1 & L2 and L3 checks disabled (L1 and L4 still run) & A1 vs full system \\
 A2 & repair removed (max node attempts = 1) & A2 vs full system \\
 A3 & experience memory disabled & A3 vs full system \\
 A4 & no position shuffle in LLM prompts & A4 vs LLM arms with shuffle \\
-A5 & LLM without evidence & llm\_only vs llm\_bandit \\
+A5 & LLM without evidence (latency-confounded) & llm\_only vs llm\_bandit \\
 A6 & bandit without context features & ucb1 vs linucb \\
 A7 & memoization disabled & A7 vs full system \\
-A8 & tight budgets (wall 2 s, depth 2, one LLM call) & A8 vs standard budgets \\
+A8 & tight budgets (wall 2 s, depth 2, one allowed LLM call; the 2 s guard makes every decision direct) & A8 vs standard budgets \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -245,6 +249,7 @@ stress & 82/\allowbreak{}400 = 20.5\% [16.8, 24.7] & not applicable & 24.0\% (di
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \subsection{Benchmark strata}\label{sec:D}
 \begin{table}[t]
 \centering
@@ -271,3 +276,36 @@ prequential & 1600 & 360 & 480 & 360 & 400 & 49 & 0 \\
 \item \textbf{Adversarial (200).} Three kinds: \emph{near-miss identities} --- a true polynomial p claimed equal to p ± x$^k$ (ground truth: false); \emph{twin-root equations} --- roots r and r + 1 with r between 200 and 900; \emph{mixed-unsupported integrals} --- an unsupported component plus a polynomial term (\texttt{supported=false}).
 \item Family composition of the split: integration 180, equation 147, identity 73, differentiation 0 (no stress instances).
 \end{enumerate}
+
+\FloatBarrier
+\subsection{Evaluation measures and rationale}\label{sec:E}
+The table lists only the measures reported in the paper. ``Expected behaviour'' is taken from the frozen protocol (\S\ref{sec:7}; hypotheses H1--H6) where the protocol states one. Otherwise it is marked as post hoc. Observed values are from the sections and tables cited; validation means the 2,000-instance validation split.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{1.9cm}p{2.9cm}p{2.4cm}p{2.2cm}p{2.4cm}p{2.4cm}}
+\toprule
+Measure & Formula (as in code) & Why it matters & What we monitor & Expected behaviour & Observed result \\
+\midrule
+\endfirsthead
+\toprule
+Measure & Formula (as in code) & Why it matters & What we monitor & Expected behaviour & Observed result \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Verified-success rate & $k/n$, with $k$ the episodes with status \texttt{verified} and $n$ all test episodes in the cell; Wilson 95\% CI (\texttt{final\_stats.py}, \texttt{rate}) & Headline measure. \texttt{budget}, \texttt{error}, \texttt{rejected}, and \texttt{unsupported} count as non-successes. & Status composition per arm (\ref{tab:8}) & H1, H2, H5: adaptive or LLM arms should reach higher success and/or lower cost than reference arms (protocol \S1) & Validation: llm\_bandit 90.85\%, llm\_only 84.85\%; direct 100.0\% (\ref{tab:5}) \\
+Paired risk difference & Mean of $a_i - b_i$ over instances both arms share; 10,000 paired bootstrap resamples, seed 987654 (\texttt{final\_stats.py}) & Compares arms on identical instances. & Discordant pairs & Protocol \S6 specifies the bootstrap; no direction stated & IID llm\_bandit $-$ ucb1 $-12.4$ pp [$-14.6$, $-10.3$] (\S\ref{sec:8.3}) \\
+Exact McNemar test with Holm correction & Two-sided binomial test on discordant counts $b_{01}$, $b_{10}$; Holm within each family (\texttt{analyze\_results.py}: \texttt{mcnemar\_exact}, \texttt{holm}) & Tests whether paired success differences are significant. & Discordant counts; adjusted $p$ & Protocol \S6, $\alpha = 0.05$ two-sided; no direction stated & IID llm\_bandit vs ucb1: 6 vs 130 discordant, $p = 1.9\times10^{-31}$ (\S\ref{sec:8.3}) \\
+Cohen's $h$ and odds ratio & $h = 2\arcsin\sqrt{p_1} - 2\arcsin\sqrt{p_2}$; odds ratio with Haldane--Anscombe $+0.5$ (\texttt{analyze\_results.py}) & Effect size alongside significance. & Effect sizes & Protocol \S6 & Reported per comparison (\ref{tab:6}) \\
+Median and p95 wall time over verified episodes & Median and 95th percentile of \texttt{wall\_s} over verified test episodes (\texttt{make\_figures.py}) & Cost conditional on success; Figure~\ref{fig:5} x-axis. & Wall distribution; budget stops & Protocol \S6 secondary metric; H1 expects lower cost & Validation llm\_only: median 10.3 s, p95 17.7 s (\ref{tab:7}) \\
+Mean wall time and LLM calls per episode & Mean \texttt{wall\_s} and \texttt{llm\_calls} over all test episodes & Cost including failures & Calls against the 4-call cap & Protocol \S4: at most 4 LLM calls per episode & Validation llm\_only 2.35 calls; llm\_bandit 1.28 calls (\ref{tab:7}) \\
+Verifier false-accept and false-reject rates & FA = accepted corrupted / corrupted; FR = rejected valid / valid; Wilson 95\% CI; $n = 200$ per family (\texttt{audit\_verifier.py}) & Safety of the verified-success claim (H3). & Corrupted and valid cases per family & H3: FA near 0 on the mutation battery, with high true-accept (measured) & 0/200 FA and 0/200 FR per family; FA upper bound 1.9\% (Table~\ref{tab:3}) \\
+High-precision confirmation (direct-solver audit) & For each accepted answer, a high-precision re-check at sampled points gives ``confirmed'' or ``undetermined''; a rejection of a correct answer is counted at the audit seed & Separates verified from confirmed. & Confirmed, undetermined, and seed-dependent rejections & Post hoc (added in Step 2 after freeze) & 4,957 of 6,828 accepted confirmed; 1,871 undetermined; 18 of 7,020 correct answers rejected at the audit seed (\S\ref{sec:5.2}) \\
+Ablation difference & Paired $\Delta$ pp = success(ablation) $-$ success(llm\_bandit) on the first 500 validation diff instances; paired bootstrap & Isolates component effects. & Status shifts (budget, unsupported) & Not stated in protocol; post hoc & A1 $-17.8$ pp [$-23.0$, $-12.6$]; A3 $+25.2$ pp [$+21.0$, $+29.4$] (\S\ref{sec:9.1}) \\
+Retention delta & Success after persistence minus success before, in raw pp, on seen and unseen instances; seed 1009 (\texttt{run\_retention.py}) & Tests H4 (memory on revisit). & Memory configuration and run profile & H4 (protocol \S1): memory improves retention over memory-free variants & Full seen $+0.8$ pp; control $-0.8$ pp; retrieval seen $-41.4$ pp (raw; not a memory-policy effect; \S\ref{sec:9.1}) \\
+Prequential cumulative 0--1 loss & $\mathrm{loss}_t = 1 - \mathrm{verified}_t$; running mean over $t$ (\texttt{make\_figures.py}, fig07) & Online adaptation over a stream (H4). & Shape of the learning curve & H4 (protocol \S1) & Shown in Figure~\ref{fig:9}; no numeric result stated \\
+Post hoc selection measures & Rule match and root agreement from recorded root operators (\texttt{s1\_selection.py}); chosen-root success (\texttt{s3\_chosen\_op.py}) & Explains the strategist's choices; not a success measure. & Root choice, budget stops & Not in protocol; post hoc & Table~\ref{tab:8.5}; \S\ref{sec:8.6} \\
+Bandit reward (training signal) & $r = (2V-1) - \lambda\min(w,2)$, $\lambda = 0.01$, $w$ = episode wall time (s); updated per episode in \texttt{policies.py} \texttt{observe} & Defines what the bandits learn; the only cost term in the reward & Episode wall time and verified outcome & Not a result; no protocol expectation; $\lambda$ not varied & Not reported as a result; the cost term is at most 0.02 \\
+\end{longtable}
+}

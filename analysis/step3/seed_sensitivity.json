@@ -1,0 +1,38 @@
+{
+ "ood-diff-00162": {
+  "ok": 163,
+  "reject": 37
+ },
+ "ood-diff-00174": {
+  "reject": 59,
+  "ok": 141
+ },
+ "ood-diff-00246": {
+  "ok": 175,
+  "reject": 25
+ },
+ "ood-diff-00252": {
+  "reject": 49,
+  "ok": 151
+ },
+ "ood-diff-00312": {
+  "ok": 172,
+  "reject": 28
+ },
+ "train-diff-00994": {
+  "ok": 198,
+  "reject": 2
+ },
+ "preq-01474": {
+  "reject": 34,
+  "ok": 166
+ },
+ "ood-diff-00030": {
+  "ok": 162,
+  "reject": 38
+ },
+ "ood-diff-00408": {
+  "ok": 181,
+  "reject": 19
+ }
+}

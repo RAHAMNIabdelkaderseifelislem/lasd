@@ -1,0 +1,58 @@
+[
+ {
+  "pid": "ood-diff-00084",
+  "x": "21/5",
+  "numdiff_goal_400dps": "-6.22254725299e+56",
+  "claimed_400dps": "-6.22254725299e+56",
+  "rel_err": "5.6183e-343",
+  "verifier_AD_value_from_reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57"
+ },
+ {
+  "pid": "ood-diff-00096",
+  "x": "16/3",
+  "numdiff_goal_400dps": "-1.87657047932e+14",
+  "claimed_400dps": "-1.87657047932e+14",
+  "rel_err": "4.4452e-386",
+  "verifier_AD_value_from_reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28"
+ },
+ {
+  "pid": "ood-diff-00120",
+  "x": "-49/12",
+  "numdiff_goal_400dps": "1.32296968253e+30",
+  "claimed_400dps": "1.32296968253e+30",
+  "rel_err": "3.6775e-370",
+  "verifier_AD_value_from_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30"
+ },
+ {
+  "pid": "ood-diff-00300",
+  "x": "21/5",
+  "numdiff_goal_400dps": "-2.04611427019e+56",
+  "claimed_400dps": "-2.04611427019e+56",
+  "rel_err": "1.0696e-345",
+  "verifier_AD_value_from_reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56"
+ },
+ {
+  "pid": "ood-diff-00408",
+  "x": "20/3",
+  "numdiff_goal_400dps": "8.74565023712e+56",
+  "claimed_400dps": "8.74565023712e+56",
+  "rel_err": "9.1861e-345",
+  "verifier_AD_value_from_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56"
+ },
+ {
+  "pid": "preq-01420",
+  "x": "17/5",
+  "numdiff_goal_400dps": "702989863.332",
+  "claimed_400dps": "702989863.332",
+  "rel_err": "2.4623e-392",
+  "verifier_AD_value_from_reason": "derivative mismatch at 3.4: claimed 702990393.1261127 vs AD 702989680.9469138"
+ },
+ {
+  "pid": "ood-diff-00030",
+  "x": "113/12",
+  "numdiff_goal_400dps": "-5.94360077717e+55",
+  "claimed_400dps": "-5.94360077717e+55",
+  "rel_err": "4.6887e-343",
+  "verifier_AD_value_from_reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058239e+56 vs AD -2.501839862800227e+56"
+ }
+]

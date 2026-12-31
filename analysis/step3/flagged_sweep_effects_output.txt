@@ -1,0 +1,36 @@
+records naming flagged pids: 155 test-phase: 151
+
+== status by arm (test phase), flagged pids only
+bandit_only      {'budget/depth': 1, 'rejected': 6, 'verified': 5, 'unsupported/reconstruction rejected: derivative mismatch at 3.6666666666666665: claimed -16507056097106.479 vs AD -19833152966830.07': 1}
+contextual_ts    {'rejected': 7, 'verified': 4, 'budget/depth': 1, 'unsupported/reconstruction rejected: derivative mismatch at 3.6666666666666665: claimed -16507056097106.479 vs AD -19833152966830.07': 1}
+direct           {'rejected': 6, 'verified': 5}
+fixed_linearity  {'rejected': 6, 'verified': 5}
+linucb           {'rejected': 7, 'verified': 5, 'unsupported/reconstruction rejected: derivative mismatch at 3.6666666666666665: claimed -16507056097106.479 vs AD -19833152966830.07': 1}
+llm_bandit       {'budget/wall': 6, 'rejected': 4, 'verified': 1}
+llm_only         {'budget/wall': 10, 'rejected': 1}
+llm_retrieval    {'rejected': 3, 'budget/wall': 6, 'verified': 2}
+random           {'budget/depth': 5, 'rejected': 5, 'verified': 1}
+repair_ladder    {'rejected': 6, 'verified': 5}
+sd_analogue      {'budget/wall': 11}
+train_selected   {'budget/depth': 11}
+ucb1             {'budget/depth': 1, 'rejected': 6, 'verified': 5, 'unsupported/reconstruction rejected: derivative mismatch at 3.6666666666666665: claimed -16507056097106.479 vs AD -19833152966830.07': 1}
+
+== per pid, test-phase status counts across arms
+ood-diff-00030     L4     {'budget': 7, 'rejected': 6}
+ood-diff-00084     L4     {'rejected': 9, 'budget': 4}
+ood-diff-00096     L4     {'rejected': 9, 'budget': 4}
+ood-diff-00120     L4     {'rejected': 10, 'budget': 3}
+ood-diff-00162     L2     {'verified': 9, 'budget': 4}
+ood-diff-00174     L2     {'verified': 7, 'budget': 6}
+ood-diff-00246     L2     {'verified': 7, 'budget': 6}
+ood-diff-00252     L2     {'verified': 8, 'budget': 5}
+ood-diff-00300     L4     {'rejected': 8, 'budget': 5}
+ood-diff-00312     L2     {'verified': 7, 'budget': 6}
+ood-diff-00408     L4     {'rejected': 11, 'budget': 2}
+preq-01420         L4     {'rejected': 4}
+preq-01474         L2+L4  {'unsupported': 4}
+train-diff-00994   L2     {}
+train-int-00141    L2+L4  {}
+train-int-00498    L2+L4  {}
+train-int-00621    L2+L4  {}
+train-int-01104    L2+L4  {}

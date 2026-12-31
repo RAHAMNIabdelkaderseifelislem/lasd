@@ -1,0 +1,58 @@
+bandit_only ood ood-diff-00084 replay: rejected L4: False | (12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6)) | mismatch: None
+bandit_only ood ood-diff-00096 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2)) | mismatch: None
+bandit_only ood ood-diff-00120 replay: rejected L4: False | (8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5)) | mismatch: None
+bandit_only ood ood-diff-00300 replay: rejected L4: False | (12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5)) | mismatch: None
+bandit_only ood ood-diff-00408 replay: rejected L4: False | -(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1)) | mismatch: None
+bandit_only prequential preq-01420 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4)) | mismatch: None
+contextual_ts ood ood-diff-00030 replay: rejected L4: False | -sin(exp(2 * x**2 -5 * x -3)) * exp(2 * x**2 -5 * x -3) * (4 * x -5) | mismatch: None
+contextual_ts ood ood-diff-00084 replay: rejected L4: False | (12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6)) | mismatch: None
+contextual_ts ood ood-diff-00096 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2)) | mismatch: None
+contextual_ts ood ood-diff-00120 replay: rejected L4: False | (8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5)) | mismatch: None
+contextual_ts ood ood-diff-00300 replay: rejected L4: False | (12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5)) | mismatch: None
+contextual_ts ood ood-diff-00408 replay: rejected L4: False | -(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1)) | mismatch: None
+contextual_ts prequential preq-01420 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4)) | mismatch: None
+direct ood ood-diff-00030 replay: rejected L4: False | -sin(exp(2 * x**2 -5 * x -3)) * (4 * x -5) * exp(2 * x**2 -5 * x -3) | mismatch: None
+direct ood ood-diff-00084 replay: rejected L4: False | (12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6)) | mismatch: None
+direct ood ood-diff-00096 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2)) | mismatch: None
+direct ood ood-diff-00120 replay: rejected L4: False | (8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5)) | mismatch: None
+direct ood ood-diff-00300 replay: rejected L4: False | (12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5)) | mismatch: None
+direct ood ood-diff-00408 replay: rejected L4: False | -(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1)) | mismatch: None
+fixed_linearity ood ood-diff-00030 replay: rejected L4: False | -sin(exp(2 * x**2 -5 * x -3)) * (4 * x -5) * exp(2 * x**2 -5 * x -3) | mismatch: None
+fixed_linearity ood ood-diff-00084 replay: rejected L4: False | (12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6)) | mismatch: None
+fixed_linearity ood ood-diff-00096 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2)) | mismatch: None
+fixed_linearity ood ood-diff-00120 replay: rejected L4: False | (8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5)) | mismatch: None
+fixed_linearity ood ood-diff-00300 replay: rejected L4: False | (12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5)) | mismatch: None
+fixed_linearity ood ood-diff-00408 replay: rejected L4: False | -(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1)) | mismatch: None
+linucb ood ood-diff-00030 replay: rejected L4: False | -sin(exp(2 * x**2 -5 * x -3)) * (4 * x -5) * exp(2 * x**2 -5 * x -3) | mismatch: None
+linucb ood ood-diff-00084 replay: rejected L4: False | (12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6)) | mismatch: None
+linucb ood ood-diff-00096 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2)) | mismatch: None
+linucb ood ood-diff-00120 replay: rejected L4: False | (8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5)) | mismatch: None
+linucb ood ood-diff-00300 replay: rejected L4: False | (12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5)) | mismatch: None
+linucb ood ood-diff-00408 replay: rejected L4: False | -(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1)) | mismatch: None
+linucb prequential preq-01420 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4)) | mismatch: None
+llm_bandit ood ood-diff-00084 replay: rejected L4: False | cos(exp(6 * x**2 + 4 * x + 6)) * exp(6 * x**2 + 4 * x + 6) * (12 * x + | mismatch: None
+llm_bandit ood ood-diff-00096 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2)) | mismatch: None
+llm_bandit ood ood-diff-00120 replay: rejected L4: False | cos(exp(4 * x**2 + x + 5)) * exp(4 * x**2 + x + 5) * (8 * x + 1) | mismatch: None
+llm_bandit ood ood-diff-00408 replay: rejected L4: False | -(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1)) | mismatch: None
+llm_only ood ood-diff-00408 replay: rejected L4: False | -(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1)) | mismatch: None
+llm_retrieval ood ood-diff-00030 replay: rejected L4: False | -sin(exp(2 * x**2 -5 * x -3)) * exp(2 * x**2 -5 * x -3) * (4 * x -5) | mismatch: None
+llm_retrieval ood ood-diff-00120 replay: rejected L4: False | cos(exp(4 * x**2 + x + 5)) * exp(4 * x**2 + x + 5) * (8 * x + 1) | mismatch: None
+llm_retrieval ood ood-diff-00408 replay: rejected L4: False | -sin(exp(2 * x**2 + 6 * x -1)) * exp(2 * x**2 + 6 * x -1) * (4 * x + 6 | mismatch: None
+random ood ood-diff-00084 replay: rejected L4: False | cos(exp(6 * x**2 + 4 * x + 6)) * (12 * x + 4) * exp(6 * x**2 + 4 * x + | mismatch: None
+random ood ood-diff-00096 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2)) | mismatch: None
+random ood ood-diff-00120 replay: rejected L4: False | (8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5)) | mismatch: None
+random ood ood-diff-00300 replay: rejected L4: False | cos(exp(6 * x**2 + 6 * x -5)) * exp(6 * x**2 + 6 * x -5) * (12 * x + 6 | mismatch: None
+random ood ood-diff-00408 replay: rejected L4: False | -sin(exp(2 * x**2 + 6 * x -1)) * exp(2 * x**2 + 6 * x -1) * (4 * x + 6 | mismatch: None
+repair_ladder ood ood-diff-00030 replay: rejected L4: False | -sin(exp(2 * x**2 -5 * x -3)) * (4 * x -5) * exp(2 * x**2 -5 * x -3) | mismatch: None
+repair_ladder ood ood-diff-00084 replay: rejected L4: False | (12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6)) | mismatch: None
+repair_ladder ood ood-diff-00096 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2)) | mismatch: None
+repair_ladder ood ood-diff-00120 replay: rejected L4: False | (8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5)) | mismatch: None
+repair_ladder ood ood-diff-00300 replay: rejected L4: False | (12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5)) | mismatch: None
+repair_ladder ood ood-diff-00408 replay: rejected L4: False | -(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1)) | mismatch: None
+ucb1 ood ood-diff-00084 replay: rejected L4: False | (12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6)) | mismatch: None
+ucb1 ood ood-diff-00096 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2)) | mismatch: None
+ucb1 ood ood-diff-00120 replay: rejected L4: False | (8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5)) | mismatch: None
+ucb1 ood ood-diff-00300 replay: rejected L4: False | (12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5)) | mismatch: None
+ucb1 ood ood-diff-00408 replay: rejected L4: False | -(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1)) | mismatch: None
+ucb1 prequential preq-01420 replay: rejected L4: False | -(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4)) | mismatch: None
+wrote 57

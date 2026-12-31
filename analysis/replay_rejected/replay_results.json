@@ -1,0 +1,2969 @@
+[
+ {
+  "file": "bandit_only__ood.jsonl",
+  "line": 86,
+  "arm": "bandit_only",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "goal": "sin(exp(6*x**2 + 4*x + 6))",
+  "ground_truth": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "34 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+    "detail": {
+     "point": 4.2,
+     "claimed": -1.4895463156068834e+57,
+     "true": -2.9042824041549732e+57
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.3379e-50",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "bandit_only__ood.jsonl",
+  "line": 98,
+  "arm": "bandit_only",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "goal": "cos(exp(x**2 + x - 2))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+    "detail": {
+     "point": 5.333333333333333,
+     "claimed": -306608035327591.1,
+     "true": -153703655333828.28
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "7.9497e-61",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "bandit_only__ood.jsonl",
+  "line": 122,
+  "arm": "bandit_only",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "goal": "sin(exp(4*x**2 + x + 5))",
+  "ground_truth": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+    "detail": {
+     "point": -4.083333333333333,
+     "claimed": -3.0373089242549783e+30,
+     "true": -2.735729835725885e+30
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "4.5432e-55",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "bandit_only__ood.jsonl",
+  "line": 302,
+  "arm": "bandit_only",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "goal": "sin(exp(6*x**2 + 6*x - 5))",
+  "ground_truth": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "37 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+    "detail": {
+     "point": 4.2,
+     "claimed": -2.9665222892370025e+56,
+     "true": -2.408601209283315e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.5193e-53",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "bandit_only__ood.jsonl",
+  "line": 410,
+  "arm": "bandit_only",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "bandit_only__prequential.jsonl",
+  "line": 2422,
+  "arm": "bandit_only",
+  "split": "prequential",
+  "pid": "preq-01420",
+  "goal": "cos(exp(x**2 + x + 4))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 3.4: claimed 702990393.1261127 vs AD 702989680.9469138",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 3.4: claimed 702990393.1261127 vs AD 702989680.9469138",
+    "detail": {
+     "point": 3.4,
+     "claimed": 702990393.1261127,
+     "true": 702989680.9469138
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.4151e-58",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 32,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "goal": "cos(exp(2*x**2 - 5*x - 3))",
+  "ground_truth": "-(4*x - 5)*exp(2*x**2 - 5*x - 3)*sin(exp(2*x**2 - 5*x - 3))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff",
+   "expr_tree_diff",
+   "chain_rule_diff",
+   "linearity_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "expr_tree_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "expr_tree_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-sin(exp(2 * x**2 -5 * x -3)) * exp(2 * x**2 -5 * x -3) * (4 * x -5)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058239e+56 vs AD -2.501839862800227e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 13,
+  "replay_ops_recorded": 13,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": false,
+    "reason": "derivative mismatch at 7.166666666666667: claimed 1.2108977528276204e+29 vs AD -1.2765281294616298e+29"
+   },
+   "L2:root.0.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.0.2": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1.1.1.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.1.1.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.1.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058239e+56 vs AD -2.501839862800227e+56",
+    "detail": {
+     "point": 9.416666666666666,
+     "claimed": 5.587233933058239e+56,
+     "true": -2.501839862800227e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "2.7186e-58",
+   "at": "-10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 86,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "goal": "sin(exp(6*x**2 + 4*x + 6))",
+  "ground_truth": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "34 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+    "detail": {
+     "point": 4.2,
+     "claimed": -1.4895463156068834e+57,
+     "true": -2.9042824041549732e+57
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.3379e-50",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 98,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "goal": "cos(exp(x**2 + x - 2))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+    "detail": {
+     "point": 5.333333333333333,
+     "claimed": -306608035327591.1,
+     "true": -153703655333828.28
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "7.9497e-61",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 122,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "goal": "sin(exp(4*x**2 + x + 5))",
+  "ground_truth": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+    "detail": {
+     "point": -4.083333333333333,
+     "claimed": -3.0373089242549783e+30,
+     "true": -2.735729835725885e+30
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "4.5432e-55",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 302,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "goal": "sin(exp(6*x**2 + 6*x - 5))",
+  "ground_truth": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "37 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+    "detail": {
+     "point": 4.2,
+     "claimed": -2.9665222892370025e+56,
+     "true": -2.408601209283315e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.5193e-53",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 410,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "contextual_ts__prequential.jsonl",
+  "line": 2422,
+  "arm": "contextual_ts",
+  "split": "prequential",
+  "pid": "preq-01420",
+  "goal": "cos(exp(x**2 + x + 4))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 3.4: claimed 702990393.1261127 vs AD 702989680.9469138",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 3.4: claimed 702990393.1261127 vs AD 702989680.9469138",
+    "detail": {
+     "point": 3.4,
+     "claimed": 702990393.1261127,
+     "true": 702989680.9469138
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.4151e-58",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 32,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "goal": "cos(exp(2*x**2 - 5*x - 3))",
+  "ground_truth": "-(4*x - 5)*exp(2*x**2 - 5*x - 3)*sin(exp(2*x**2 - 5*x - 3))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-sin(exp(2 * x**2 -5 * x -3)) * (4 * x -5) * exp(2 * x**2 -5 * x -3)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058238e+56 vs AD -2.501839862800227e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 4,
+  "replay_ops_recorded": 4,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": false,
+    "reason": "derivative mismatch at 7.166666666666667: claimed 1.2108977528276204e+29 vs AD -1.2765281294616298e+29"
+   },
+   "L2:root.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058238e+56 vs AD -2.501839862800227e+56",
+    "detail": {
+     "point": 9.416666666666666,
+     "claimed": 5.587233933058238e+56,
+     "true": -2.501839862800227e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "2.7186e-58",
+   "at": "-10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 86,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "goal": "sin(exp(6*x**2 + 4*x + 6))",
+  "ground_truth": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "34 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+    "detail": {
+     "point": 4.2,
+     "claimed": -1.4895463156068834e+57,
+     "true": -2.9042824041549732e+57
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.3379e-50",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 98,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "goal": "cos(exp(x**2 + x - 2))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+    "detail": {
+     "point": 5.333333333333333,
+     "claimed": -306608035327591.1,
+     "true": -153703655333828.28
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "7.9497e-61",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 122,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "goal": "sin(exp(4*x**2 + x + 5))",
+  "ground_truth": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+    "detail": {
+     "point": -4.083333333333333,
+     "claimed": -3.0373089242549783e+30,
+     "true": -2.735729835725885e+30
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "4.5432e-55",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 302,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "goal": "sin(exp(6*x**2 + 6*x - 5))",
+  "ground_truth": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "37 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+    "detail": {
+     "point": 4.2,
+     "claimed": -2.9665222892370025e+56,
+     "true": -2.408601209283315e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.5193e-53",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 410,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 32,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "goal": "cos(exp(2*x**2 - 5*x - 3))",
+  "ground_truth": "-(4*x - 5)*exp(2*x**2 - 5*x - 3)*sin(exp(2*x**2 - 5*x - 3))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-sin(exp(2 * x**2 -5 * x -3)) * (4 * x -5) * exp(2 * x**2 -5 * x -3)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058238e+56 vs AD -2.501839862800227e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 4,
+  "replay_ops_recorded": 4,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": false,
+    "reason": "derivative mismatch at 7.166666666666667: claimed 1.2108977528276204e+29 vs AD -1.2765281294616298e+29"
+   },
+   "L2:root.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058238e+56 vs AD -2.501839862800227e+56",
+    "detail": {
+     "point": 9.416666666666666,
+     "claimed": 5.587233933058238e+56,
+     "true": -2.501839862800227e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "2.7186e-58",
+   "at": "-10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 86,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "goal": "sin(exp(6*x**2 + 4*x + 6))",
+  "ground_truth": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "34 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+    "detail": {
+     "point": 4.2,
+     "claimed": -1.4895463156068834e+57,
+     "true": -2.9042824041549732e+57
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.3379e-50",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 98,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "goal": "cos(exp(x**2 + x - 2))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+    "detail": {
+     "point": 5.333333333333333,
+     "claimed": -306608035327591.1,
+     "true": -153703655333828.28
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "7.9497e-61",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 122,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "goal": "sin(exp(4*x**2 + x + 5))",
+  "ground_truth": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+    "detail": {
+     "point": -4.083333333333333,
+     "claimed": -3.0373089242549783e+30,
+     "true": -2.735729835725885e+30
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "4.5432e-55",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 302,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "goal": "sin(exp(6*x**2 + 6*x - 5))",
+  "ground_truth": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "37 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+    "detail": {
+     "point": 4.2,
+     "claimed": -2.9665222892370025e+56,
+     "true": -2.408601209283315e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.5193e-53",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 410,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 32,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "goal": "cos(exp(2*x**2 - 5*x - 3))",
+  "ground_truth": "-(4*x - 5)*exp(2*x**2 - 5*x - 3)*sin(exp(2*x**2 - 5*x - 3))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-sin(exp(2 * x**2 -5 * x -3)) * (4 * x -5) * exp(2 * x**2 -5 * x -3)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058238e+56 vs AD -2.501839862800227e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 4,
+  "replay_ops_recorded": 4,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": false,
+    "reason": "derivative mismatch at 7.166666666666667: claimed 1.2108977528276204e+29 vs AD -1.2765281294616298e+29"
+   },
+   "L2:root.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058238e+56 vs AD -2.501839862800227e+56",
+    "detail": {
+     "point": 9.416666666666666,
+     "claimed": 5.587233933058238e+56,
+     "true": -2.501839862800227e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "2.7186e-58",
+   "at": "-10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 86,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "goal": "sin(exp(6*x**2 + 4*x + 6))",
+  "ground_truth": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "34 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+    "detail": {
+     "point": 4.2,
+     "claimed": -1.4895463156068834e+57,
+     "true": -2.9042824041549732e+57
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.3379e-50",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 98,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "goal": "cos(exp(x**2 + x - 2))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+    "detail": {
+     "point": 5.333333333333333,
+     "claimed": -306608035327591.1,
+     "true": -153703655333828.28
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "7.9497e-61",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 122,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "goal": "sin(exp(4*x**2 + x + 5))",
+  "ground_truth": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+    "detail": {
+     "point": -4.083333333333333,
+     "claimed": -3.0373089242549783e+30,
+     "true": -2.735729835725885e+30
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "4.5432e-55",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 302,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "goal": "sin(exp(6*x**2 + 6*x - 5))",
+  "ground_truth": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "37 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+    "detail": {
+     "point": 4.2,
+     "claimed": -2.9665222892370025e+56,
+     "true": -2.408601209283315e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.5193e-53",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 410,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "linucb__prequential.jsonl",
+  "line": 2422,
+  "arm": "linucb",
+  "split": "prequential",
+  "pid": "preq-01420",
+  "goal": "cos(exp(x**2 + x + 4))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 3.4: claimed 702990393.1261127 vs AD 702989680.9469138",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 3.4: claimed 702990393.1261127 vs AD 702989680.9469138",
+    "detail": {
+     "point": 3.4,
+     "claimed": 702990393.1261127,
+     "true": 702989680.9469138
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.4151e-58",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "llm_bandit__ood.jsonl",
+  "line": 86,
+  "arm": "llm_bandit",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "goal": "sin(exp(6*x**2 + 4*x + 6))",
+  "ground_truth": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "chain_rule_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "cos(exp(6 * x**2 + 4 * x + 6)) * exp(6 * x**2 + 4 * x + 6) * (12 * x + 4)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -1.4895463156068836e+57 vs AD -2.9042824041549732e+57",
+  "replay_mismatch": null,
+  "replay_ops_used": 7,
+  "replay_ops_recorded": 7,
+  "layer_verdicts": {
+   "L2:root.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.1.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.1.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0": {
+    "ok": true,
+    "reason": "36 AD points agree"
+   },
+   "L2:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "30 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -1.4895463156068836e+57 vs AD -2.9042824041549732e+57",
+    "detail": {
+     "point": 4.2,
+     "claimed": -1.4895463156068836e+57,
+     "true": -2.9042824041549732e+57
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.3379e-50",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "llm_bandit__ood.jsonl",
+  "line": 98,
+  "arm": "llm_bandit",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "goal": "cos(exp(x**2 + x - 2))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+    "detail": {
+     "point": 5.333333333333333,
+     "claimed": -306608035327591.1,
+     "true": -153703655333828.28
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "7.9497e-61",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "llm_bandit__ood.jsonl",
+  "line": 122,
+  "arm": "llm_bandit",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "goal": "sin(exp(4*x**2 + x + 5))",
+  "ground_truth": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "chain_rule_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "cos(exp(4 * x**2 + x + 5)) * exp(4 * x**2 + x + 5) * (8 * x + 1)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+  "replay_mismatch": null,
+  "replay_ops_used": 5,
+  "replay_ops_recorded": 5,
+  "layer_verdicts": {
+   "L2:root.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+    "detail": {
+     "point": -4.083333333333333,
+     "claimed": -3.0373089242549783e+30,
+     "true": -2.735729835725885e+30
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "4.5432e-55",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "llm_bandit__ood.jsonl",
+  "line": 410,
+  "arm": "llm_bandit",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "llm_only__ood.jsonl",
+  "line": 410,
+  "arm": "llm_only",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "llm_retrieval__ood.jsonl",
+  "line": 32,
+  "arm": "llm_retrieval",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "goal": "cos(exp(2*x**2 - 5*x - 3))",
+  "ground_truth": "-(4*x - 5)*exp(2*x**2 - 5*x - 3)*sin(exp(2*x**2 - 5*x - 3))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "expr_tree_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-sin(exp(2 * x**2 -5 * x -3)) * exp(2 * x**2 -5 * x -3) * (4 * x -5)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058239e+56 vs AD -2.501839862800227e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 5,
+  "replay_ops_recorded": 5,
+  "layer_verdicts": {
+   "L2:root.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058239e+56 vs AD -2.501839862800227e+56",
+    "detail": {
+     "point": 9.416666666666666,
+     "claimed": 5.587233933058239e+56,
+     "true": -2.501839862800227e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "2.7186e-58",
+   "at": "-10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "llm_retrieval__ood.jsonl",
+  "line": 122,
+  "arm": "llm_retrieval",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "goal": "sin(exp(4*x**2 + x + 5))",
+  "ground_truth": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "chain_rule_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "cos(exp(4 * x**2 + x + 5)) * exp(4 * x**2 + x + 5) * (8 * x + 1)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+  "replay_mismatch": null,
+  "replay_ops_used": 5,
+  "replay_ops_recorded": 5,
+  "layer_verdicts": {
+   "L2:root.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+    "detail": {
+     "point": -4.083333333333333,
+     "claimed": -3.0373089242549783e+30,
+     "true": -2.735729835725885e+30
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "4.5432e-55",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "llm_retrieval__ood.jsonl",
+  "line": 410,
+  "arm": "llm_retrieval",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "chain_rule_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-sin(exp(2 * x**2 + 6 * x -1)) * exp(2 * x**2 + 6 * x -1) * (4 * x + 6)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 5,
+  "replay_ops_recorded": 5,
+  "layer_verdicts": {
+   "L2:root.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "random__ood.jsonl",
+  "line": 86,
+  "arm": "random",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "goal": "sin(exp(6*x**2 + 4*x + 6))",
+  "ground_truth": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "expr_tree_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "expr_tree_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "cos(exp(6 * x**2 + 4 * x + 6)) * (12 * x + 4) * exp(6 * x**2 + 4 * x + 6)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -1.4895463156068836e+57 vs AD -2.9042824041549732e+57",
+  "replay_mismatch": null,
+  "replay_ops_used": 7,
+  "replay_ops_recorded": 7,
+  "layer_verdicts": {
+   "L2:root.0": {
+    "ok": true,
+    "reason": "39 AD points agree"
+   },
+   "L2:root.1.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1.1.1.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.1.1.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.1.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "30 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -1.4895463156068836e+57 vs AD -2.9042824041549732e+57",
+    "detail": {
+     "point": 4.2,
+     "claimed": -1.4895463156068836e+57,
+     "true": -2.9042824041549732e+57
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.3379e-50",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "random__ood.jsonl",
+  "line": 98,
+  "arm": "random",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "goal": "cos(exp(x**2 + x - 2))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+    "detail": {
+     "point": 5.333333333333333,
+     "claimed": -306608035327591.1,
+     "true": -153703655333828.28
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "7.9497e-61",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "random__ood.jsonl",
+  "line": 122,
+  "arm": "random",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "goal": "sin(exp(4*x**2 + x + 5))",
+  "ground_truth": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+    "detail": {
+     "point": -4.083333333333333,
+     "claimed": -3.0373089242549783e+30,
+     "true": -2.735729835725885e+30
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "4.5432e-55",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "random__ood.jsonl",
+  "line": 302,
+  "arm": "random",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "goal": "sin(exp(6*x**2 + 6*x - 5))",
+  "ground_truth": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "chain_rule_diff",
+   "chain_rule_diff",
+   "linearity_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "cos(exp(6 * x**2 + 6 * x -5)) * exp(6 * x**2 + 6 * x -5) * (12 * x + 6)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -2.966522289237003e+56 vs AD -2.408601209283315e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 11,
+  "replay_ops_recorded": 11,
+  "layer_verdicts": {
+   "L2:root.0.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.0.2": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0": {
+    "ok": true,
+    "reason": "31 AD points agree"
+   },
+   "L2:root.1.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1.1.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.1.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -2.966522289237003e+56 vs AD -2.408601209283315e+56",
+    "detail": {
+     "point": 4.2,
+     "claimed": -2.966522289237003e+56,
+     "true": -2.408601209283315e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.5193e-53",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "random__ood.jsonl",
+  "line": 410,
+  "arm": "random",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "expr_tree_diff",
+   "chain_rule_diff",
+   "linearity_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-sin(exp(2 * x**2 + 6 * x -1)) * exp(2 * x**2 + 6 * x -1) * (4 * x + 6)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 8,
+  "replay_ops_recorded": 8,
+  "layer_verdicts": {
+   "L2:root.0.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.0.2": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.0.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 32,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "goal": "cos(exp(2*x**2 - 5*x - 3))",
+  "ground_truth": "-(4*x - 5)*exp(2*x**2 - 5*x - 3)*sin(exp(2*x**2 - 5*x - 3))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-sin(exp(2 * x**2 -5 * x -3)) * (4 * x -5) * exp(2 * x**2 -5 * x -3)",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058238e+56 vs AD -2.501839862800227e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 4,
+  "replay_ops_recorded": 4,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": false,
+    "reason": "derivative mismatch at 7.166666666666667: claimed 1.2108977528276204e+29 vs AD -1.2765281294616298e+29"
+   },
+   "L2:root.0": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L2:root.1": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L3:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 9.416666666666666: claimed 5.587233933058238e+56 vs AD -2.501839862800227e+56",
+    "detail": {
+     "point": 9.416666666666666,
+     "claimed": 5.587233933058238e+56,
+     "true": -2.501839862800227e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "2.7186e-58",
+   "at": "-10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 86,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "goal": "sin(exp(6*x**2 + 4*x + 6))",
+  "ground_truth": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "34 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+    "detail": {
+     "point": 4.2,
+     "claimed": -1.4895463156068834e+57,
+     "true": -2.9042824041549732e+57
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.3379e-50",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 98,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "goal": "cos(exp(x**2 + x - 2))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+    "detail": {
+     "point": 5.333333333333333,
+     "claimed": -306608035327591.1,
+     "true": -153703655333828.28
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "7.9497e-61",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 122,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "goal": "sin(exp(4*x**2 + x + 5))",
+  "ground_truth": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+    "detail": {
+     "point": -4.083333333333333,
+     "claimed": -3.0373089242549783e+30,
+     "true": -2.735729835725885e+30
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "4.5432e-55",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 302,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "goal": "sin(exp(6*x**2 + 6*x - 5))",
+  "ground_truth": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "37 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+    "detail": {
+     "point": 4.2,
+     "claimed": -2.9665222892370025e+56,
+     "true": -2.408601209283315e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.5193e-53",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 410,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "ucb1__ood.jsonl",
+  "line": 86,
+  "arm": "ucb1",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "goal": "sin(exp(6*x**2 + 4*x + 6))",
+  "ground_truth": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 4)*exp(6*x**2 + 4*x + 6)*cos(exp(6*x**2 + 4*x + 6))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "34 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -1.4895463156068834e+57 vs AD -2.9042824041549732e+57",
+    "detail": {
+     "point": 4.2,
+     "claimed": -1.4895463156068834e+57,
+     "true": -2.9042824041549732e+57
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.3379e-50",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "ucb1__ood.jsonl",
+  "line": 98,
+  "arm": "ucb1",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "goal": "cos(exp(x**2 + x - 2))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x - 2)*sin(exp(x**2 + x - 2))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 5.333333333333333: claimed -306608035327591.1 vs AD -153703655333828.28",
+    "detail": {
+     "point": 5.333333333333333,
+     "claimed": -306608035327591.1,
+     "true": -153703655333828.28
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "7.9497e-61",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "ucb1__ood.jsonl",
+  "line": 122,
+  "arm": "ucb1",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "goal": "sin(exp(4*x**2 + x + 5))",
+  "ground_truth": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(8*x + 1)*exp(4*x**2 + x + 5)*cos(exp(4*x**2 + x + 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at -4.083333333333333: claimed -3.0373089242549783e+30 vs AD -2.735729835725885e+30",
+    "detail": {
+     "point": -4.083333333333333,
+     "claimed": -3.0373089242549783e+30,
+     "true": -2.735729835725885e+30
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "4.5432e-55",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "ucb1__ood.jsonl",
+  "line": 302,
+  "arm": "ucb1",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "goal": "sin(exp(6*x**2 + 6*x - 5))",
+  "ground_truth": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "(12*x + 6)*exp(6*x**2 + 6*x - 5)*cos(exp(6*x**2 + 6*x - 5))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "37 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 4.2: claimed -2.9665222892370025e+56 vs AD -2.408601209283315e+56",
+    "detail": {
+     "point": 4.2,
+     "claimed": -2.9665222892370025e+56,
+     "true": -2.408601209283315e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "1.5193e-53",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "ucb1__ood.jsonl",
+  "line": 410,
+  "arm": "ucb1",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "goal": "cos(exp(2*x**2 + 6*x - 1))",
+  "ground_truth": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(4*x + 6)*exp(2*x**2 + 6*x - 1)*sin(exp(2*x**2 + 6*x - 1))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 6.666666666666667: claimed -1.8726356157081308e+55 vs AD 4.129993557103461e+56",
+    "detail": {
+     "point": 6.666666666666667,
+     "claimed": -1.8726356157081308e+55,
+     "true": 4.129993557103461e+56
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.0783e-56",
+   "at": "10/7",
+   "points": 21
+  }
+ },
+ {
+  "file": "ucb1__prequential.jsonl",
+  "line": 2422,
+  "arm": "ucb1",
+  "split": "prequential",
+  "pid": "preq-01420",
+  "goal": "cos(exp(x**2 + x + 4))",
+  "ground_truth": "-(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4))",
+  "orig_status": "rejected",
+  "orig_op_trace": [
+   "direct_diff"
+  ],
+  "replay_status": "rejected",
+  "replay_error": "",
+  "replay_answer": "-(2*x + 1)*exp(x**2 + x + 4)*sin(exp(x**2 + x + 4))",
+  "replay_L4_ok": false,
+  "replay_L4_reason": "derivative mismatch at 3.4: claimed 702990393.1261127 vs AD 702989680.9469138",
+  "replay_mismatch": null,
+  "replay_ops_used": 1,
+  "replay_ops_recorded": 1,
+  "layer_verdicts": {
+   "L2:root": {
+    "ok": true,
+    "reason": "40 AD points agree"
+   },
+   "L4": {
+    "ok": false,
+    "reason": "derivative mismatch at 3.4: claimed 702990393.1261127 vs AD 702989680.9469138",
+    "detail": {
+     "point": 3.4,
+     "claimed": 702990393.1261127,
+     "true": 702989680.9469138
+    }
+   }
+  },
+  "sym": {
+   "ok": true,
+   "detail": "simplify(claimed - d/dx goal) == 0"
+  },
+  "mp": {
+   "ok": true,
+   "max_rel_err": "8.4151e-58",
+   "at": "10/7",
+   "points": 21
+  }
+ }
+]

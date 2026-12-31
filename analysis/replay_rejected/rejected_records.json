@@ -1,0 +1,869 @@
+[
+ {
+  "file": "bandit_only__ood.jsonl",
+  "line": 86,
+  "arm": "bandit_only",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0114,
+  "policy": "bandit_only"
+ },
+ {
+  "file": "bandit_only__ood.jsonl",
+  "line": 98,
+  "arm": "bandit_only",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0089,
+  "policy": "bandit_only"
+ },
+ {
+  "file": "bandit_only__ood.jsonl",
+  "line": 122,
+  "arm": "bandit_only",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0109,
+  "policy": "bandit_only"
+ },
+ {
+  "file": "bandit_only__ood.jsonl",
+  "line": 302,
+  "arm": "bandit_only",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.013,
+  "policy": "bandit_only"
+ },
+ {
+  "file": "bandit_only__ood.jsonl",
+  "line": 410,
+  "arm": "bandit_only",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0104,
+  "policy": "bandit_only"
+ },
+ {
+  "file": "bandit_only__prequential.jsonl",
+  "line": 2422,
+  "arm": "bandit_only",
+  "split": "prequential",
+  "pid": "preq-01420",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0097,
+  "policy": "bandit_only"
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 32,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff",
+   "expr_tree_diff",
+   "chain_rule_diff",
+   "linearity_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "expr_tree_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "expr_tree_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0399,
+  "policy": "contextual_ts"
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 86,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0135,
+  "policy": "contextual_ts"
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 98,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0118,
+  "policy": "contextual_ts"
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 122,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0124,
+  "policy": "contextual_ts"
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 302,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0131,
+  "policy": "contextual_ts"
+ },
+ {
+  "file": "contextual_ts__ood.jsonl",
+  "line": 410,
+  "arm": "contextual_ts",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0122,
+  "policy": "contextual_ts"
+ },
+ {
+  "file": "contextual_ts__prequential.jsonl",
+  "line": 2422,
+  "arm": "contextual_ts",
+  "split": "prequential",
+  "pid": "preq-01420",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0112,
+  "policy": "contextual_ts"
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 32,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0193,
+  "policy": "direct"
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 86,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0106,
+  "policy": "direct"
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 98,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0091,
+  "policy": "direct"
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 122,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0107,
+  "policy": "direct"
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 302,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0137,
+  "policy": "direct"
+ },
+ {
+  "file": "direct__ood.jsonl",
+  "line": 410,
+  "arm": "direct",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0105,
+  "policy": "direct"
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 32,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0235,
+  "policy": "fixed_linearity"
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 86,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0121,
+  "policy": "fixed_linearity"
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 98,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0102,
+  "policy": "fixed_linearity"
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 122,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0115,
+  "policy": "fixed_linearity"
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 302,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0146,
+  "policy": "fixed_linearity"
+ },
+ {
+  "file": "fixed_linearity__ood.jsonl",
+  "line": 410,
+  "arm": "fixed_linearity",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0115,
+  "policy": "fixed_linearity"
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 32,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0221,
+  "policy": "linucb"
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 86,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0108,
+  "policy": "linucb"
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 98,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0091,
+  "policy": "linucb"
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 122,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0116,
+  "policy": "linucb"
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 302,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0122,
+  "policy": "linucb"
+ },
+ {
+  "file": "linucb__ood.jsonl",
+  "line": 410,
+  "arm": "linucb",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0114,
+  "policy": "linucb"
+ },
+ {
+  "file": "linucb__prequential.jsonl",
+  "line": 2422,
+  "arm": "linucb",
+  "split": "prequential",
+  "pid": "preq-01420",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.011,
+  "policy": "linucb"
+ },
+ {
+  "file": "llm_bandit__ood.jsonl",
+  "line": 86,
+  "arm": "llm_bandit",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "phase": "test",
+  "op_trace": [
+   "chain_rule_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 27.598,
+  "policy": "llm_bandit"
+ },
+ {
+  "file": "llm_bandit__ood.jsonl",
+  "line": 98,
+  "arm": "llm_bandit",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 7.975,
+  "policy": "llm_bandit"
+ },
+ {
+  "file": "llm_bandit__ood.jsonl",
+  "line": 122,
+  "arm": "llm_bandit",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "phase": "test",
+  "op_trace": [
+   "chain_rule_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 28.7432,
+  "policy": "llm_bandit"
+ },
+ {
+  "file": "llm_bandit__ood.jsonl",
+  "line": 410,
+  "arm": "llm_bandit",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 13.108,
+  "policy": "llm_bandit"
+ },
+ {
+  "file": "llm_only__ood.jsonl",
+  "line": 410,
+  "arm": "llm_only",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 10.0278,
+  "policy": "llm_only"
+ },
+ {
+  "file": "llm_retrieval__ood.jsonl",
+  "line": 32,
+  "arm": "llm_retrieval",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "phase": "test",
+  "op_trace": [
+   "expr_tree_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 28.5269,
+  "policy": "llm_retrieval"
+ },
+ {
+  "file": "llm_retrieval__ood.jsonl",
+  "line": 122,
+  "arm": "llm_retrieval",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "phase": "test",
+  "op_trace": [
+   "chain_rule_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 28.0161,
+  "policy": "llm_retrieval"
+ },
+ {
+  "file": "llm_retrieval__ood.jsonl",
+  "line": 410,
+  "arm": "llm_retrieval",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "chain_rule_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 29.5557,
+  "policy": "llm_retrieval"
+ },
+ {
+  "file": "random__ood.jsonl",
+  "line": 86,
+  "arm": "random",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "phase": "test",
+  "op_trace": [
+   "expr_tree_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "expr_tree_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0115,
+  "policy": "random"
+ },
+ {
+  "file": "random__ood.jsonl",
+  "line": 98,
+  "arm": "random",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0087,
+  "policy": "random"
+ },
+ {
+  "file": "random__ood.jsonl",
+  "line": 122,
+  "arm": "random",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0113,
+  "policy": "random"
+ },
+ {
+  "file": "random__ood.jsonl",
+  "line": 302,
+  "arm": "random",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "phase": "test",
+  "op_trace": [
+   "chain_rule_diff",
+   "chain_rule_diff",
+   "linearity_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0172,
+  "policy": "random"
+ },
+ {
+  "file": "random__ood.jsonl",
+  "line": 410,
+  "arm": "random",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "expr_tree_diff",
+   "chain_rule_diff",
+   "linearity_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0105,
+  "policy": "random"
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 32,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff",
+   "chain_rule_diff",
+   "direct_diff",
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0189,
+  "policy": "repair_ladder"
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 86,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0105,
+  "policy": "repair_ladder"
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 98,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0094,
+  "policy": "repair_ladder"
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 122,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0112,
+  "policy": "repair_ladder"
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 302,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0115,
+  "policy": "repair_ladder"
+ },
+ {
+  "file": "repair_ladder__ood.jsonl",
+  "line": 410,
+  "arm": "repair_ladder",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0115,
+  "policy": "repair_ladder"
+ },
+ {
+  "file": "ucb1__ood.jsonl",
+  "line": 86,
+  "arm": "ucb1",
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0136,
+  "policy": "ucb1"
+ },
+ {
+  "file": "ucb1__ood.jsonl",
+  "line": 98,
+  "arm": "ucb1",
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0109,
+  "policy": "ucb1"
+ },
+ {
+  "file": "ucb1__ood.jsonl",
+  "line": 122,
+  "arm": "ucb1",
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0131,
+  "policy": "ucb1"
+ },
+ {
+  "file": "ucb1__ood.jsonl",
+  "line": 302,
+  "arm": "ucb1",
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0122,
+  "policy": "ucb1"
+ },
+ {
+  "file": "ucb1__ood.jsonl",
+  "line": 410,
+  "arm": "ucb1",
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0114,
+  "policy": "ucb1"
+ },
+ {
+  "file": "ucb1__prequential.jsonl",
+  "line": 2422,
+  "arm": "ucb1",
+  "split": "prequential",
+  "pid": "preq-01420",
+  "phase": "test",
+  "op_trace": [
+   "direct_diff"
+  ],
+  "error": "",
+  "wall_s": 0.0102,
+  "policy": "ucb1"
+ }
+]

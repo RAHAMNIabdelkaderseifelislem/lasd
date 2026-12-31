@@ -1,0 +1,170 @@
+== F. structure class: how often the root choice is the rule-prescribed op ==
+arm            fam  class                 n    prescr_chosen%  direct%  other%
+llm_only       diff sum                   623       67.4        16.4    16.2
+llm_only       diff product               459       98.5         1.5     0.0
+llm_only       diff composition           252       67.5        16.7    15.9
+llm_only       diff other                 166        0.0        59.6    40.4
+llm_only       int  sum                   553       61.1        36.7     2.2
+llm_only       int  quotient             1020        3.5        96.5     0.0
+llm_only       int  composition            64        0.0       100.0     0.0
+llm_only       int  ln/trig/exp product    42        0.0       100.0     0.0
+llm_only       int  other                   1        0.0       100.0     0.0
+llm_retrieval  diff sum                   623       73.0        19.6     7.4
+llm_retrieval  diff product               459       98.5         1.5     0.0
+llm_retrieval  diff composition           252       84.9         4.4    10.7
+llm_retrieval  diff other                 166        0.0        56.0    44.0
+llm_retrieval  int  sum                   553       52.3        47.7     0.0
+llm_retrieval  int  quotient             1020        9.1        90.9     0.0
+llm_retrieval  int  composition            64        0.0       100.0     0.0
+llm_retrieval  int  ln/trig/exp product    42        0.0       100.0     0.0
+llm_retrieval  int  other                   1        0.0       100.0     0.0
+llm_bandit     diff sum                   623       40.8        53.8     5.5
+llm_bandit     diff product               459       79.7        20.3     0.0
+llm_bandit     diff composition           252       34.5        54.8    10.7
+llm_bandit     diff other                 166        0.0        92.2     7.8
+llm_bandit     int  sum                   553       13.6        83.4     3.1
+llm_bandit     int  quotient             1020       16.2        83.8     0.0
+llm_bandit     int  composition            64        0.0       100.0     0.0
+llm_bandit     int  ln/trig/exp product    42        4.8        95.2     0.0
+llm_bandit     int  other                   1        0.0       100.0     0.0
+sd_analogue    diff sum                   623       66.8        15.4    17.8
+sd_analogue    diff product               459       96.7         3.3     0.0
+sd_analogue    diff composition           252       80.2         6.0    13.9
+sd_analogue    diff other                 166        0.0        44.6    55.4
+sd_analogue    int  sum                   553       62.0        35.1     2.9
+sd_analogue    int  quotient             1020        0.4        99.5     0.1
+sd_analogue    int  composition            64        0.0       100.0     0.0
+sd_analogue    int  ln/trig/exp product    42        0.0       100.0     0.0
+sd_analogue    int  other                   1        0.0       100.0     0.0
+
+== G. outcome by root type, vs direct arm on the same instances (test phase; outcome includes wall budget) ==
+arm            fam  split  root_type         n   verified%  budget%  direct_arm_verified%(same pids)
+llm_only       diff val   direct              64     100.0      0.0    100.0
+llm_only       diff val   prescribed_decomp  391     100.0      0.0    100.0
+llm_only       diff val   other_decomp        45     100.0      0.0    100.0
+llm_only       diff iid   direct              86     100.0      0.0    100.0
+llm_only       diff iid   prescribed_decomp  341      14.1     85.9    100.0
+llm_only       diff iid   other_decomp        73      11.0     89.0    100.0
+llm_only       diff ood   direct             100      99.0      0.0     99.0
+llm_only       diff ood   prescribed_decomp  310       8.4     91.6     99.0
+llm_only       diff ood   other_decomp        90       7.8     92.2     97.8
+llm_only       int  val   direct             324     100.0      0.0    100.0
+llm_only       int  val   prescribed_decomp  169      76.9     23.1    100.0
+llm_only       int  val   other_decomp         7     100.0      0.0    100.0
+llm_only       int  iid   direct             354     100.0      0.0    100.0
+llm_only       int  iid   prescribed_decomp  141       0.0    100.0    100.0
+llm_only       int  iid   other_decomp         5       0.0    100.0    100.0
+llm_only       int  ood   direct             470     100.0      0.0    100.0
+llm_only       int  ood   prescribed_decomp   30       0.0    100.0    100.0
+llm_retrieval  diff val   direct              61     100.0      0.0    100.0
+llm_retrieval  diff val   prescribed_decomp  423      42.6     57.4    100.0
+llm_retrieval  diff val   other_decomp        16      18.8     81.2    100.0
+llm_retrieval  diff iid   direct             125     100.0      0.0    100.0
+llm_retrieval  diff iid   prescribed_decomp  355      35.8     64.2    100.0
+llm_retrieval  diff iid   other_decomp        20      15.0     85.0    100.0
+llm_retrieval  diff ood   direct              47     100.0      0.0    100.0
+llm_retrieval  diff ood   prescribed_decomp  343      21.6     77.8     98.5
+llm_retrieval  diff ood   other_decomp       110      31.8     67.3     99.1
+llm_retrieval  int  val   direct             294     100.0      0.0    100.0
+llm_retrieval  int  val   prescribed_decomp  206      30.6     69.4    100.0
+llm_retrieval  int  iid   direct             373     100.0      0.0    100.0
+llm_retrieval  int  iid   prescribed_decomp  127      44.9     55.1    100.0
+llm_retrieval  int  ood   direct             482     100.0      0.0    100.0
+llm_retrieval  int  ood   prescribed_decomp   18       0.0    100.0    100.0
+llm_bandit     diff val   direct             212     100.0      0.0    100.0
+llm_bandit     diff val   prescribed_decomp  277      52.0     48.0    100.0
+llm_bandit     diff val   other_decomp        11       9.1     90.9    100.0
+llm_bandit     diff iid   direct             248     100.0      0.0    100.0
+llm_bandit     diff iid   prescribed_decomp  239      49.8     50.2    100.0
+llm_bandit     diff iid   other_decomp        13      46.2     53.8    100.0
+llm_bandit     diff ood   direct             259      97.7      1.5     99.2
+llm_bandit     diff ood   prescribed_decomp  191      42.4     56.5     97.9
+llm_bandit     diff ood   other_decomp        50      58.0     42.0    100.0
+llm_bandit     int  val   direct             467     100.0      0.0    100.0
+llm_bandit     int  val   prescribed_decomp   31       6.5     93.5    100.0
+llm_bandit     int  val   other_decomp         2       0.0    100.0    100.0
+llm_bandit     int  iid   direct             345     100.0      0.0    100.0
+llm_bandit     int  iid   prescribed_decomp  154      98.1      1.9    100.0
+llm_bandit     int  iid   other_decomp         1       0.0    100.0    100.0
+llm_bandit     int  ood   direct             478      99.8      0.2    100.0
+llm_bandit     int  ood   prescribed_decomp   21      76.2     23.8    100.0
+llm_bandit     int  ood   other_decomp         1       0.0    100.0    100.0
+sd_analogue    diff val   direct              55      92.7      7.3    100.0
+sd_analogue    diff val   prescribed_decomp  402       2.2     97.8    100.0
+sd_analogue    diff val   other_decomp        43       7.0     93.0    100.0
+sd_analogue    diff iid   direct              73     100.0      0.0    100.0
+sd_analogue    diff iid   prescribed_decomp  336       4.2     95.8    100.0
+sd_analogue    diff iid   other_decomp        91       3.3     96.7    100.0
+sd_analogue    diff ood   direct              72     100.0      0.0    100.0
+sd_analogue    diff ood   prescribed_decomp  324       2.8     97.2     98.8
+sd_analogue    diff ood   other_decomp       104       2.9     97.1     98.1
+sd_analogue    int  val   direct             333     100.0      0.0    100.0
+sd_analogue    int  val   prescribed_decomp  160       0.0    100.0    100.0
+sd_analogue    int  val   other_decomp         7       0.0    100.0    100.0
+sd_analogue    int  iid   direct             369     100.0      0.0    100.0
+sd_analogue    int  iid   prescribed_decomp  122       0.0    100.0    100.0
+sd_analogue    int  iid   other_decomp         9       0.0    100.0    100.0
+sd_analogue    int  ood   direct             478      99.6      0.4    100.0
+sd_analogue    int  ood   prescribed_decomp   21       0.0    100.0    100.0
+sd_analogue    int  ood   other_decomp         1       0.0    100.0    100.0
+
+== H. position effect on shuffled lists (diff, val+iid+ood): observed vs uniform-choice expectation ==
+llm_only: episodes=1500
+   pos0: chosen  21.4% vs uniform-expected  35.3%   | prescribed op at pos0: n=506, chosen  50.4%
+   pos1: chosen  51.2% vs uniform-expected  35.3%   | prescribed op at pos1: n=549, chosen  88.0%
+   pos2: chosen  27.4% vs uniform-expected  29.5%   | prescribed op at pos2: n=445, chosen  92.1%
+llm_retrieval: episodes=1500
+   pos0: chosen  21.2% vs uniform-expected  35.3%   | prescribed op at pos0: n=506, chosen  55.5%
+   pos1: chosen  47.9% vs uniform-expected  35.3%   | prescribed op at pos1: n=549, chosen  93.3%
+   pos2: chosen  30.9% vs uniform-expected  29.5%   | prescribed op at pos2: n=445, chosen  96.2%
+llm_bandit: episodes=1500
+   pos0: chosen  20.2% vs uniform-expected  35.3%   | prescribed op at pos0: n=506, chosen  39.5%
+   pos1: chosen  52.9% vs uniform-expected  35.3%   | prescribed op at pos1: n=549, chosen  79.4%
+   pos2: chosen  26.9% vs uniform-expected  29.5%   | prescribed op at pos2: n=445, chosen  51.9%
+
+== I. 2x2 on the same 500 val diff instances: memory x bandit-statistics line (root decomposition / rule match) ==
+common pids: 500
+   no memory, no stats (llm_only)       decomposition= 87.2%  rule-match= 79.6%
+   memory, no stats (llm_retrieval)     decomposition= 87.8%  rule-match= 86.0%
+   memory, stats (llm_bandit)           decomposition= 57.6%  rule-match= 56.8%
+   no memory, stats (A3)                decomposition=  9.4%  rule-match=  8.8%
+stats line changed the root choice on 163 instances (vs memory-only).
+   bandit choices there: [('direct_diff', 153), ('expr_tree_diff', 9), ('linearity_diff', 1)]
+   memory-only choices there: [('chain_rule_diff', 60), ('linearity_diff', 51), ('product_rule_diff', 36), ('expr_tree_diff', 14), ('direct_diff', 2)]
+
+== J. non-budget episodes: verified share (selection-quality signal free of the wall budget) ==
+arm            fam  split  episodes  budget%  non-budget_n  non-budget_verified%  budget_eps_with_decomp_root%
+llm_only       diff val       500     0.0        500           100.0           nan
+llm_only       diff iid       500    71.6        142           100.0         100.0
+llm_only       diff ood       500    73.4        133            99.2         100.0
+llm_only       int  val       500     7.8        461           100.0         100.0
+llm_only       int  iid       500    29.2        354           100.0         100.0
+llm_only       int  ood       500     6.0        470           100.0         100.0
+llm_retrieval  diff val       500    51.2        244           100.0         100.0
+llm_retrieval  diff iid       500    49.0        255           100.0         100.0
+llm_retrieval  diff ood       500    68.2        159            98.1         100.0
+llm_retrieval  int  val       500    28.6        357           100.0         100.0
+llm_retrieval  int  iid       500    14.0        430           100.0         100.0
+llm_retrieval  int  ood       500     3.6        482           100.0         100.0
+llm_bandit     diff val       500    28.6        357           100.0         100.0
+llm_bandit     diff iid       500    25.4        373           100.0         100.0
+llm_bandit     diff ood       500    26.6        367            98.9          97.0
+llm_bandit     int  val       500     6.2        469           100.0         100.0
+llm_bandit     int  iid       500     0.8        496           100.0         100.0
+llm_bandit     int  ood       500     1.4        493           100.0          85.7
+sd_analogue    diff val       500    87.4         63           100.0          99.1
+sd_analogue    diff iid       500    82.0         90           100.0         100.0
+sd_analogue    diff ood       500    83.2         84           100.0         100.0
+sd_analogue    int  val       500    33.4        333           100.0         100.0
+sd_analogue    int  iid       500    26.2        369           100.0         100.0
+sd_analogue    int  ood       500     4.8        476           100.0          91.7
+
+== K. diff sum instances (linearity_diff prescribed): chosen op by position of linearity_diff in the shuffled list ==
+llm_only       pos0: n=200 linearity=  0.0% direct= 49.5% other= 50.5% | pos1: n=219 linearity=100.0% direct=  0.0% other=  0.0% | pos2: n=204 linearity= 98.5% direct=  1.5% other=  0.0%
+llm_retrieval  pos0: n=200 linearity= 20.5% direct= 56.5% other= 23.0% | pos1: n=219 linearity=100.0% direct=  0.0% other=  0.0% | pos2: n=204 linearity= 95.6% direct=  4.4% other=  0.0%
+llm_bandit     pos0: n=200 linearity=  2.0% direct= 84.5% other= 13.5% | pos1: n=219 linearity= 74.4% direct= 23.7% other=  1.8% | pos2: n=204 linearity= 42.6% direct= 55.9% other=  1.5%
+
+== L. feature 'composition' (used in the prompt STRUCTURE line and the bandit context) vs chain_rule_diff applicability ==
+diff: n=1500 composition flag True=1500 (100.0%); chain_rule applicable=252 (16.8%); flag True but not applicable=1248 (83.2%)
+int : n=1680 composition flag True=1654 (98.5%) (no applicability cross-check for int)
+rc=0

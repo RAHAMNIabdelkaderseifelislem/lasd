@@ -1,0 +1,73 @@
+== 1. wall-budget stops (status budget, error == 'wall'), test phase, by arm and split
+bandit_only     iid         n= 2000 wall_stops=   9 nonLLM_wall_ge8s=   9
+bandit_only     ood         n= 2000 wall_stops= 107 nonLLM_wall_ge8s= 107
+bandit_only     prequential n= 1600 wall_stops=  40 nonLLM_wall_ge8s=  40
+bandit_only     stress      n=  400 wall_stops=   1 nonLLM_wall_ge8s=   1
+bandit_only     val         n= 2000 wall_stops=   6 nonLLM_wall_ge8s=   6
+contextual_ts   iid         n= 2000 wall_stops=   6 nonLLM_wall_ge8s=   6
+contextual_ts   ood         n= 2000 wall_stops= 105 nonLLM_wall_ge8s= 105
+contextual_ts   prequential n= 1600 wall_stops=  35 nonLLM_wall_ge8s=  35
+contextual_ts   val         n= 2000 wall_stops=   4 nonLLM_wall_ge8s=   4
+direct          iid         n= 2000 wall_stops=   4 nonLLM_wall_ge8s=   4
+direct          ood         n= 2000 wall_stops= 113 nonLLM_wall_ge8s= 113
+fixed_linearity iid         n= 2000 wall_stops=   4 nonLLM_wall_ge8s=   4
+fixed_linearity ood         n= 2000 wall_stops= 101 nonLLM_wall_ge8s= 101
+linucb          iid         n= 2000 wall_stops=   5 nonLLM_wall_ge8s=   5
+linucb          ood         n= 2000 wall_stops= 115 nonLLM_wall_ge8s= 115
+linucb          prequential n= 1600 wall_stops=  39 nonLLM_wall_ge8s=  39
+linucb          val         n= 2000 wall_stops=   1 nonLLM_wall_ge8s=   1
+llm_bandit      iid         n= 1000 wall_stops= 131 nonLLM_wall_ge8s=   0
+llm_bandit      ood         n= 1000 wall_stops= 140 nonLLM_wall_ge8s=   0
+llm_bandit      prequential n=  800 wall_stops= 195 nonLLM_wall_ge8s=   0
+llm_bandit      stress      n=  400 wall_stops= 117 nonLLM_wall_ge8s=   0
+llm_bandit      val         n= 2000 wall_stops= 183 nonLLM_wall_ge8s=   0
+llm_only        iid         n= 1000 wall_stops= 504 nonLLM_wall_ge8s=   0
+llm_only        ood         n= 1000 wall_stops= 397 nonLLM_wall_ge8s=   0
+llm_only        prequential n=  800 wall_stops= 399 nonLLM_wall_ge8s=   0
+llm_only        stress      n=  400 wall_stops=  93 nonLLM_wall_ge8s=   0
+llm_only        val         n= 2000 wall_stops= 303 nonLLM_wall_ge8s=   0
+llm_retrieval   iid         n= 1000 wall_stops= 315 nonLLM_wall_ge8s=   0
+llm_retrieval   ood         n= 1000 wall_stops= 359 nonLLM_wall_ge8s=   0
+llm_retrieval   prequential n=  800 wall_stops= 404 nonLLM_wall_ge8s=   0
+llm_retrieval   stress      n=  400 wall_stops= 126 nonLLM_wall_ge8s=   0
+llm_retrieval   val         n= 2000 wall_stops= 842 nonLLM_wall_ge8s=   0
+random          iid         n= 2000 wall_stops=   6 nonLLM_wall_ge8s=   6
+random          ood         n= 2000 wall_stops= 242 nonLLM_wall_ge8s= 242
+random          stress      n=  400 wall_stops=   1 nonLLM_wall_ge8s=   1
+random          val         n= 2000 wall_stops=   1 nonLLM_wall_ge8s=   1
+repair_ladder   iid         n= 2000 wall_stops=   4 nonLLM_wall_ge8s=   4
+repair_ladder   ood         n= 2000 wall_stops= 116 nonLLM_wall_ge8s= 116
+sd_analogue     iid         n= 1000 wall_stops= 541 nonLLM_wall_ge8s=   0
+sd_analogue     ood         n= 1000 wall_stops= 440 nonLLM_wall_ge8s=   0
+sd_analogue     prequential n=  800 wall_stops= 269 nonLLM_wall_ge8s=   0
+sd_analogue     stress      n=  400 wall_stops= 135 nonLLM_wall_ge8s=   0
+sd_analogue     val         n= 2000 wall_stops= 662 nonLLM_wall_ge8s=   0
+train_selected  iid         n= 2000 wall_stops=   4 nonLLM_wall_ge8s=   4
+train_selected  ood         n= 2000 wall_stops= 101 nonLLM_wall_ge8s= 101
+ucb1            iid         n= 2000 wall_stops=   9 nonLLM_wall_ge8s=   9
+ucb1            ood         n= 2000 wall_stops= 121 nonLLM_wall_ge8s= 121
+ucb1            prequential n= 1600 wall_stops=  40 nonLLM_wall_ge8s=  40
+ucb1            stress      n=  400 wall_stops=   1 nonLLM_wall_ge8s=   1
+ucb1            val         n= 2000 wall_stops=   6 nonLLM_wall_ge8s=   6
+
+== 2. llm_only val wall statistics (all episodes vs verified)
+n=2000 verified=1697 mean_wall_all=13.62 median_all=12.43 p95_all=32.88
+median_verified=10.318 p95_verified=17.706 mean_calls_all=2.35
+
+== 3. IID equation family: status composition by arm
+bandit_only    n=500 verified=363 {('verified', ''): 363, ('unsupported', 'solver timeout'): 133, ('budget', 'wall'): 4}
+contextual_ts  n=500 verified=363 {('verified', ''): 363, ('unsupported', 'solver timeout'): 133, ('budget', 'wall'): 4}
+direct         n=500 verified=363 {('verified', ''): 363, ('unsupported', 'solver timeout'): 133, ('budget', 'wall'): 4}
+fixed_linearity n=500 verified=363 {('verified', ''): 363, ('unsupported', 'solver timeout'): 133, ('budget', 'wall'): 4}
+linucb         n=500 verified=363 {('verified', ''): 363, ('unsupported', 'solver timeout'): 133, ('budget', 'wall'): 4}
+random         n=500 verified=363 {('verified', ''): 363, ('unsupported', 'solver timeout'): 133, ('budget', 'wall'): 4}
+repair_ladder  n=500 verified=363 {('verified', ''): 363, ('unsupported', 'solver timeout'): 133, ('budget', 'wall'): 4}
+train_selected n=500 verified=363 {('verified', ''): 363, ('unsupported', 'solver timeout'): 133, ('budget', 'wall'): 4}
+ucb1           n=500 verified=363 {('verified', ''): 363, ('unsupported', 'solver timeout'): 133, ('budget', 'wall'): 4}
+
+== 4. IID joint outcomes, llm_bandit vs ucb1 (diff+int subset, test phase)
+joint n=1000 llm_bandit-only verified=6 ucb1-only verified=130
+
+== 5. direct-exposure accepted rows (L4 ok) by high-precision label
+accepted rows by hp label: {True: 4957, None: 1871}
+rows with any L2/L4 reject, by split: {'ood': 11, 'prequential': 2, 'train': 5}

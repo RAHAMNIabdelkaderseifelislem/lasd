@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{The 18 correct direct-solver answers that at least one layer rejected at the audit seed. L2 and L4: verdicts from \texttt{direct\_exposure.py} (ok = accepted, rej = rejected). L2 rejects: rejections over 200 verifier seeds, where measured. Sweep: status counts over the test-phase records of the instance in the flagged-sweep file (155 records, 151 test; all arms in that file). Train-split instances have no sweep records.}
+\label{tab:52}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}cc>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\toprule
+Instance & split, family & L2 & L4 & L2 rejects (of 200 seeds) & sweep records (status counts) \\
+\midrule
+\texttt{ood-diff-00030} & ood, diff & rej & rej & 38/200 & rejected 6, budget 7 \\
+\texttt{ood-diff-00084} & ood, diff & ok & rej & not run & rejected 9, budget 4 \\
+\texttt{ood-diff-00096} & ood, diff & ok & rej & not run & rejected 9, budget 4 \\
+\texttt{ood-diff-00120} & ood, diff & ok & rej & not run & rejected 10, budget 3 \\
+\texttt{ood-diff-00300} & ood, diff & ok & rej & not run & rejected 8, budget 5 \\
+\texttt{ood-diff-00408} & ood, diff & ok & rej & 19/200 & rejected 11, budget 2 \\
+\texttt{preq-01420} & prequential, diff & ok & rej & not run & rejected 4 \\
+\texttt{ood-diff-00162} & ood, diff & rej & ok & 37/200 & verified 9, budget 4 \\
+\texttt{ood-diff-00174} & ood, diff & rej & ok & 59/200 & verified 7, budget 6 \\
+\texttt{ood-diff-00246} & ood, diff & rej & ok & 25/200 & verified 7, budget 6 \\
+\texttt{ood-diff-00252} & ood, diff & rej & ok & 49/200 & verified 8, budget 5 \\
+\texttt{ood-diff-00312} & ood, diff & rej & ok & 28/200 & verified 7, budget 6 \\
+\texttt{train-diff-00994} & train, diff & rej & ok & 2/200 & no sweep records \\
+\texttt{preq-01474} & prequential, diff & rej & rej & 34/200 & unsupported 4 \\
+\texttt{train-int-00141} & train, int & rej & rej & not run & no sweep records \\
+\texttt{train-int-00498} & train, int & rej & rej & not run & no sweep records \\
+\texttt{train-int-00621} & train, int & rej & rej & not run & no sweep records \\
+\texttt{train-int-01104} & train, int & rej & rej & not run & no sweep records \\
+\bottomrule
+\end{tabular}
+\end{table}

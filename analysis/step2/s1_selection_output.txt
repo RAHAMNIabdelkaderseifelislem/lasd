@@ -1,0 +1,66 @@
+== A. root-choice match to structural rule (diff, int); chance = expected match if choosing uniformly from applicable ops ==
+arm            fam   split      n   direct%  prescr%  other%  match%[95%CI]  chance%
+llm_only       diff  all       1500    16.7     69.5    13.9   76.5 [74.3,78.6]    35.3
+llm_only       int   all       1680    77.0     22.3     0.7   50.8 [48.4,53.2]    53.3
+llm_retrieval  diff  all       1500    15.5     74.7     9.7   81.4 [79.4,83.3]    35.3
+llm_retrieval  int   all       1680    77.3     22.7     0.0   51.2 [48.9,53.6]    53.3
+llm_bandit     diff  all       1500    47.9     47.1     4.9   57.8 [55.3,60.3]    35.3
+llm_bandit     int   all       1680    84.6     14.4     1.0   42.9 [40.6,45.3]    53.3
+sd_analogue    diff  all       1500    13.3     70.8    15.9   76.2 [74.0,78.3]    35.3
+sd_analogue    int   all       1680    78.3     20.7     1.0   49.1 [46.7,51.5]    53.3
+
+== B. root-op distribution by family (all splits, test phase); eq/identity not rule-classified ==
+llm_only       diff      n= 1700  top: product_rule_diff:514, linearity_diff:452, direct_diff:290, expr_tree_diff:230, chain_rule_diff:214
+llm_only       int       n= 1880  top: direct_int:1421, linearity_int:407, partial_fractions_int:39, recursive_int:13
+llm_only       eq        n=  847  top: factor_eq:613, direct_eq:234
+llm_only       identity  n=  773  top: direct_identity:759, factor_compare_identity:14
+llm_retrieval  diff      n= 1700  top: product_rule_diff:513, linearity_diff:487, chain_rule_diff:272, direct_diff:266, expr_tree_diff:162
+llm_retrieval  int       n= 1880  top: direct_int:1411, linearity_int:362, partial_fractions_int:107
+llm_retrieval  eq        n=  847  top: factor_eq:693, direct_eq:154
+llm_retrieval  identity  n=  773  top: direct_identity:773
+llm_bandit     diff      n= 1700  top: direct_diff:827, product_rule_diff:416, linearity_diff:277, chain_rule_diff:97, expr_tree_diff:83
+llm_bandit     int       n= 1880  top: direct_int:1608, substitution_int:176, linearity_int:75, recursive_int:18, partial_fractions_int:3
+llm_bandit     eq        n=  847  top: direct_eq:648, factor_eq:199
+llm_bandit     identity  n=  773  top: direct_identity:755, coeff_compare_identity:9, point_check_identity:6, factor_compare_identity:3
+sd_analogue    diff      n= 1700  top: product_rule_diff:506, linearity_diff:447, expr_tree_diff:260, chain_rule_diff:259, direct_diff:228
+sd_analogue    int       n= 1880  top: direct_int:1438, linearity_int:414, recursive_int:22, partial_fractions_int:6
+sd_analogue    eq        n=  847  top: direct_eq:788, factor_eq:59
+sd_analogue    identity  n=  773  top: direct_identity:773
+
+== C. variation across instances: same instance, different arm (root agreement) ==
+diff  llm_only       vs llm_bandit     n= 1500 agree= 65.6% [63.2,68.0] chance~ 35.3%
+diff  llm_retrieval  vs llm_bandit     n= 1500 agree= 64.0% [61.5,66.4] chance~ 35.3%
+diff  llm_only       vs llm_retrieval  n= 1500 agree= 85.8% [83.9,87.5] chance~ 35.3%
+diff  llm_bandit within-template modal-choice share: mean=68.7% over 17 templates with >=3 instances
+int   llm_only       vs llm_bandit     n= 1680 agree= 69.8% [67.6,72.0] chance~ 51.5%
+int   llm_retrieval  vs llm_bandit     n= 1680 agree= 69.6% [67.4,71.8] chance~ 51.5%
+int   llm_only       vs llm_retrieval  n= 1680 agree= 90.0% [88.5,91.3] chance~ 51.5%
+int   llm_bandit within-template modal-choice share: mean=89.5% over 16 templates with >=3 instances
+
+== D. position effect (main arms: shuffled order reconstructed from code, sha256(pid|root|op)) ==
+llm_only       val  diff root n=500  pos0: chosen  15.6% (direct 3)  pos1: chosen  53.4% (direct 61)  pos2: chosen  31.0% (direct 0)  pos3: chosen   0.0% (direct 0)
+llm_only       iid  diff root n=500  pos0: chosen  24.4% (direct 40)  pos1: chosen  48.8% (direct 46)  pos2: chosen  26.8% (direct 0)  pos3: chosen   0.0% (direct 0)
+llm_only       ood  diff root n=500  pos0: chosen  24.2% (direct 38)  pos1: chosen  51.4% (direct 62)  pos2: chosen  24.4% (direct 0)  pos3: chosen   0.0% (direct 0)
+llm_retrieval  val  diff root n=500  pos0: chosen  21.6% (direct 3)  pos1: chosen  45.4% (direct 50)  pos2: chosen  33.0% (direct 8)  pos3: chosen   0.0% (direct 0)
+llm_retrieval  iid  diff root n=500  pos0: chosen  21.8% (direct 40)  pos1: chosen  48.0% (direct 69)  pos2: chosen  30.2% (direct 16)  pos3: chosen   0.0% (direct 0)
+llm_retrieval  ood  diff root n=500  pos0: chosen  20.2% (direct 3)  pos1: chosen  50.2% (direct 37)  pos2: chosen  29.6% (direct 7)  pos3: chosen   0.0% (direct 0)
+llm_bandit     val  diff root n=500  pos0: chosen  15.8% (direct 31)  pos1: chosen  50.8% (direct 116)  pos2: chosen  33.4% (direct 65)  pos3: chosen   0.0% (direct 0)
+llm_bandit     iid  diff root n=500  pos0: chosen  20.2% (direct 61)  pos1: chosen  55.0% (direct 137)  pos2: chosen  24.8% (direct 50)  pos3: chosen   0.0% (direct 0)
+llm_bandit     ood  diff root n=500  pos0: chosen  24.6% (direct 77)  pos1: chosen  53.0% (direct 137)  pos2: chosen  22.4% (direct 45)  pos3: chosen   0.0% (direct 0)
+A4 natural order (no shuffle; registry order), n=500: pos0:   4.8%  pos1:  94.8%  pos2:   0.4%
+
+== E. evidence and bandit-statistics contrasts (root choice, latency-free) ==
+diff val  llm_only       n=500 decomposition= 87.2%  match= 79.6%
+diff val  llm_retrieval  n=500 decomposition= 87.8%  match= 86.0%
+diff val  llm_bandit     n=500 decomposition= 57.6%  match= 56.8%
+   bandit vs retrieval: root differs on 163/500; bandit-choice matches rule on 1, retrieval-choice matches on 147
+diff iid  llm_only       n=500 decomposition= 82.8%  match= 79.0%
+diff iid  llm_retrieval  n=500 decomposition= 75.0%  match= 87.6%
+diff iid  llm_bandit     n=500 decomposition= 50.4%  match= 64.0%
+   bandit vs retrieval: root differs on 137/500; bandit-choice matches rule on 0, retrieval-choice matches on 118
+diff ood  llm_only       n=500 decomposition= 80.0%  match= 71.0%
+diff ood  llm_retrieval  n=500 decomposition= 90.6%  match= 70.6%
+diff ood  llm_bandit     n=500 decomposition= 48.2%  match= 52.6%
+   bandit vs retrieval: root differs on 240/500; bandit-choice matches rule on 69, retrieval-choice matches on 159
+A3 vs main on the first 500 val diff pids (n=500): decomposition main 288 vs no-memory 47; rule-match main 284 vs no-memory 44
+rc=0

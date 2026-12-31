@@ -1,0 +1,128 @@
+[
+ {
+  "split": "ood",
+  "pid": "ood-diff-00030",
+  "L2_ok": false,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "ood",
+  "pid": "ood-diff-00084",
+  "L2_ok": true,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "ood",
+  "pid": "ood-diff-00096",
+  "L2_ok": true,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "ood",
+  "pid": "ood-diff-00120",
+  "L2_ok": true,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "ood",
+  "pid": "ood-diff-00162",
+  "L2_ok": false,
+  "L4_ok": true,
+  "symbolic_zero": true
+ },
+ {
+  "split": "ood",
+  "pid": "ood-diff-00174",
+  "L2_ok": false,
+  "L4_ok": true,
+  "symbolic_zero": true
+ },
+ {
+  "split": "ood",
+  "pid": "ood-diff-00246",
+  "L2_ok": false,
+  "L4_ok": true,
+  "symbolic_zero": true
+ },
+ {
+  "split": "ood",
+  "pid": "ood-diff-00252",
+  "L2_ok": false,
+  "L4_ok": true,
+  "symbolic_zero": true
+ },
+ {
+  "split": "ood",
+  "pid": "ood-diff-00300",
+  "L2_ok": true,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "ood",
+  "pid": "ood-diff-00312",
+  "L2_ok": false,
+  "L4_ok": true,
+  "symbolic_zero": true
+ },
+ {
+  "split": "ood",
+  "pid": "ood-diff-00408",
+  "L2_ok": true,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "prequential",
+  "pid": "preq-01420",
+  "L2_ok": true,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "prequential",
+  "pid": "preq-01474",
+  "L2_ok": false,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "train",
+  "pid": "train-diff-00994",
+  "L2_ok": false,
+  "L4_ok": true,
+  "symbolic_zero": true
+ },
+ {
+  "split": "train",
+  "pid": "train-int-00141",
+  "L2_ok": false,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "train",
+  "pid": "train-int-00498",
+  "L2_ok": false,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "train",
+  "pid": "train-int-00621",
+  "L2_ok": false,
+  "L4_ok": false,
+  "symbolic_zero": true
+ },
+ {
+  "split": "train",
+  "pid": "train-int-01104",
+  "L2_ok": false,
+  "L4_ok": false,
+  "symbolic_zero": true
+ }
+]

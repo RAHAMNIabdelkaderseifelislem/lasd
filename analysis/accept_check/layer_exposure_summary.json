@@ -1,0 +1,24 @@
+{
+ "episodes": {
+  "episodes": 330,
+  "orig_status:verified": 102,
+  "corrected_status:verified": 110,
+  "orig_status:budget": 220,
+  "corrected_status:budget": 220,
+  "orig_status:rejected": 7,
+  "orig_status:unsupported": 1
+ },
+ "status_changes_under_corrected_verifier": {
+  "rejected->verified": 7,
+  "unsupported->verified": 1
+ },
+ "per_layer_calls": {
+  "L1|accept": 2002,
+  "L2|accept|hp_correct": 777,
+  "L2|reject|hp_correct": 7,
+  "L3|accept|hp_correct": 116,
+  "L3|reject|hp_correct": 2,
+  "L4|accept|hp_correct": 102,
+  "L4|reject|hp_correct": 7
+ }
+}

@@ -1,0 +1,1419 @@
+{
+ "records": [
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "prequential",
+   "pid": "train-diff-00994",
+   "phase": "train",
+   "status": "verified",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "prequential",
+   "pid": "preq-01420",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "bandit_only",
+   "split": "prequential",
+   "pid": "preq-01474",
+   "phase": "test",
+   "status": "unsupported",
+   "error": "reconstruction rejected: derivative mismatch at 3.6666666666666665: claimed -16507056097106.479 vs AD -19833152966830.07",
+   "policy": "bandit_only"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "prequential",
+   "pid": "train-diff-00994",
+   "phase": "train",
+   "status": "verified",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "prequential",
+   "pid": "preq-01420",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "contextual_ts",
+   "split": "prequential",
+   "pid": "preq-01474",
+   "phase": "test",
+   "status": "unsupported",
+   "error": "reconstruction rejected: derivative mismatch at 3.6666666666666665: claimed -16507056097106.479 vs AD -19833152966830.07",
+   "policy": "contextual_ts"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "direct",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "direct"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "fixed_linearity",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "fixed_linearity"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "prequential",
+   "pid": "train-diff-00994",
+   "phase": "train",
+   "status": "verified",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "prequential",
+   "pid": "preq-01420",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "linucb"
+  },
+  {
+   "arm": "linucb",
+   "split": "prequential",
+   "pid": "preq-01474",
+   "phase": "test",
+   "status": "unsupported",
+   "error": "reconstruction rejected: derivative mismatch at 3.6666666666666665: claimed -16507056097106.479 vs AD -19833152966830.07",
+   "policy": "linucb"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_bandit",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "llm_bandit"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_only",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "llm_only"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "llm_retrieval",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "llm_retrieval"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "random"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "random"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "random"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "random"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "random"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "random"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "random"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "random"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "random"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "random"
+  },
+  {
+   "arm": "random",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "random"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "repair_ladder",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "repair_ladder"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "sd_analogue",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "budget",
+   "error": "wall",
+   "policy": "sd_analogue"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "train_selected",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "train_selected"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00030",
+   "phase": "test",
+   "status": "budget",
+   "error": "depth",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00084",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00096",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00120",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00162",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00174",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00246",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00252",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00300",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00312",
+   "phase": "test",
+   "status": "verified",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "ood",
+   "pid": "ood-diff-00408",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "prequential",
+   "pid": "train-diff-00994",
+   "phase": "train",
+   "status": "verified",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "prequential",
+   "pid": "preq-01420",
+   "phase": "test",
+   "status": "rejected",
+   "error": "",
+   "policy": "ucb1"
+  },
+  {
+   "arm": "ucb1",
+   "split": "prequential",
+   "pid": "preq-01474",
+   "phase": "test",
+   "status": "unsupported",
+   "error": "reconstruction rejected: derivative mismatch at 3.6666666666666665: claimed -16507056097106.479 vs AD -19833152966830.07",
+   "policy": "ucb1"
+  }
+ ],
+ "flagged": {
+  "ood-diff-00030": "L4",
+  "ood-diff-00084": "L4",
+  "ood-diff-00096": "L4",
+  "ood-diff-00120": "L4",
+  "ood-diff-00162": "L2",
+  "ood-diff-00174": "L2",
+  "ood-diff-00246": "L2",
+  "ood-diff-00252": "L2",
+  "ood-diff-00300": "L4",
+  "ood-diff-00312": "L2",
+  "ood-diff-00408": "L4",
+  "preq-01420": "L4",
+  "preq-01474": "L2+L4",
+  "train-diff-00994": "L2",
+  "train-int-00141": "L2+L4",
+  "train-int-00498": "L2+L4",
+  "train-int-00621": "L2+L4",
+  "train-int-01104": "L2+L4"
+ }
+}

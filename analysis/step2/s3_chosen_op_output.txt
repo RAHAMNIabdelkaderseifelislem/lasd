@@ -1,0 +1,254 @@
+
+== llm_only val diff: paired n=500 ==
+  root=direct   n=  64  LLM verified 100.0% [94.3,100.0]  direct same pid 100.0%  2x2 both=64 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 436  LLM verified 100.0% [99.1,100.0]  direct same pid 100.0%  2x2 both=436 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+    op=product_rule_diff        n= 202  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_diff           n= 129  LLM verified 100.0%  direct same pid 100.0%
+    op=direct_diff              n=  64  LLM verified 100.0%  direct same pid 100.0%
+    op=chain_rule_diff          n=  60  LLM verified 100.0%  direct same pid 100.0%
+    op=expr_tree_diff           n=  45  LLM verified 100.0%  direct same pid 100.0%
+
+== llm_only val int: paired n=500 ==
+  root=direct   n= 324  LLM verified 100.0% [98.8,100.0]  direct same pid 100.0%  2x2 both=324 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 176  LLM verified  77.8% [71.1,83.3]  direct same pid 100.0%  2x2 both=137 llm_only=0 direct_only=39 neither=0  LLM failure kinds={'budget_wall': 39}
+    op=direct_int               n= 324  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_int            n= 157  LLM verified  76.4%  direct same pid 100.0%
+    op=partial_fractions_int    n=  12  LLM verified  83.3%  direct same pid 100.0%
+    op=recursive_int            n=   7  LLM verified 100.0%  direct same pid 100.0%
+
+== llm_retrieval val diff: paired n=500 ==
+  root=direct   n=  61  LLM verified 100.0% [94.1,100.0]  direct same pid 100.0%  2x2 both=61 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 439  LLM verified  41.7% [37.2,46.4]  direct same pid 100.0%  2x2 both=183 llm_only=0 direct_only=256 neither=0  LLM failure kinds={'budget_wall': 256}
+    op=product_rule_diff        n= 202  LLM verified  59.9%  direct same pid 100.0%
+    op=linearity_diff           n= 147  LLM verified  12.9%  direct same pid 100.0%
+    op=chain_rule_diff          n=  74  LLM verified  54.1%  direct same pid 100.0%
+    op=direct_diff              n=  61  LLM verified 100.0%  direct same pid 100.0%
+    op=expr_tree_diff           n=  16  LLM verified  18.8%  direct same pid 100.0%
+
+== llm_retrieval val int: paired n=500 ==
+  root=direct   n= 294  LLM verified 100.0% [98.7,100.0]  direct same pid 100.0%  2x2 both=294 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 206  LLM verified  30.6% [24.7,37.2]  direct same pid 100.0%  2x2 both=63 llm_only=0 direct_only=143 neither=0  LLM failure kinds={'budget_wall': 143}
+    op=direct_int               n= 294  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_int            n= 136  LLM verified   0.0%  direct same pid 100.0%
+    op=partial_fractions_int    n=  70  LLM verified  90.0%  direct same pid 100.0%
+
+== llm_bandit val diff: paired n=500 ==
+  root=direct   n= 212  LLM verified 100.0% [98.2,100.0]  direct same pid 100.0%  2x2 both=212 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 288  LLM verified  50.3% [44.6,56.1]  direct same pid 100.0%  2x2 both=145 llm_only=0 direct_only=143 neither=0  LLM failure kinds={'budget_wall': 143}
+    op=direct_diff              n= 212  LLM verified 100.0%  direct same pid 100.0%
+    op=product_rule_diff        n= 166  LLM verified  59.6%  direct same pid 100.0%
+    op=linearity_diff           n=  97  LLM verified  38.1%  direct same pid 100.0%
+    op=chain_rule_diff          n=  14  LLM verified  57.1%  direct same pid 100.0%
+    op=expr_tree_diff           n=  11  LLM verified   9.1%  direct same pid 100.0%
+
+== llm_bandit val int: paired n=500 ==
+  root=direct   n= 467  LLM verified 100.0% [99.2,100.0]  direct same pid 100.0%  2x2 both=467 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n=  33  LLM verified   6.1% [ 1.7,19.6]  direct same pid 100.0%  2x2 both=2 llm_only=0 direct_only=31 neither=0  LLM failure kinds={'budget_wall': 31}
+    op=direct_int               n= 467  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_int            n=  28  LLM verified   0.0%  direct same pid 100.0%
+
+== sd_analogue val diff: paired n=500 ==
+  root=direct   n=  55  LLM verified  92.7% [82.7,97.1]  direct same pid 100.0%  2x2 both=51 llm_only=0 direct_only=4 neither=0  LLM failure kinds={'budget_wall': 4}
+  root=decomp   n= 445  LLM verified   2.7% [ 1.5, 4.7]  direct same pid 100.0%  2x2 both=12 llm_only=0 direct_only=433 neither=0  LLM failure kinds={'budget_wall': 433}
+    op=product_rule_diff        n= 197  LLM verified   2.5%  direct same pid 100.0%
+    op=linearity_diff           n= 128  LLM verified   1.6%  direct same pid 100.0%
+    op=chain_rule_diff          n=  77  LLM verified   2.6%  direct same pid 100.0%
+    op=direct_diff              n=  55  LLM verified  92.7%  direct same pid 100.0%
+    op=expr_tree_diff           n=  43  LLM verified   7.0%  direct same pid 100.0%
+
+== sd_analogue val int: paired n=500 ==
+  root=direct   n= 333  LLM verified 100.0% [98.9,100.0]  direct same pid 100.0%  2x2 both=333 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 167  LLM verified   0.0% [ 0.0, 2.2]  direct same pid 100.0%  2x2 both=0 llm_only=0 direct_only=167 neither=0  LLM failure kinds={'budget_wall': 167}
+    op=direct_int               n= 333  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_int            n= 158  LLM verified   0.0%  direct same pid 100.0%
+    op=recursive_int            n=   7  LLM verified   0.0%  direct same pid 100.0%
+
+== llm_only iid diff: paired n=500 ==
+  root=direct   n=  86  LLM verified 100.0% [95.7,100.0]  direct same pid 100.0%  2x2 both=86 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 414  LLM verified  13.5% [10.6,17.2]  direct same pid 100.0%  2x2 both=56 llm_only=0 direct_only=358 neither=0  LLM failure kinds={'budget_wall': 358}
+    op=linearity_diff           n= 174  LLM verified  13.8%  direct same pid 100.0%
+    op=product_rule_diff        n= 167  LLM verified  14.4%  direct same pid 100.0%
+    op=direct_diff              n=  86  LLM verified 100.0%  direct same pid 100.0%
+    op=expr_tree_diff           n=  73  LLM verified  11.0%  direct same pid 100.0%
+
+== llm_only iid int: paired n=500 ==
+  root=direct   n= 354  LLM verified 100.0% [98.9,100.0]  direct same pid 100.0%  2x2 both=354 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 146  LLM verified   0.0% [-0.0, 2.6]  direct same pid 100.0%  2x2 both=0 llm_only=0 direct_only=146 neither=0  LLM failure kinds={'budget_wall': 146}
+    op=direct_int               n= 354  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_int            n= 126  LLM verified   0.0%  direct same pid 100.0%
+    op=partial_fractions_int    n=  15  LLM verified   0.0%  direct same pid 100.0%
+    op=recursive_int            n=   5  LLM verified   0.0%  direct same pid 100.0%
+
+== llm_retrieval iid diff: paired n=500 ==
+  root=direct   n= 125  LLM verified 100.0% [97.0,100.0]  direct same pid 100.0%  2x2 both=125 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 375  LLM verified  34.7% [30.0,39.6]  direct same pid 100.0%  2x2 both=130 llm_only=0 direct_only=245 neither=0  LLM failure kinds={'budget_wall': 245}
+    op=linearity_diff           n= 188  LLM verified   2.1%  direct same pid 100.0%
+    op=product_rule_diff        n= 167  LLM verified  73.7%  direct same pid 100.0%
+    op=direct_diff              n= 125  LLM verified 100.0%  direct same pid 100.0%
+    op=expr_tree_diff           n=  20  LLM verified  15.0%  direct same pid 100.0%
+
+== llm_retrieval iid int: paired n=500 ==
+  root=direct   n= 373  LLM verified 100.0% [99.0,100.0]  direct same pid 100.0%  2x2 both=373 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 127  LLM verified  44.9% [36.5,53.6]  direct same pid 100.0%  2x2 both=57 llm_only=0 direct_only=70 neither=0  LLM failure kinds={'budget_wall': 70}
+    op=direct_int               n= 373  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_int            n= 106  LLM verified  35.8%  direct same pid 100.0%
+    op=partial_fractions_int    n=  21  LLM verified  90.5%  direct same pid 100.0%
+
+== llm_bandit iid diff: paired n=500 ==
+  root=direct   n= 248  LLM verified 100.0% [98.5,100.0]  direct same pid 100.0%  2x2 both=248 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 252  LLM verified  49.6% [43.5,55.7]  direct same pid 100.0%  2x2 both=125 llm_only=0 direct_only=127 neither=0  LLM failure kinds={'budget_wall': 127}
+    op=direct_diff              n= 248  LLM verified 100.0%  direct same pid 100.0%
+    op=product_rule_diff        n= 136  LLM verified  64.7%  direct same pid 100.0%
+    op=linearity_diff           n= 103  LLM verified  30.1%  direct same pid 100.0%
+    op=expr_tree_diff           n=  13  LLM verified  46.2%  direct same pid 100.0%
+
+== llm_bandit iid int: paired n=500 ==
+  root=direct   n= 345  LLM verified 100.0% [98.9,100.0]  direct same pid 100.0%  2x2 both=345 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 155  LLM verified  97.4% [93.6,99.0]  direct same pid 100.0%  2x2 both=151 llm_only=0 direct_only=4 neither=0  LLM failure kinds={'budget_wall': 4}
+    op=direct_int               n= 345  LLM verified 100.0%  direct same pid 100.0%
+    op=substitution_int         n= 151  LLM verified 100.0%  direct same pid 100.0%
+
+== sd_analogue iid diff: paired n=500 ==
+  root=direct   n=  73  LLM verified 100.0% [95.0,100.0]  direct same pid 100.0%  2x2 both=73 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 427  LLM verified   4.0% [ 2.5, 6.3]  direct same pid 100.0%  2x2 both=17 llm_only=0 direct_only=410 neither=0  LLM failure kinds={'budget_wall': 410}
+    op=linearity_diff           n= 171  LLM verified   4.1%  direct same pid 100.0%
+    op=product_rule_diff        n= 165  LLM verified   4.2%  direct same pid 100.0%
+    op=expr_tree_diff           n=  91  LLM verified   3.3%  direct same pid 100.0%
+    op=direct_diff              n=  73  LLM verified 100.0%  direct same pid 100.0%
+
+== sd_analogue iid int: paired n=500 ==
+  root=direct   n= 369  LLM verified 100.0% [99.0,100.0]  direct same pid 100.0%  2x2 both=369 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 131  LLM verified   0.0% [ 0.0, 2.8]  direct same pid 100.0%  2x2 both=0 llm_only=0 direct_only=131 neither=0  LLM failure kinds={'budget_wall': 131}
+    op=direct_int               n= 369  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_int            n= 121  LLM verified   0.0%  direct same pid 100.0%
+    op=recursive_int            n=   9  LLM verified   0.0%  direct same pid 100.0%
+
+== llm_only ood diff: paired n=500 ==
+  root=direct   n= 100  LLM verified  99.0% [94.6,99.8]  direct same pid  99.0%  2x2 both=99 llm_only=0 direct_only=0 neither=1  LLM failure kinds={'budget_other': 1}
+  root=decomp   n= 400  LLM verified   8.2% [ 5.9,11.4]  direct same pid  98.8%  2x2 both=33 llm_only=0 direct_only=362 neither=5  LLM failure kinds={'budget_wall': 367}
+    op=linearity_diff           n= 117  LLM verified   9.4%  direct same pid 100.0%
+    op=chain_rule_diff          n= 110  LLM verified   7.3%  direct same pid  97.3%
+    op=direct_diff              n= 100  LLM verified  99.0%  direct same pid  99.0%
+    op=expr_tree_diff           n=  90  LLM verified   7.8%  direct same pid  97.8%
+    op=product_rule_diff        n=  83  LLM verified   8.4%  direct same pid 100.0%
+
+== llm_only ood int: paired n=500 ==
+  root=direct   n= 470  LLM verified 100.0% [99.2,100.0]  direct same pid 100.0%  2x2 both=470 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n=  30  LLM verified   0.0% [-0.0,11.4]  direct same pid 100.0%  2x2 both=0 llm_only=0 direct_only=30 neither=0  LLM failure kinds={'budget_wall': 30}
+    op=direct_int               n= 470  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_int            n=  21  LLM verified   0.0%  direct same pid 100.0%
+    op=partial_fractions_int    n=   9  LLM verified   0.0%  direct same pid 100.0%
+
+== llm_retrieval ood diff: paired n=500 ==
+  root=direct   n=  47  LLM verified 100.0% [92.4,100.0]  direct same pid 100.0%  2x2 both=47 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 453  LLM verified  24.1% [20.4,28.2]  direct same pid  98.7%  2x2 both=109 llm_only=0 direct_only=338 neither=6  LLM failure kinds={'budget_wall': 341, 'budget_other': 3}
+    op=chain_rule_diff          n= 140  LLM verified  17.1%  direct same pid  96.4%
+    op=linearity_diff           n= 120  LLM verified  17.5%  direct same pid 100.0%
+    op=expr_tree_diff           n= 110  LLM verified  31.8%  direct same pid  99.1%
+    op=product_rule_diff        n=  83  LLM verified  34.9%  direct same pid 100.0%
+    op=direct_diff              n=  47  LLM verified 100.0%  direct same pid 100.0%
+
+== llm_retrieval ood int: paired n=500 ==
+  root=direct   n= 482  LLM verified 100.0% [99.2,100.0]  direct same pid 100.0%  2x2 both=482 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n=  18  LLM verified   0.0% [ 0.0,17.6]  direct same pid 100.0%  2x2 both=0 llm_only=0 direct_only=18 neither=0  LLM failure kinds={'budget_wall': 18}
+    op=direct_int               n= 482  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_int            n=  16  LLM verified   0.0%  direct same pid 100.0%
+
+== llm_bandit ood diff: paired n=500 ==
+  root=direct   n= 259  LLM verified  97.7% [95.0,98.9]  direct same pid  99.2%  2x2 both=253 llm_only=0 direct_only=4 neither=2  LLM failure kinds={'budget_wall': 4, 'budget_other': 2}
+  root=decomp   n= 241  LLM verified  45.6% [39.5,52.0]  direct same pid  98.3%  2x2 both=110 llm_only=0 direct_only=127 neither=4  LLM failure kinds={'budget_wall': 129, 'budget_other': 2}
+    op=direct_diff              n= 259  LLM verified  97.7%  direct same pid  99.2%
+    op=chain_rule_diff          n=  73  LLM verified  50.7%  direct same pid  94.5%
+    op=product_rule_diff        n=  64  LLM verified  45.3%  direct same pid 100.0%
+    op=linearity_diff           n=  54  LLM verified  27.8%  direct same pid 100.0%
+    op=expr_tree_diff           n=  50  LLM verified  58.0%  direct same pid 100.0%
+
+== llm_bandit ood int: paired n=500 ==
+  root=direct   n= 478  LLM verified  99.8% [98.8,100.0]  direct same pid 100.0%  2x2 both=477 llm_only=0 direct_only=1 neither=0  LLM failure kinds={'budget_wall': 1}
+  root=decomp   n=  22  LLM verified  72.7% [51.8,86.8]  direct same pid 100.0%  2x2 both=16 llm_only=0 direct_only=6 neither=0  LLM failure kinds={'budget_wall': 6}
+    op=direct_int               n= 478  LLM verified  99.8%  direct same pid 100.0%
+    op=substitution_int         n=  14  LLM verified 100.0%  direct same pid 100.0%
+    op=linearity_int            n=   7  LLM verified  28.6%  direct same pid 100.0%
+
+== sd_analogue ood diff: paired n=500 ==
+  root=direct   n=  72  LLM verified 100.0% [94.9,100.0]  direct same pid 100.0%  2x2 both=72 llm_only=0 direct_only=0 neither=0  LLM failure kinds={}
+  root=decomp   n= 428  LLM verified   2.8% [ 1.6, 4.8]  direct same pid  98.6%  2x2 both=12 llm_only=0 direct_only=410 neither=6  LLM failure kinds={'budget_wall': 416}
+    op=chain_rule_diff          n= 125  LLM verified   3.2%  direct same pid  96.8%
+    op=linearity_diff           n= 117  LLM verified   2.6%  direct same pid 100.0%
+    op=expr_tree_diff           n= 104  LLM verified   2.9%  direct same pid  98.1%
+    op=product_rule_diff        n=  82  LLM verified   2.4%  direct same pid 100.0%
+    op=direct_diff              n=  72  LLM verified 100.0%  direct same pid 100.0%
+
+== sd_analogue ood int: paired n=500 ==
+  root=direct   n= 478  LLM verified  99.6% [98.5,99.9]  direct same pid 100.0%  2x2 both=476 llm_only=0 direct_only=2 neither=0  LLM failure kinds={'budget_wall': 2}
+  root=decomp   n=  22  LLM verified   0.0% [ 0.0,14.9]  direct same pid 100.0%  2x2 both=0 llm_only=0 direct_only=22 neither=0  LLM failure kinds={'budget_wall': 22}
+    op=direct_int               n= 478  LLM verified  99.6%  direct same pid 100.0%
+    op=linearity_int            n=  20  LLM verified   0.0%  direct same pid 100.0%
+
+== COMPLETED-ONLY VIEW: decomposition-root episodes with no budget stop ==
+llm_only       val  diff op=product_rule_diff        n= 202 budget_stops=   0 completed= 202 verified_among_completed=202/202 (100.0%)
+llm_only       val  diff op=linearity_diff           n= 129 budget_stops=   0 completed= 129 verified_among_completed=129/129 (100.0%)
+llm_only       val  diff op=chain_rule_diff          n=  60 budget_stops=   0 completed=  60 verified_among_completed=60/60 (100.0%)
+llm_only       val  diff op=expr_tree_diff           n=  45 budget_stops=   0 completed=  45 verified_among_completed=45/45 (100.0%)
+llm_only       val  int  op=linearity_int            n= 157 budget_stops=  37 completed= 120 verified_among_completed=120/120 (100.0%)
+llm_only       val  int  op=partial_fractions_int    n=  12 budget_stops=   2 completed=  10 verified_among_completed=10/10 (100.0%)
+llm_only       val  int  op=recursive_int            n=   7 budget_stops=   0 completed=   7 verified_among_completed=7/7 (100.0%)
+llm_only       iid  diff op=linearity_diff           n= 174 budget_stops= 150 completed=  24 verified_among_completed=24/24 (100.0%)
+llm_only       iid  diff op=product_rule_diff        n= 167 budget_stops= 143 completed=  24 verified_among_completed=24/24 (100.0%)
+llm_only       iid  diff op=expr_tree_diff           n=  73 budget_stops=  65 completed=   8 verified_among_completed=8/8 (100.0%)
+llm_only       iid  int  op=linearity_int            n= 126 budget_stops= 126 completed=   0 verified_among_completed=0/0 (  nan%)
+llm_only       iid  int  op=partial_fractions_int    n=  15 budget_stops=  15 completed=   0 verified_among_completed=0/0 (  nan%)
+llm_only       iid  int  op=recursive_int            n=   5 budget_stops=   5 completed=   0 verified_among_completed=0/0 (  nan%)
+llm_only       ood  diff op=linearity_diff           n= 117 budget_stops= 106 completed=  11 verified_among_completed=11/11 (100.0%)
+llm_only       ood  diff op=chain_rule_diff          n= 110 budget_stops= 102 completed=   8 verified_among_completed=8/8 (100.0%)
+llm_only       ood  diff op=expr_tree_diff           n=  90 budget_stops=  83 completed=   7 verified_among_completed=7/7 (100.0%)
+llm_only       ood  diff op=product_rule_diff        n=  83 budget_stops=  76 completed=   7 verified_among_completed=7/7 (100.0%)
+llm_only       ood  int  op=linearity_int            n=  21 budget_stops=  21 completed=   0 verified_among_completed=0/0 (  nan%)
+llm_only       ood  int  op=partial_fractions_int    n=   9 budget_stops=   9 completed=   0 verified_among_completed=0/0 (  nan%)
+llm_retrieval  val  diff op=product_rule_diff        n= 202 budget_stops=  81 completed= 121 verified_among_completed=121/121 (100.0%)
+llm_retrieval  val  diff op=linearity_diff           n= 147 budget_stops= 128 completed=  19 verified_among_completed=19/19 (100.0%)
+llm_retrieval  val  diff op=chain_rule_diff          n=  74 budget_stops=  34 completed=  40 verified_among_completed=40/40 (100.0%)
+llm_retrieval  val  diff op=expr_tree_diff           n=  16 budget_stops=  13 completed=   3 verified_among_completed=3/3 (100.0%)
+llm_retrieval  val  int  op=linearity_int            n= 136 budget_stops= 136 completed=   0 verified_among_completed=0/0 (  nan%)
+llm_retrieval  val  int  op=partial_fractions_int    n=  70 budget_stops=   7 completed=  63 verified_among_completed=63/63 (100.0%)
+llm_retrieval  iid  diff op=linearity_diff           n= 188 budget_stops= 184 completed=   4 verified_among_completed=4/4 (100.0%)
+llm_retrieval  iid  diff op=product_rule_diff        n= 167 budget_stops=  44 completed= 123 verified_among_completed=123/123 (100.0%)
+llm_retrieval  iid  diff op=expr_tree_diff           n=  20 budget_stops=  17 completed=   3 verified_among_completed=3/3 (100.0%)
+llm_retrieval  iid  int  op=linearity_int            n= 106 budget_stops=  68 completed=  38 verified_among_completed=38/38 (100.0%)
+llm_retrieval  iid  int  op=partial_fractions_int    n=  21 budget_stops=   2 completed=  19 verified_among_completed=19/19 (100.0%)
+llm_retrieval  ood  diff op=chain_rule_diff          n= 140 budget_stops= 114 completed=  26 verified_among_completed=24/26 ( 92.3%)
+llm_retrieval  ood  diff op=linearity_diff           n= 120 budget_stops=  99 completed=  21 verified_among_completed=21/21 (100.0%)
+llm_retrieval  ood  diff op=expr_tree_diff           n= 110 budget_stops=  74 completed=  36 verified_among_completed=35/36 ( 97.2%)
+llm_retrieval  ood  diff op=product_rule_diff        n=  83 budget_stops=  54 completed=  29 verified_among_completed=29/29 (100.0%)
+llm_retrieval  ood  int  op=linearity_int            n=  16 budget_stops=  16 completed=   0 verified_among_completed=0/0 (  nan%)
+llm_bandit     val  diff op=product_rule_diff        n= 166 budget_stops=  67 completed=  99 verified_among_completed=99/99 (100.0%)
+llm_bandit     val  diff op=linearity_diff           n=  97 budget_stops=  60 completed=  37 verified_among_completed=37/37 (100.0%)
+llm_bandit     val  diff op=chain_rule_diff          n=  14 budget_stops=   6 completed=   8 verified_among_completed=8/8 (100.0%)
+llm_bandit     val  diff op=expr_tree_diff           n=  11 budget_stops=  10 completed=   1 verified_among_completed=1/1 (100.0%)
+llm_bandit     val  int  op=linearity_int            n=  28 budget_stops=  28 completed=   0 verified_among_completed=0/0 (  nan%)
+llm_bandit     iid  diff op=product_rule_diff        n= 136 budget_stops=  48 completed=  88 verified_among_completed=88/88 (100.0%)
+llm_bandit     iid  diff op=linearity_diff           n= 103 budget_stops=  72 completed=  31 verified_among_completed=31/31 (100.0%)
+llm_bandit     iid  diff op=expr_tree_diff           n=  13 budget_stops=   7 completed=   6 verified_among_completed=6/6 (100.0%)
+llm_bandit     iid  int  op=substitution_int         n= 151 budget_stops=   0 completed= 151 verified_among_completed=151/151 (100.0%)
+llm_bandit     ood  diff op=chain_rule_diff          n=  73 budget_stops=  34 completed=  39 verified_among_completed=37/39 ( 94.9%)
+llm_bandit     ood  diff op=product_rule_diff        n=  64 budget_stops=  35 completed=  29 verified_among_completed=29/29 (100.0%)
+llm_bandit     ood  diff op=linearity_diff           n=  54 budget_stops=  39 completed=  15 verified_among_completed=15/15 (100.0%)
+llm_bandit     ood  diff op=expr_tree_diff           n=  50 budget_stops=  21 completed=  29 verified_among_completed=29/29 (100.0%)
+llm_bandit     ood  int  op=substitution_int         n=  14 budget_stops=   0 completed=  14 verified_among_completed=14/14 (100.0%)
+llm_bandit     ood  int  op=linearity_int            n=   7 budget_stops=   5 completed=   2 verified_among_completed=2/2 (100.0%)
+sd_analogue    val  diff op=product_rule_diff        n= 197 budget_stops= 192 completed=   5 verified_among_completed=5/5 (100.0%)
+sd_analogue    val  diff op=linearity_diff           n= 128 budget_stops= 126 completed=   2 verified_among_completed=2/2 (100.0%)
+sd_analogue    val  diff op=chain_rule_diff          n=  77 budget_stops=  75 completed=   2 verified_among_completed=2/2 (100.0%)
+sd_analogue    val  diff op=expr_tree_diff           n=  43 budget_stops=  40 completed=   3 verified_among_completed=3/3 (100.0%)
+sd_analogue    val  int  op=linearity_int            n= 158 budget_stops= 158 completed=   0 verified_among_completed=0/0 (  nan%)
+sd_analogue    val  int  op=recursive_int            n=   7 budget_stops=   7 completed=   0 verified_among_completed=0/0 (  nan%)
+sd_analogue    iid  diff op=linearity_diff           n= 171 budget_stops= 164 completed=   7 verified_among_completed=7/7 (100.0%)
+sd_analogue    iid  diff op=product_rule_diff        n= 165 budget_stops= 158 completed=   7 verified_among_completed=7/7 (100.0%)
+sd_analogue    iid  diff op=expr_tree_diff           n=  91 budget_stops=  88 completed=   3 verified_among_completed=3/3 (100.0%)
+sd_analogue    iid  int  op=linearity_int            n= 121 budget_stops= 121 completed=   0 verified_among_completed=0/0 (  nan%)
+sd_analogue    iid  int  op=recursive_int            n=   9 budget_stops=   9 completed=   0 verified_among_completed=0/0 (  nan%)
+sd_analogue    ood  diff op=chain_rule_diff          n= 125 budget_stops= 121 completed=   4 verified_among_completed=4/4 (100.0%)
+sd_analogue    ood  diff op=linearity_diff           n= 117 budget_stops= 114 completed=   3 verified_among_completed=3/3 (100.0%)
+sd_analogue    ood  diff op=expr_tree_diff           n= 104 budget_stops= 101 completed=   3 verified_among_completed=3/3 (100.0%)
+sd_analogue    ood  diff op=product_rule_diff        n=  82 budget_stops=  80 completed=   2 verified_among_completed=2/2 (100.0%)
+sd_analogue    ood  int  op=linearity_int            n=  20 budget_stops=  20 completed=   0 verified_among_completed=0/0 (  nan%)

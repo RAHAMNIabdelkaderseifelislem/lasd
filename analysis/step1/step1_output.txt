@@ -1,0 +1,509 @@
+##### t4_trace.py
+trace lines: 66122
+finish_reason: {'stop': 65206, 'length': 916}
+completion_tokens: max 16 mean 7.03 count==16: 916 count>=15: 1116
+prompt_tokens: min 318 median 447.0 max 696 mean 435.0
+usage missing: 0
+valid JSON: 66084 invalid JSON: 38
+invalid examples: ['{"tool":"linearity_diff","confidence":0.99999', '{"tool":"linearity_diff","confidence":0.99999', '{"tool":"linearity_diff","confidence":0.99999', '{"tool":"linearity_diff","confidence":0.99999', '{"tool":"linearity_diff","confidence":0.99999', '{"tool":"product_rule_diff","confidence":0.99999', '{"tool":"linearity_diff","confidence":0.99999', '{"tool":"product_rule_diff","confidence":0.99999']
+unknown tool name: 0 []
+calls with confidence key: 8161
+top tools: [('direct_diff', 19640), ('direct_int', 8893), ('direct_eq', 8750), ('linearity_diff', 6711), ('product_rule_diff', 5321), ('expr_tree_diff', 4855), ('direct_identity', 3909), ('chain_rule_diff', 2870), ('factor_eq', 1761), ('linearity_int', 1310), ('quadratic_isolate_eq', 792), ('substitution_int', 464), ('recursive_int', 200), ('substitution_eq', 189), ('partial_fractions_int', 151), ('parts_int', 144), ('coeff_compare_identity', 59), ('point_check_identity', 37), ('factor_compare_identity', 28)]
+length-finish examples: [({'prompt_tokens': 396, 'completion_tokens': 16, 'total_tokens': 412}, '{"tool":"expr_tree_diff","confidence":0.9999}'), ({'prompt_tokens': 433, 'completion_tokens': 16, 'total_tokens': 449}, '{"tool":"product_rule_diff","confidence":0.9999}'), ({'prompt_tokens': 386, 'completion_tokens': 16, 'total_tokens': 402}, '{"tool":"chain_rule_diff","confidence":0.9999}'), ({'prompt_tokens': 393, 'completion_tokens': 16, 'total_tokens': 409}, '{"tool":"expr_tree_diff","confidence":0.9999}'), ({'prompt_tokens': 395, 'completion_tokens': 16, 'total_tokens': 411}, '{"tool":"linearity_diff","confidence":0.9999}')]
+##### t5_trunc.py
+trace no_confidence {'stop': 57923} max completion_tokens 9
+trace sd(confidence) {'length': 916, 'stop': 7283} max completion_tokens 16
+invalid JSON in trace: 38 Counter({('sd(confidence)', 'length'): 38})
+invalid examples: [('sd(confidence)', 'length', '{"tool":"linearity_diff","confidence":0.99999'), ('sd(confidence)', 'length', '{"tool":"linearity_diff","confidence":0.99999'), ('sd(confidence)', 'length', '{"tool":"linearity_diff","confidence":0.99999')]
+record-side LLM calls by policy (all phases, incl. ablations): {'llm_bandit': 13512, 'llm_only': 13556, 'llm_retrieval': 11068, 'sd_analogue': 8199}
+record-side total: 46335 trace lines: 66122
+record-side tokens (tokens_in+tokens_out) by policy: {'llm_bandit': 6496571, 'llm_only': 4982696, 'llm_retrieval': 5169929, 'sd_analogue': 3367527}
+##### t6_arms.py
+== per-arm LLM accounting (sweep records, all phases, main cells only) ==
+llm_only       episodes=6100 calls=13556 calls/ep=2.22 tokens_in+out=4982696 per_call=367.6 prompt_per_call=361.2 completion_per_call=6.38 malformed_calls=0 (0.00%) eps_with_malformed=0 fallback_int_sum=0 fallback_str={'budget': 625, 'low_wall_budget': 47} record_llm_tokens_mean(last-call bug)=328.4 eps_with_calls_but_llm_tokens0=672
+llm_retrieval  episodes=5600 calls=11068 calls/ep=1.98 tokens_in+out=5169929 per_call=467.1 prompt_per_call=460.8 completion_per_call=6.35 malformed_calls=0 (0.00%) eps_with_malformed=0 fallback_int_sum=0 fallback_str={'budget': 57, 'low_wall_budget': 586} record_llm_tokens_mean(last-call bug)=406.3 eps_with_calls_but_llm_tokens0=643
+llm_bandit     episodes=5600 calls=8262 calls/ep=1.48 tokens_in+out=3994969 per_call=483.5 prompt_per_call=477.2 completion_per_call=6.31 malformed_calls=0 (0.00%) eps_with_malformed=0 fallback_int_sum=0 fallback_str={'budget': 96, 'low_wall_budget': 436} record_llm_tokens_mean(last-call bug)=434.6 eps_with_calls_but_llm_tokens0=532
+sd_analogue    episodes=5600 calls=8199 calls/ep=1.46 tokens_in+out=3367527 per_call=410.7 prompt_per_call=399.0 completion_per_call=11.69 malformed_calls=38 (0.46%) eps_with_malformed=38 fallback_int_sum=0 fallback_str={'budget': 54, 'low_wall_budget': 2} record_llm_tokens_mean(last-call bug)=402.9 eps_with_calls_but_llm_tokens0=56
+
+== bandit_only vs ucb1 (val, same pid order): identical outcomes? ==
+common pids 2000 same status 1984 same op_trace 1786
+  diff      n=500 bandit_only_verified=493 ucb1_verified=493 identical_op_trace=496
+  eq        n=500 bandit_only_verified=500 ucb1_verified=500 identical_op_trace=500
+  identity  n=500 bandit_only_verified=484 ucb1_verified=484 identical_op_trace=362
+  int       n=500 bandit_only_verified=494 ucb1_verified=494 identical_op_trace=428
+  example diff val-identity-00469 ['direct_identity'] ['factor_compare_identity', 'factor_eq', 'direct_eq', 'direct_eq']
+  example diff val-int-00139 ['linearity_int', 'direct_int', 'direct_int', 'direct_int', 'direct_int'] ['recursive_int', 'direct_int', 'direct_int', 'direct_int', 'direct_int']
+  example diff val-int-00129 ['recursive_int', 'direct_int', 'direct_int', 'substitution_int', 'direct_int'] ['linearity_int', 'direct_int', 'direct_int', 'substitution_int', 'direct_int']
+##### t7_llmonly_split.py
+== llm_only by split x family (test phase) ==
+val    diff      n= 500 verified= 500 (100.0%) budget=   0 unsup=  0 rej= 0 med_wall= 15.4 mean_llm_s_per_call= 3.96
+val    eq        n= 500 verified= 236 ( 47.2%) budget= 264 unsup=  0 rej= 0 med_wall= 30.6 mean_llm_s_per_call= 8.55
+val    identity  n= 500 verified= 500 (100.0%) budget=   0 unsup=  0 rej= 0 med_wall=  5.2 mean_llm_s_per_call= 5.28
+val    int       n= 500 verified= 461 ( 92.2%) budget=  39 unsup=  0 rej= 0 med_wall= 10.2 mean_llm_s_per_call= 6.10
+iid    diff      n= 500 verified= 142 ( 28.4%) budget= 358 unsup=  0 rej= 0 med_wall= 34.2 mean_llm_s_per_call=10.55
+iid    int       n= 500 verified= 354 ( 70.8%) budget= 146 unsup=  0 rej= 0 med_wall= 10.9 mean_llm_s_per_call=10.64
+ood    diff      n= 500 verified= 132 ( 26.4%) budget= 367 unsup=  0 rej= 1 med_wall= 32.4 mean_llm_s_per_call=10.55
+ood    int       n= 500 verified= 470 ( 94.0%) budget=  30 unsup=  0 rej= 0 med_wall= 10.6 mean_llm_s_per_call=10.44
+stress eq        n= 147 verified=   9 (  6.1%) budget=  37 unsup=101 rej= 0 med_wall= 10.1 mean_llm_s_per_call= 7.39
+stress identity  n=  73 verified=  73 (100.0%) budget=   0 unsup=  0 rej= 0 med_wall= 12.2 mean_llm_s_per_call=11.58
+stress int       n= 180 verified=   0 (  0.0%) budget=  56 unsup=124 rej= 0 med_wall= 15.0 mean_llm_s_per_call= 7.82
+
+== wall-clock timing: start times and summed elapsed per LLM cell ==
+llm_bandit__iid.jsonl                    started=2026-12-21T16:38:09Z elapsed_s=20325.6
+llm_bandit__ood.jsonl                    started=2026-12-21T22:17:07Z elapsed_s=15281.1
+llm_bandit__prequential.jsonl            started=2026-12-24T15:55:43Z elapsed_s=23970.2
+llm_bandit__stress.jsonl                 started=2026-12-22T07:14:48Z elapsed_s=7362.5
+llm_bandit__val.jsonl                    started=2026-12-21T07:04:14Z elapsed_s=34427.0
+llm_only__iid.jsonl                      started=2026-12-19T09:04:25Z elapsed_s=23033.0
+llm_only__ood.jsonl                      started=2026-12-19T15:28:27Z elapsed_s=30754.4
+llm_only__prequential.jsonl              started=2026-12-23T23:27:54Z elapsed_s=20288.8
+llm_only__stress.jsonl                   started=2026-12-20T00:01:09Z elapsed_s=6178.2
+llm_only__val.jsonl                      started=2026-12-16T14:59:50Z elapsed_s=96804.6
+llm_retrieval__iid.jsonl                 started=2026-12-20T15:46:50Z elapsed_s=None
+llm_retrieval__ood.jsonl                 started=2026-12-20T22:27:00Z elapsed_s=23228.1
+llm_retrieval__prequential.jsonl         started=2026-12-24T06:30:50Z elapsed_s=33885.2
+llm_retrieval__stress.jsonl              started=2026-12-21T04:54:17Z elapsed_s=7786.9
+llm_retrieval__val.jsonl                 started=2026-12-20T01:44:15Z elapsed_s=None
+sd_analogue__iid.jsonl                   started=2026-12-22T23:01:22Z elapsed_s=29344.1
+sd_analogue__ood.jsonl                   started=2026-12-23T07:10:35Z elapsed_s=27449.5
+sd_analogue__prequential.jsonl           started=2026-12-24T22:35:22Z elapsed_s=41879.3
+sd_analogue__stress.jsonl                started=2026-12-23T14:48:14Z elapsed_s=8747.6
+sd_analogue__val.jsonl                   started=2026-12-22T09:17:39Z elapsed_s=49413.9
+
+== llm call latency (llm_s/calls) by split, all families, test phase ==
+  val          n_eps=8000 median_s_per_call=12.94 mean=12.49
+  iid          n_eps=4000 median_s_per_call=12.93 mean=13.54
+  ood          n_eps=4000 median_s_per_call=12.56 mean=13.48
+  stress       n_eps=1600 median_s_per_call=11.69 mean=10.86
+  prequential  n_eps=3200 median_s_per_call=12.32 mean=13.36
+
+== trace: per-call latency field 'dt' by 1-hour UTC window (llm_only val started 2026-12-16T14:59Z) ==
+first trace t: 2026-12-16T14:59:58.210046 last: 2026-12-30T00:52:16.306259
+  2026-12-16 14  calls=     1 median_dt=  7.63s
+  2026-12-16 15  calls=   922 median_dt=  3.86s
+  2026-12-16 16  calls=   590 median_dt=  3.83s
+  2026-12-16 17  calls=   533 median_dt=  3.97s
+  2026-12-16 18  calls=   418 median_dt=  4.58s
+  2026-12-16 19  calls=   167 median_dt= 10.95s
+  2026-12-17 06  calls=    45 median_dt=  5.12s
+  2026-12-17 07  calls=   236 median_dt=  5.12s
+  2026-12-17 08  calls=     7 median_dt=  5.51s
+  2026-12-17 10  calls=    15 median_dt=  5.60s
+  2026-12-17 11  calls=    71 median_dt=  5.18s
+  2026-12-17 12  calls=    47 median_dt=  5.01s
+  2026-12-17 15  calls=    43 median_dt=  5.13s
+  2026-12-17 16  calls=    66 median_dt=  5.17s
+  2026-12-17 17  calls=    38 median_dt=  3.58s
+  2026-12-17 19  calls=    21 median_dt=  3.54s
+  2026-12-17 21  calls=    14 median_dt=  3.95s
+  2026-12-18 06  calls=   150 median_dt=  3.50s
+  2026-12-18 08  calls=    47 median_dt=  3.46s
+  2026-12-18 09  calls=     1 median_dt=  5.32s
+  2026-12-18 12  calls=   116 median_dt=  3.91s
+  2026-12-19 06  calls=   474 median_dt=  4.79s
+  2026-12-19 07  calls=   323 median_dt= 10.66s
+  2026-12-19 08  calls=   333 median_dt= 10.47s
+  2026-12-19 09  calls=   453 median_dt=  8.46s
+  2026-12-19 10  calls=   314 median_dt= 11.16s
+  2026-12-19 11  calls=   306 median_dt= 11.62s
+  2026-12-19 12  calls=   308 median_dt= 11.55s
+  2026-12-19 13  calls=   329 median_dt= 10.51s
+  2026-12-19 14  calls=   335 median_dt= 10.42s
+  2026-12-19 15  calls=   402 median_dt= 10.07s
+  2026-12-19 16  calls=   327 median_dt= 11.27s
+  2026-12-19 17  calls=   326 median_dt= 11.36s
+  2026-12-19 18  calls=   132 median_dt= 11.27s
+  2026-12-19 21  calls=   181 median_dt= 11.37s
+  2026-12-19 22  calls=   329 median_dt= 10.51s
+  2026-12-19 23  calls=   340 median_dt= 10.42s
+  2026-12-20 00  calls=   449 median_dt=  9.18s
+  2026-12-20 01  calls=   359 median_dt= 10.74s
+  2026-12-20 02  calls=   257 median_dt= 14.20s
+  2026-12-20 03  calls=   256 median_dt= 14.39s
+  2026-12-20 04  calls=   260 median_dt= 13.96s
+  2026-12-20 05  calls=   275 median_dt= 13.24s
+  2026-12-20 06  calls=   277 median_dt= 12.38s
+  2026-12-20 07  calls=   279 median_dt= 12.25s
+  2026-12-20 08  calls=   280 median_dt= 12.14s
+  2026-12-20 09  calls=   163 median_dt= 13.09s
+  2026-12-20 21  calls=    25 median_dt= 12.55s
+  2026-12-22 06  calls=   250 median_dt= 10.84s
+  2026-12-22 07  calls=   410 median_dt=  6.36s
+  2026-12-22 08  calls=   268 median_dt= 13.26s
+  2026-12-22 09  calls=   243 median_dt= 14.51s
+  2026-12-22 10  calls=   178 median_dt= 20.68s
+  2026-12-22 11  calls=   180 median_dt= 20.46s
+  2026-12-22 12  calls=   187 median_dt= 19.19s
+  2026-12-22 13  calls=   186 median_dt= 19.77s
+  2026-12-22 14  calls=   190 median_dt= 17.21s
+  2026-12-22 15  calls=   198 median_dt= 16.76s
+  2026-12-22 16  calls=   201 median_dt= 16.63s
+  2026-12-22 17  calls=   201 median_dt= 16.86s
+  2026-12-22 18  calls=   189 median_dt= 17.53s
+  2026-12-22 19  calls=   203 median_dt= 17.68s
+  2026-12-22 20  calls=   204 median_dt= 17.05s
+  2026-12-22 21  calls=   208 median_dt= 16.81s
+  2026-12-22 22  calls=   206 median_dt= 16.99s
+  2026-12-22 23  calls=   220 median_dt= 17.32s
+  2026-12-23 00  calls=   205 median_dt= 17.51s
+  2026-12-23 01  calls=   186 median_dt= 19.76s
+  2026-12-23 02  calls=   185 median_dt= 20.13s
+  2026-12-23 03  calls=   183 median_dt= 20.49s
+  2026-12-23 04  calls=   195 median_dt= 17.12s
+  2026-12-23 05  calls=   198 median_dt= 17.20s
+  2026-12-23 06  calls=   195 median_dt= 17.26s
+  2026-12-23 07  calls=   218 median_dt= 17.52s
+  2026-12-23 08  calls=   178 median_dt= 21.20s
+  2026-12-23 09  calls=   180 median_dt= 21.30s
+  2026-12-23 10  calls=   180 median_dt= 21.24s
+  2026-12-23 11  calls=   176 median_dt= 21.49s
+  2026-12-23 12  calls=   199 median_dt= 16.74s
+  2026-12-23 13  calls=   212 median_dt= 16.67s
+  2026-12-23 14  calls=   253 median_dt= 16.41s
+  2026-12-23 15  calls=   223 median_dt= 16.77s
+  2026-12-23 16  calls=   207 median_dt= 17.89s
+  2026-12-23 17  calls=   200 median_dt=  6.73s
+  2026-12-23 18  calls=   320 median_dt= 10.60s
+  2026-12-23 19  calls=   176 median_dt= 14.37s
+  2026-12-23 20  calls=   151 median_dt= 14.93s
+  2026-12-23 21  calls=   279 median_dt= 12.71s
+  2026-12-23 22  calls=   261 median_dt= 12.04s
+  2026-12-23 23  calls=   214 median_dt= 10.23s
+  2026-12-24 00  calls=   315 median_dt= 11.75s
+  2026-12-24 01  calls=   314 median_dt= 11.80s
+  2026-12-24 02  calls=   314 median_dt= 11.86s
+  2026-12-24 03  calls=   313 median_dt= 11.86s
+  2026-12-24 04  calls=   319 median_dt= 10.89s
+  2026-12-24 05  calls=   317 median_dt= 10.71s
+  2026-12-24 06  calls=   332 median_dt= 11.86s
+  2026-12-24 07  calls=   272 median_dt= 13.36s
+  2026-12-24 08  calls=   273 median_dt= 13.22s
+  2026-12-24 09  calls=   279 median_dt= 13.09s
+  2026-12-24 10  calls=   281 median_dt= 13.06s
+  2026-12-24 11  calls=   286 median_dt= 13.03s
+  2026-12-24 12  calls=   301 median_dt= 12.27s
+  2026-12-24 13  calls=   278 median_dt= 12.72s
+  2026-12-24 14  calls=   304 median_dt= 11.79s
+  2026-12-24 15  calls=   327 median_dt= 11.54s
+  2026-12-24 16  calls=   281 median_dt= 13.19s
+  2026-12-24 17  calls=   316 median_dt= 12.34s
+  2026-12-24 18  calls=   363 median_dt= 11.56s
+  2026-12-24 19  calls=   284 median_dt= 12.27s
+  2026-12-24 20  calls=   288 median_dt= 12.34s
+  2026-12-24 21  calls=   301 median_dt= 11.63s
+  2026-12-24 22  calls=   309 median_dt= 11.51s
+  2026-12-24 23  calls=   185 median_dt= 20.37s
+  2026-12-25 00  calls=   186 median_dt= 20.26s
+  2026-12-25 01  calls=   186 median_dt= 20.12s
+  2026-12-25 02  calls=   184 median_dt= 20.57s
+  2026-12-25 03  calls=   168 median_dt= 20.52s
+  2026-12-25 06  calls=   164 median_dt= 20.24s
+  2026-12-25 07  calls=   195 median_dt= 16.90s
+  2026-12-25 08  calls=   207 median_dt= 17.11s
+  2026-12-25 09  calls=   212 median_dt= 16.70s
+  2026-12-25 10  calls=   303 median_dt= 10.10s
+  2026-12-25 11  calls=   318 median_dt= 11.63s
+  2026-12-25 12  calls=   321 median_dt= 11.56s
+  2026-12-25 13  calls=   318 median_dt= 11.39s
+  2026-12-25 14  calls=   326 median_dt= 10.81s
+  2026-12-25 15  calls=   339 median_dt= 10.33s
+  2026-12-25 16  calls=   340 median_dt= 10.04s
+  2026-12-25 17  calls=   291 median_dt= 11.95s
+  2026-12-25 18  calls=   181 median_dt= 11.84s
+  2026-12-25 22  calls=   298 median_dt= 11.97s
+  2026-12-25 23  calls=   332 median_dt= 11.73s
+  2026-12-26 00  calls=   292 median_dt= 12.04s
+  2026-12-26 01  calls=   294 median_dt= 11.84s
+  2026-12-26 02  calls=   351 median_dt= 11.53s
+  2026-12-26 03  calls=   468 median_dt=  9.79s
+  2026-12-26 04  calls=   312 median_dt= 12.07s
+  2026-12-26 05  calls=   292 median_dt= 12.54s
+  2026-12-26 06  calls=   287 median_dt= 12.77s
+  2026-12-26 07  calls=   284 median_dt= 12.91s
+  2026-12-26 08  calls=   282 median_dt= 12.95s
+  2026-12-26 09  calls=   310 median_dt= 12.04s
+  2026-12-26 10  calls=   111 median_dt= 11.39s
+  2026-12-26 11  calls=    38 median_dt= 12.55s
+  2026-12-26 12  calls=   311 median_dt= 12.20s
+  2026-12-26 13  calls=   289 median_dt= 12.41s
+  2026-12-26 14  calls=   462 median_dt=  4.22s
+  2026-12-26 15  calls=   359 median_dt= 10.87s
+  2026-12-26 16  calls=   537 median_dt=  4.27s
+  2026-12-26 17  calls=   323 median_dt= 10.76s
+  2026-12-26 18  calls=   416 median_dt= 10.46s
+  2026-12-26 19  calls=   504 median_dt=  4.62s
+  2026-12-26 20  calls=   325 median_dt= 11.02s
+  2026-12-26 21  calls=   322 median_dt= 10.97s
+  2026-12-26 22  calls=   318 median_dt= 11.23s
+  2026-12-26 23  calls=   329 median_dt= 10.80s
+  2026-12-27 00  calls=   107 median_dt= 11.42s
+  2026-12-27 05  calls=   202 median_dt= 11.69s
+  2026-12-27 06  calls=   311 median_dt= 10.96s
+  2026-12-27 07  calls=   362 median_dt= 10.65s
+  2026-12-27 08  calls=   347 median_dt= 10.62s
+  2026-12-27 09  calls=   371 median_dt= 10.45s
+  2026-12-27 10  calls=   347 median_dt= 10.70s
+  2026-12-27 11  calls=   330 median_dt= 11.38s
+  2026-12-27 12  calls=   300 median_dt= 11.71s
+  2026-12-27 13  calls=   311 median_dt= 11.76s
+  2026-12-27 14  calls=   298 median_dt= 11.80s
+  2026-12-27 15  calls=   304 median_dt= 11.65s
+  2026-12-27 16  calls=   293 median_dt= 12.01s
+  2026-12-27 17  calls=   272 median_dt= 12.23s
+  2026-12-27 18  calls=   301 median_dt= 11.84s
+  2026-12-27 19  calls=    46 median_dt= 11.91s
+  2026-12-27 20  calls=   231 median_dt= 12.74s
+  2026-12-27 21  calls=   288 median_dt= 11.63s
+  2026-12-27 22  calls=   297 median_dt= 11.87s
+  2026-12-27 23  calls=   342 median_dt= 11.54s
+  2026-12-28 00  calls=   298 median_dt= 11.88s
+  2026-12-28 01  calls=   298 median_dt= 11.77s
+  2026-12-28 02  calls=   301 median_dt= 11.62s
+  2026-12-28 03  calls=   393 median_dt= 11.05s
+  2026-12-28 04  calls=   293 median_dt= 12.42s
+  2026-12-28 05  calls=   291 median_dt= 12.56s
+  2026-12-28 06  calls=   289 median_dt= 12.34s
+  2026-12-28 07  calls=   288 median_dt= 12.54s
+  2026-12-28 08  calls=   288 median_dt= 12.18s
+  2026-12-28 09  calls=   286 median_dt= 12.70s
+  2026-12-28 10  calls=   285 median_dt= 12.64s
+  2026-12-28 11  calls=   284 median_dt= 12.51s
+  2026-12-28 12  calls=   281 median_dt= 12.73s
+  2026-12-28 13  calls=   304 median_dt= 11.64s
+  2026-12-28 14  calls=   273 median_dt= 12.67s
+  2026-12-28 15  calls=   265 median_dt= 12.51s
+  2026-12-28 16  calls=   269 median_dt= 13.19s
+  2026-12-28 17  calls=   323 median_dt= 12.35s
+  2026-12-28 18  calls=   281 median_dt= 13.02s
+  2026-12-28 19  calls=   284 median_dt= 12.64s
+  2026-12-28 20  calls=   284 median_dt= 12.37s
+  2026-12-28 21  calls=   281 median_dt= 12.49s
+  2026-12-28 22  calls=   308 median_dt= 12.05s
+  2026-12-28 23  calls=   369 median_dt= 11.38s
+  2026-12-29 00  calls=   285 median_dt= 12.78s
+  2026-12-29 01  calls=   288 median_dt= 12.32s
+  2026-12-29 02  calls=   287 median_dt= 12.28s
+  2026-12-29 03  calls=   284 median_dt= 12.61s
+  2026-12-29 04  calls=   279 median_dt= 12.70s
+  2026-12-29 05  calls=   715 median_dt=  4.90s
+  2026-12-29 06  calls=   685 median_dt=  5.08s
+  2026-12-29 07  calls=   625 median_dt=  5.19s
+  2026-12-29 08  calls=   436 median_dt=  4.97s
+  2026-12-29 09  calls=   488 median_dt=  5.21s
+  2026-12-29 10  calls=   665 median_dt=  5.30s
+  2026-12-29 11  calls=   673 median_dt=  5.30s
+  2026-12-29 12  calls=   645 median_dt=  5.35s
+  2026-12-29 13  calls=   632 median_dt=  5.38s
+  2026-12-29 14  calls=   602 median_dt=  5.59s
+  2026-12-29 15  calls=   547 median_dt=  6.04s
+  2026-12-29 16  calls=   538 median_dt=  6.08s
+  2026-12-29 17  calls=   617 median_dt=  5.10s
+  2026-12-29 18  calls=   539 median_dt=  5.15s
+  2026-12-29 19  calls=   378 median_dt=  7.25s
+  2026-12-29 20  calls=   498 median_dt=  6.23s
+  2026-12-29 21  calls=   294 median_dt=  5.64s
+  2026-12-29 22  calls=   612 median_dt=  5.69s
+  2026-12-29 23  calls=   663 median_dt=  5.18s
+  2026-12-30 00  calls=   698 median_dt=  4.52s
+##### t8_budget_ablation.py
+== budget error kinds (test phase) by cell ==
+bandit_only__iid                           budget=  34 kinds={'depth': 25, 'wall': 9}
+bandit_only__ood                           budget= 132 kinds={'wall': 107, 'depth': 25}
+bandit_only__prequential                   budget=  60 kinds={'wall': 40, 'depth': 20}
+bandit_only__stress                        budget=   5 kinds={'depth': 4, 'wall': 1}
+bandit_only__val                           budget=  29 kinds={'depth': 23, 'wall': 6}
+contextual_ts__iid                         budget=  22 kinds={'depth': 16, 'wall': 6}
+contextual_ts__ood                         budget= 118 kinds={'wall': 105, 'depth': 13}
+contextual_ts__prequential                 budget=  43 kinds={'wall': 35, 'depth': 8}
+contextual_ts__stress                      budget=   3 kinds={'depth': 3}
+contextual_ts__val                         budget=  15 kinds={'depth': 11, 'wall': 4}
+direct__iid                                budget=   4 kinds={'wall': 4}
+direct__ood                                budget= 113 kinds={'wall': 113}
+direct__stress                             budget=   0 kinds={}
+direct__val                                budget=   0 kinds={}
+linucb__iid                                budget=   8 kinds={'wall': 5, 'depth': 3}
+linucb__ood                                budget= 120 kinds={'wall': 115, 'depth': 5}
+linucb__prequential                        budget=  42 kinds={'wall': 39, 'depth': 3}
+linucb__stress                             budget=   1 kinds={'depth': 1}
+linucb__val                                budget=   6 kinds={'depth': 5, 'wall': 1}
+llm_bandit__iid                            budget= 131 kinds={'wall': 131}
+llm_bandit__ood                            budget= 140 kinds={'wall': 140}
+llm_bandit__prequential                    budget= 195 kinds={'wall': 195}
+llm_bandit__stress                         budget= 117 kinds={'wall': 117}
+llm_bandit__val                            budget= 183 kinds={'wall': 183}
+llm_bandit__val__A1_no_verify              budget= 232 kinds={'wall': 232}
+llm_bandit__val__A2_no_repair              budget= 195 kinds={'wall': 195}
+llm_bandit__val__A3_no_memory              budget=  17 kinds={'wall': 17}
+llm_bandit__val__A4_no_shuffle             budget= 458 kinds={'wall': 458}
+llm_bandit__val__A7_no_memo                budget= 235 kinds={'wall': 235}
+llm_bandit__val__A8_tight_budget           budget=   0 kinds={}
+llm_only__iid                              budget= 504 kinds={'wall': 504}
+llm_only__ood                              budget= 397 kinds={'wall': 397}
+llm_only__prequential                      budget= 399 kinds={'wall': 399}
+llm_only__stress                           budget=  93 kinds={'wall': 93}
+llm_only__val                              budget= 303 kinds={'wall': 303}
+llm_retrieval__iid                         budget= 315 kinds={'wall': 315}
+llm_retrieval__ood                         budget= 359 kinds={'wall': 359}
+llm_retrieval__prequential                 budget= 404 kinds={'wall': 404}
+llm_retrieval__stress                      budget= 126 kinds={'wall': 126}
+llm_retrieval__val                         budget= 842 kinds={'wall': 842}
+sd_analogue__iid                           budget= 541 kinds={'wall': 541}
+sd_analogue__ood                           budget= 440 kinds={'wall': 440}
+sd_analogue__prequential                   budget= 269 kinds={'wall': 269}
+sd_analogue__stress                        budget= 135 kinds={'wall': 135}
+sd_analogue__val                           budget= 662 kinds={'wall': 662}
+ucb1__iid                                  budget=  28 kinds={'depth': 19, 'wall': 9}
+ucb1__ood                                  budget= 168 kinds={'wall': 121, 'depth': 47}
+ucb1__prequential                          budget=  59 kinds={'wall': 40, 'depth': 19}
+ucb1__stress                               budget=   5 kinds={'depth': 4, 'wall': 1}
+ucb1__val                                  budget=  29 kinds={'depth': 23, 'wall': 6}
+
+== IID diff: budget vs verified, mean LLM seconds per call (llm_only) ==
+  verified  n=142 mean_s_per_call=8.03 mean_calls=2.15 mean_llm_total_s=13.6 med_wall=11.4
+  budget    n=358 mean_s_per_call=11.54 mean_calls=3.02 mean_llm_total_s=34.8 med_wall=34.8
+
+== per-cell LLM latency (median s/call, episodes with calls) ==
+  llm_only       val          median_s_per_call=  4.62
+  llm_only       iid          median_s_per_call= 10.90
+  llm_only       ood          median_s_per_call= 10.65
+  llm_only       stress       median_s_per_call=  9.63
+  llm_only       prequential  median_s_per_call= 11.14
+  llm_retrieval  val          median_s_per_call= 12.85
+  llm_retrieval  iid          median_s_per_call= 12.97
+  llm_retrieval  ood          median_s_per_call= 12.17
+  llm_retrieval  stress       median_s_per_call= 12.15
+  llm_retrieval  prequential  median_s_per_call= 12.47
+  llm_bandit     val          median_s_per_call= 12.98
+  llm_bandit     iid          median_s_per_call= 12.95
+  llm_bandit     ood          median_s_per_call= 12.93
+  llm_bandit     stress       median_s_per_call= 11.33
+  llm_bandit     prequential  median_s_per_call= 12.21
+  sd_analogue    val          median_s_per_call= 17.45
+  sd_analogue    iid          median_s_per_call= 17.99
+  sd_analogue    ood          median_s_per_call= 17.33
+  sd_analogue    stress       median_s_per_call= 17.23
+  sd_analogue    prequential  median_s_per_call= 17.13
+
+== ablations vs main llm_bandit val first 500 (test phase) ==
+main(first500)       n=2000 verified=1817 (90.8%) budget=183 rejected=0 unsup=0 timeout=0 error=0 | calls/ep=1.28 nodes/ep=1.49 tool_calls/ep=1.53 retries/ep=0.05 med_wall=13.1 budget_kinds={'wall': 183}
+A1_no_verify         n=500 verified=268 (53.6%) budget=232 rejected=0 unsup=0 timeout=0 error=0 | calls/ep=2.23 nodes/ep=2.41 tool_calls/ep=2.46 retries/ep=0.09 med_wall=23.0 budget_kinds={'wall': 232}
+A2_no_repair         n=500 verified=243 (48.6%) budget=195 rejected=0 unsup=62 timeout=0 error=0 | calls/ep=2.05 nodes/ep=2.09 tool_calls/ep=2.09 retries/ep=0.29 med_wall=25.4 budget_kinds={'wall': 195}
+A3_no_memory         n=500 verified=483 (96.6%) budget=17 rejected=0 unsup=0 timeout=0 error=0 | calls/ep=1.22 nodes/ep=1.29 tool_calls/ep=1.32 retries/ep=0.03 med_wall=10.1 budget_kinds={'wall': 17}
+A4_no_shuffle        n=500 verified=42 (8.4%) budget=458 rejected=0 unsup=0 timeout=0 error=0 | calls/ep=2.91 nodes/ep=2.95 tool_calls/ep=3.02 retries/ep=0.36 med_wall=37.6 budget_kinds={'wall': 458}
+A7_no_memo           n=500 verified=265 (53.0%) budget=235 rejected=0 unsup=0 timeout=0 error=0 | calls/ep=2.09 nodes/ep=2.15 tool_calls/ep=2.24 retries/ep=0.15 med_wall=24.1 budget_kinds={'wall': 235}
+A8_tight_budget      n=500 verified=500 (100.0%) budget=0 rejected=0 unsup=0 timeout=0 error=0 | calls/ep=0.00 nodes/ep=1.00 tool_calls/ep=1.00 retries/ep=0.00 med_wall=0.0 budget_kinds={}
+##### t9_ablation_ops.py
+main first-500 (file order) pid range: val-diff-00000 ... val-diff-00499
+main(first500)   n=500 verified=357 (71.4%) budget=143 unsup=0 | first_op_direct=212 first_op_decomp=288 decomp_ops_per_ep=0.83 prompt_tok_per_call=485.6 top_first_ops=[('direct_diff', 212), ('product_rule_diff', 166), ('linearity_diff', 97), ('chain_rule_diff', 14)]
+   pid match: 500 / 500
+A1_no_verify     n=500 verified=268 (53.6%) budget=232 unsup=0 | first_op_direct=212 first_op_decomp=288 decomp_ops_per_ep=0.87 prompt_tok_per_call=484.5 top_first_ops=[('direct_diff', 212), ('product_rule_diff', 160), ('linearity_diff', 84), ('chain_rule_diff', 32)]
+   pid match: 500 / 500
+A2_no_repair     n=500 verified=243 (48.6%) budget=195 unsup=62 | first_op_direct=230 first_op_decomp=267 decomp_ops_per_ep=0.74 prompt_tok_per_call=476.6 top_first_ops=[('direct_diff', 230), ('product_rule_diff', 181), ('linearity_diff', 68), ('chain_rule_diff', 16)]
+   pid match: 500 / 500
+A3_no_memory     n=500 verified=483 (96.6%) budget=17 unsup=0 | first_op_direct=453 first_op_decomp=47 decomp_ops_per_ep=0.11 prompt_tok_per_call=393.0 top_first_ops=[('direct_diff', 453), ('product_rule_diff', 21), ('linearity_diff', 15), ('expr_tree_diff', 10)]
+   pid match: 500 / 500
+A4_no_shuffle    n=500 verified=42 (8.4%) budget=458 unsup=0 | first_op_direct=24 first_op_decomp=476 decomp_ops_per_ep=1.54 prompt_tok_per_call=482.4 top_first_ops=[('product_rule_diff', 202), ('linearity_diff', 187), ('chain_rule_diff', 85), ('direct_diff', 24)]
+   pid match: 500 / 500
+A7_no_memo       n=500 verified=265 (53.0%) budget=235 unsup=0 | first_op_direct=233 first_op_decomp=267 decomp_ops_per_ep=0.78 prompt_tok_per_call=480.0 top_first_ops=[('direct_diff', 233), ('product_rule_diff', 144), ('linearity_diff', 95), ('chain_rule_diff', 20)]
+   pid match: 500 / 500
+A8_tight_budget  n=500 verified=500 (100.0%) budget=0 unsup=0 | first_op_direct=500 first_op_decomp=0 decomp_ops_per_ep=0.00 prompt_tok_per_call=nan top_first_ops=[('direct_diff', 500)]
+
+== op choice concentration among non-direct first-ops (main vs A4 vs A3) ==
+##### t10_ablation_cost.py
+main(first500)   n=500 med_llm_s_per_call= 13.43 calls/ep=1.83 nodes/ep=2.76 llm_s/ep=  24.7 med_wall= 28.5 mean_wall= 24.7
+A1_no_verify     n=500 med_llm_s_per_call= 12.06 calls/ep=2.23 nodes/ep=2.41 llm_s/ep=  24.5 med_wall= 23.0 mean_wall= 24.5
+    started: 2026-12-25T16:13:20Z
+A2_no_repair     n=500 med_llm_s_per_call= 11.96 calls/ep=2.05 nodes/ep=2.09 llm_s/ep=  24.1 med_wall= 25.4 mean_wall= 24.1
+    started: 2026-12-25T23:29:10Z
+A3_no_memory     n=500 med_llm_s_per_call=  9.90 calls/ep=1.22 nodes/ep=1.29 llm_s/ep=   9.1 med_wall= 10.1 mean_wall=  9.1
+    started: 2026-12-26T02:50:29Z
+A4_no_shuffle    n=500 med_llm_s_per_call= 12.56 calls/ep=2.91 nodes/ep=2.95 llm_s/ep=  36.0 med_wall= 37.6 mean_wall= 36.1
+    started: 2026-12-26T04:06:51Z
+A7_no_memo       n=500 med_llm_s_per_call= 12.18 calls/ep=2.09 nodes/ep=2.15 llm_s/ep=  24.4 med_wall= 24.1 mean_wall= 24.4
+    started: 2026-12-26T09:07:29Z
+main started: 2026-12-21T07:04:14Z
+
+== registry order vs applicable_ops for diff goal (A4 'natural list order') ==
+REGISTRY order: ['direct_diff', 'linearity_diff', 'product_rule_diff', 'chain_rule_diff', 'expr_tree_diff', 'direct_int', 'linearity_int', 'substitution_int', 'parts_int', 'partial_fractions_int', 'recursive_int', 'direct_identity', 'coeff_compare_identity', 'point_check_identity', 'factor_compare_identity', 'direct_eq', 'quadratic_isolate_eq', 'factor_eq', 'substitution_eq']
+direct_diff index: 0 of 19
+##### t12_final_checks.py
+== (a) budget vs LLM time per episode (all LLM cells, test phase) ==
+budget episodes: n=7692 llm_s min=24.7 median=37.3
+verified episodes: n=14739 llm_s median=13.0 max=30.0
+budget eps with llm_s < 30: 20   verified eps with llm_s >= 30: 0
+budget eps with llm_s < 25: 2
+
+== (b) A8 tight budget: fallback and calls ==
+episodes 500 llm_calls values Counter({0: 500})
+llm_info.fallback values Counter({'low_wall_budget': 500})
+op_trace first ops Counter({'direct_diff': 500})
+
+== (c) sd confidence gate (trace) ==
+complete sd outputs: 8161 min conf 0.9 count < 0.7: 0
+
+== (d) direct and llm_only on diff, IID/OOD (test phase) ==
+  direct      val  diff n=500 verified=500 (100.0%)
+  direct      iid  diff n=500 verified=500 (100.0%)
+  direct      ood  diff n=500 verified=494 (98.8%)
+  llm_only    val  diff n=500 verified=500 (100.0%)
+  llm_only    iid  diff n=500 verified=142 (28.4%)
+  llm_only    ood  diff n=500 verified=132 (26.4%)
+  llm_bandit  val  diff n=500 verified=357 (71.4%)
+  llm_bandit  iid  diff n=500 verified=373 (74.6%)
+  llm_bandit  ood  diff n=500 verified=363 (72.6%)
+
+== (e) root prompt reconstruction, llm_only, val-diff-00000 ==
+applicable (shuffled as in engine): ['linearity_diff', 'expr_tree_diff', 'direct_diff']
+remaining_wall=30.0: system_chars=838 user_chars=603 total=1441
+remaining_wall=29.9: system_chars=838 user_chars=603 total=1441
+remaining_wall=29.5: system_chars=838 user_chars=603 total=1441
+trace line 1 prompt_len (chars): 1441 prompt_tokens: 369
+--- user prompt (wall=30.0) ---
+TASK FAMILY: diff
+GOAL: 7*x**7 - 11*x**4 - 2*x**3
+VARIABLE: x   DEPTH: 0
+STRUCTURE: is_sum=True, n_terms=3, is_product=False, n_factors=1, is_quotient=False, has_transcendental=False, trans_funcs=[], composition=True, degree=7, is_poly=True, den_degree=-1, node_count=20, max_exp=7, has_ln=False, has_trig=False, has_exp=False
+
+APPLICABLE TOOLS (name: precondition):
+- linearity_diff: expression is a sum of >=2 terms
+- expr_tree_diff: expression is composite (sum, product, quotient, or composition)
+- direct_diff: always applicable
+REMAINING WALL BUDGET: 29.5 s
+Reply with JSON only: {"tool":"<name>"}
+##### t13_arm_table.py
+arm           split       eps   calls  parse_fail(calls)  guard_fb_eps  budget_eps  tok_per_call(in+out)
+llm_only      val          2000   4698      0 ( 0.00%)     494 ( 24.7%)    303 ( 15.2%)    365.2  calls/ep=2.35
+llm_only      iid          1000   2179      0 ( 0.00%)      55 (  5.5%)    504 ( 50.4%)    367.1  calls/ep=2.18
+llm_only      ood          1000   1886      0 ( 0.00%)      32 (  3.2%)    397 ( 39.7%)    373.4  calls/ep=1.89
+llm_only      stress        400    717      0 ( 0.00%)      27 (  6.8%)     93 ( 23.2%)    366.2  calls/ep=1.79
+llm_only      prequential   800   1630      0 ( 0.00%)      13 (  1.6%)    399 ( 49.9%)    369.2  calls/ep=2.04
+llm_only      ALL          5200  11110      0 ( 0.00%)     621 ( 11.9%)   1696 ( 32.6%)    367.6
+
+llm_retrieval val          2000   3907      0 ( 0.00%)     246 ( 12.3%)    842 ( 42.1%)    460.3  calls/ep=1.95
+llm_retrieval iid          1000   1881      0 ( 0.00%)     168 ( 16.8%)    315 ( 31.5%)    466.4  calls/ep=1.88
+llm_retrieval ood          1000   1847      0 ( 0.00%)     112 ( 11.2%)    359 ( 35.9%)    478.4  calls/ep=1.85
+llm_retrieval stress        400    703      0 ( 0.00%)       0 (  0.0%)    126 ( 31.5%)    451.4  calls/ep=1.76
+llm_retrieval prequential   800   1676      0 ( 0.00%)      38 (  4.8%)    404 ( 50.5%)    465.6  calls/ep=2.10
+llm_retrieval ALL          5200  10014      0 ( 0.00%)     564 ( 10.8%)   2046 ( 39.3%)    465.1
+
+llm_bandit    val          2000   2551      0 ( 0.00%)     147 (  7.3%)    183 (  9.2%)    484.8  calls/ep=1.28
+llm_bandit    iid          1000   1560      0 ( 0.00%)     124 ( 12.4%)    131 ( 13.1%)    481.7  calls/ep=1.56
+llm_bandit    ood          1000   1393      0 ( 0.00%)     111 ( 11.1%)    140 ( 14.0%)    490.2  calls/ep=1.39
+llm_bandit    stress        400    701      0 ( 0.00%)      12 (  3.0%)    117 ( 29.2%)    469.3  calls/ep=1.75
+llm_bandit    prequential   800   1293      0 ( 0.00%)      50 (  6.2%)    195 ( 24.4%)    479.8  calls/ep=1.62
+llm_bandit    ALL          5200   7498      0 ( 0.00%)     444 (  8.5%)    766 ( 14.7%)    482.9
+
+sd_analogue   val          2000   2699     15 ( 0.56%)       9 (  0.5%)    662 ( 33.1%)    412.7  calls/ep=1.35
+sd_analogue   iid          1000   1597      3 ( 0.19%)      16 (  1.6%)    541 ( 54.1%)    406.2  calls/ep=1.60
+sd_analogue   ood          1000   1476      9 ( 0.61%)      12 (  1.2%)    440 ( 44.0%)    412.5  calls/ep=1.48
+sd_analogue   stress        400    562      0 ( 0.00%)       4 (  1.0%)    135 ( 33.8%)    405.4  calls/ep=1.41
+sd_analogue   prequential   800   1069      5 ( 0.47%)       0 (  0.0%)    269 ( 33.6%)    415.4  calls/ep=1.34
+sd_analogue   ALL          5200   7403     32 ( 0.43%)      41 (  0.8%)   2047 ( 39.4%)    411.1
+
+sd trace calls=8199 at_16_cap=916 (11.2%) cut_mid_JSON=38 (0.46%) complete_at_cap=878
+non-sd trace calls=57923 max completion_tokens=9 finish!=stop: 0
+llm_only val: calls=4698 calls/ep=2.35 tokens(in+out)=1715669 per_call=365.2 record_llm_tokens_mean=285.8
+##### t14_rejected.py
+val-split rejected counts printed above (none means zero)
+record keys (llm_bandit val): ['depth', 'error', 'family', 'llm_calls', 'llm_info', 'llm_tokens', 'nodes', 'op_trace', 'phase', 'pid', 'policy', 'retries', 'status', 'supported', 'tool_calls', 'wall_s']
+llm_info keys: ['backend', 'content', 'fallback', 'latency_s', 'llama_cpp', 'llm_calls', 'llm_s', 'malformed', 'mode', 'model_path', 'model_sha256', 'prompt_sha', 'seed', 'temperature', 'tokens_in', 'tokens_out', 'tool', 'usage']

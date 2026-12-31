@@ -1,0 +1,40 @@
+instances 7020
+250/7020 elapsed 12s
+500/7020 elapsed 25s
+750/7020 elapsed 48s
+1000/7020 elapsed 69s
+1250/7020 elapsed 91s
+1500/7020 elapsed 110s
+1750/7020 elapsed 138s
+2000/7020 elapsed 152s
+2250/7020 elapsed 167s
+2500/7020 elapsed 186s
+2750/7020 elapsed 205s
+3250/7020 elapsed 243s
+3500/7020 elapsed 256s
+3750/7020 elapsed 269s
+4000/7020 elapsed 281s
+4250/7020 elapsed 296s
+4500/7020 elapsed 309s
+4750/7020 elapsed 336s
+5000/7020 elapsed 361s
+5250/7020 elapsed 387s
+5500/7020 elapsed 412s
+5750/7020 elapsed 436s
+6000/7020 elapsed 459s
+6250/7020 elapsed 473s
+6500/7020 elapsed 487s
+6750/7020 elapsed 502s
+7000/7020 elapsed 517s
+diff__iid {'L4:accept|hp_correct': 456, 'L2:accept|hp_correct': 456, 'n': 500, 'L4:accept|hp_undetermined': 44, 'L2:accept|hp_undetermined': 44}
+diff__ood {'L4:accept|hp_correct': 481, 'L2:accept|hp_correct': 481, 'n': 500, 'L4:reject|hp_correct': 6, 'L4_FALSE_REJECT': 6, 'L2:reject|hp_correct': 6, 'L2_FALSE_REJECT': 6, 'L4:accept|hp_undetermined': 13, 'L2:accept|hp_undetermined': 13}
+diff__prequential {'L4:accept|hp_correct': 340, 'L2:accept|hp_correct': 341, 'n': 360, 'L4:accept|hp_undetermined': 18, 'L2:accept|hp_undetermined': 18, 'L4:reject|hp_correct': 2, 'L4_FALSE_REJECT': 2, 'L2:reject|hp_correct': 1, 'L2_FALSE_REJECT': 1}
+diff__train {'L4:accept|hp_correct': 1439, 'L2:accept|hp_correct': 1439, 'n': 1500, 'L4:accept|hp_undetermined': 61, 'L2:accept|hp_undetermined': 60, 'L2:reject|hp_undetermined': 1}
+diff__val {'L4:accept|hp_correct': 500, 'L2:accept|hp_correct': 500, 'n': 500}
+int__iid {'L4:accept|hp_correct': 391, 'L2:accept|hp_correct': 391, 'n': 500, 'L4:accept|hp_undetermined': 109, 'L2:accept|hp_undetermined': 109}
+int__ood {'L4:accept|hp_correct': 206, 'L2:accept|hp_correct': 206, 'n': 500, 'L4:accept|hp_undetermined': 294, 'L2:accept|hp_undetermined': 294}
+int__prequential {'L4:accept|hp_correct': 225, 'L2:accept|hp_correct': 225, 'n': 480, 'L4:accept|hp_undetermined': 255, 'L2:accept|hp_undetermined': 255}
+int__stress {'solver_error': 180}
+int__train {'L4:accept|hp_correct': 630, 'L2:accept|hp_correct': 630, 'n': 1500, 'L4:accept|hp_undetermined': 866, 'L2:accept|hp_undetermined': 866, 'L4:reject|hp_undetermined': 4, 'L2:reject|hp_undetermined': 4}
+int__val {'L4:accept|hp_correct': 289, 'L2:accept|hp_correct': 289, 'n': 500, 'L4:accept|hp_undetermined': 211, 'L2:accept|hp_undetermined': 211}
+done 518.0 s
